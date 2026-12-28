@@ -1,0 +1,8 @@
+module
+
+public import LegendreDeterminants.ArithmeticInvariants
+public import LegendreDeterminants.BorderedMinor
+public import LegendreDeterminants.CyclotomicResidues
+public import LegendreDeterminants.ToeplitzKernels
+public import LegendreDeterminants.MainTheorems
+public import LegendreDeterminants.AxiomAudit
