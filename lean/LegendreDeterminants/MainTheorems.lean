@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.GroupTheory.Perm.Fin
 public import LegendreDeterminants.ArithmeticInvariants
 public import LegendreDeterminants.BorderedMinor
 public import LegendreDeterminants.CyclotomicResidues
@@ -8,26 +9,33 @@ public import LegendreDeterminants.ToeplitzKernels
 @[expose] public section
 
 /-!
-# Section 6: Main Matrix Determinant Theorems and Resolutions of Conjectures
+# Sections 5 & 6: Main Matrix Determinant Theorems, Resolutions of Conjectures, and Concrete Verifications
 
 This module combines the Universal Bordered-Minor Reduction Identity (**Theorem 1.1**,
-`BorderedMinor.lean`) with the four Master Boundary Inverse Theorems (**Theorems 1.2(A), 1.2(B),
-1.3, and 1.4**, `CyclotomicResidues.lean` and `ToeplitzKernels.lean`) to prove directly over `ℚ`
-as `Matrix.det` evaluations of `PhiPlus`, `PhiMinus`, and `RenSunMatrix` all **20 theorem and
-conjecture items (40 determinant branches)** in Section 6 of the paper:
+`BorderedMinor.lean`) with the Master Boundary Inverse Theorems for `E_p` (**Theorems 1.2 & 1.3**,
+`ToeplitzKernels.lean`) and `H_p, H_p^{(-1)}` (**Theorem 1.6(A)–(B)**, `CyclotomicResidues.lean`)
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ` to prove directly over `ℚ`
+as `Matrix.det` evaluations of `PhiMinus`, `RenSunMatrix`, and `PhiPlus` all **20 theorem and
+conjecture items (40 determinant branches)** in the paper:
 
-* **Theorem 1.5(i)–(iv)**: Z.-W. Sun's Conjectures `3.1(i)`, `3.2(i)`, `3.5(i)`, and `3.6(i)`
+* **Theorem 1.4(i)–(viii)**: Z.-W. Sun's Toeplitz Conjectures `3.1(ii)`, `3.2(ii)`, `3.3`
+  (including **Robin Chapman's 2003 Conjecture**), `3.5(ii)`, `3.6(ii)`, `4.7`, `4.8`, and `4.9`
   (`arXiv:2405.03626`);
-* **Theorem 1.6(i)–(v)**: Z.-W. Sun's Conjectures `4.1(i)`, `4.1(ii)`, `4.2`, `4.3`, `4.4`,
-  together with our **new closed-form `p ≡ 1 (mod 4)` evaluation** of `det [Φ_{-1}^+(j,k)]_{0 ≤ j,k ≤ n-1}`;
-* **Theorem 1.7(i)–(ii)**: Z.-W. Sun's Conjectures `4.5`, `4.6(i)` (with **new closed form of
-  `n_p ∈ ℤ_{>0}`** and `4`-variable generalization), and `4.6(ii)`;
-* **Theorem 1.8(i)–(viii)**: Z.-W. Sun's Conjectures `3.1(ii)`, `3.2(ii)`, `3.3` (including
-  **Robin Chapman's 2003 Conjecture**), `3.5(ii)`, `3.6(ii)`, `4.7`, `4.8`, and `4.9`;
-* **Theorem 1.9**: C.-K. Ren & Z.-W. Sun's Conjecture `1.1` (`arXiv:2507.18589`), together with
+* **Theorem 1.5**: C.-K. Ren & Z.-W. Sun's Conjecture `1.1` (`arXiv:2507.18589`), together with
   the **exact closed form `d_p = ((p + 1)/2) a_p' - p b_p' ∈ ℤ`**;
-* **Unconditional Small-Prime Matrix Verifications**: zero-hypothesis `Matrix.det` polynomial
-  identities over `ℚ` at `p = 5` and `p = 7`.
+* **Theorem 1.7(i)–(iv)**: Companion Hankel evaluations for Conjectures `3.1(i)`, `3.2(i)`,
+  `3.5(i)`, and `3.6(i)`;
+* **Theorem 1.8(i)–(v)**: Companion shifted Hankel `χ(j + k - 1)` evaluations for Conjectures
+  `4.1(i)`, `4.1(ii)`, `4.2`, `4.3`, `4.4`, and the `p ≡ 1 (mod 4)` closed-form evaluation of
+  `det [Φ_{-1}^+(j,k)]_{0 ≤ j,k ≤ n-1}`;
+* **Theorem 1.9(i)–(ii)**: Companion shifted Hankel `χ(j + k + 1)` evaluations for Conjectures
+  `4.5`, `4.6(i)` (with **exact closed form of `n_p ∈ ℤ_{>0}`** and `4`-variable generalization),
+  and `4.6(ii)`;
+* **Concrete `CyclotomicField p ℚ` Bridge Instantiations & Zero-Hypothesis Matrix Verifications**:
+  unconditional inhabitants of `HankelBridgeMod1`, `HankelBridgeMod3`, `ToeplitzBridgeMod1`, and
+  `ToeplitzBridgeMod3` over `CyclotomicField p ℚ` together with zero-hypothesis `Matrix.det`
+  polynomial evaluations across `p = 5`, `p = 7`, `p = 11` (`p ≡ 3 mod 8`), and `p = 13`
+  (`p ≡ 5 mod 8`, including `7 × 7` 4-variable Toeplitz determinants and `d_{13} = 61`).
 -/
 
 namespace LegendreDeterminants
@@ -693,18 +701,18 @@ lemma renSunMatrix_det_eq_mod3 {p n : ℕ} [Fact p.Prime] (hn1 : 1 ≤ n) (hp3 :
 
 end MatrixDecompositions
 
-/-! ## Theorem 1.5: Hankel–Legendre Determinants (Sun's Conjectures 3.1(i), 3.2(i), 3.5(i), 3.6(i)) -/
+/-! ## Theorem 1.7: Companion Hankel–Legendre Determinants (Sun's Conjectures 3.1(i), 3.2(i), 3.5(i), 3.6(i)) -/
 
-section Theorem1_5_HankelZero
+section Theorem1_7_HankelZero
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.1(i)`):
+/-- **Theorem 1.7(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.1(i)`):
 `det [Φ_0^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_5_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_7_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p 0 0 (n + 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ n *
         ((p : ℚ) * B.bp * x + B.ap * (w * x - (y + 1) * (z + 1))) := by
-  rcases thm_1_2A_mod1 B with ⟨hU, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases thm_1_6A_mod1 B with ⟨hU, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
   have h1u : dotProduct (oneVec ℚ n) ((Hp ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
@@ -719,12 +727,12 @@ theorem thm_1_5_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
   field_simp [hap0]
   ring
 
-/-- **Theorem 1.5(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.1(i)`):
+/-- **Theorem 1.7(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.1(i)`):
 `det [Φ_0^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_5_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_7_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 0 0 (n + 1) x y z w).det =
       (2 : ℚ) ^ n * ((y + 1) * (z + 1) - w * x) := by
-  rcases thm_1_2A_mod3 B with ⟨hU, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
+  rcases thm_1_6A_mod3 B with ⟨hU, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
   have h1u : dotProduct (oneVec ℚ n) ((Hp ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
@@ -738,16 +746,16 @@ theorem thm_1_5_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.2(i)`):
+/-- **Theorem 1.7(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.2(i)`):
 `det [Φ_0^+(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_5_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_7_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p 0 0 n x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
         (((p : ℚ) * B.bp - 2 * B.ap) * x + (B.ap - 2 * B.bp) * (w * x - (y + 1) * (z + 1))) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, hu, h11, _, _, h1n, _, _, _, _, _, _, _, _, hnn, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -771,15 +779,15 @@ theorem thm_1_5_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.2(i)`):
+/-- **Theorem 1.7(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.2(i)`):
 `det [Φ_0^+(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_5_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_7_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 0 0 n x y z w).det =
       (2 : ℚ) ^ (n - 1) * ((w * x - (y + 1) * (z + 1)) - 2 * x) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, hu, h11, _, _, h1n, _, _, _, _, _, _, _, _, hnn, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -801,14 +809,14 @@ theorem thm_1_5_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.5(i)`):
+/-- **Theorem 1.7(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.5(i)`):
 `det [Φ_0^+(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_5_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_7_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p 0 1 n x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ n *
         (B.ap * (w - x) + B.bp + (B.bp - 1) * (y + z) -
           (((p : ℚ) + 1) * B.bp - 2) * (w * x - y * z)) := by
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, hu, h11, h10, _, _, h00, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -832,12 +840,12 @@ theorem thm_1_5_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.5(i)`):
+/-- **Theorem 1.7(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.5(i)`):
 `det [Φ_0^+(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_5_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_7_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 0 1 n x y z w).det =
       -(2 : ℚ) ^ n * (w + x + B.etap * (y + z + 2 * y * z - 2 * w * x)) := by
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, hu, h11, h10, _, _, h00, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -859,9 +867,9 @@ theorem thm_1_5_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.6(i)`):
+/-- **Theorem 1.7(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.6(i)`):
 `det [Φ_0^+(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_5_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_7_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p 0 1 (n - 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
         (B.bp - B.ap * x + (B.ap - 2 * B.bp) * w + (B.bp - 1) * (y + z) +
@@ -869,7 +877,7 @@ theorem thm_1_5_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, hu, h11, h10, _, h1n, h00, _, _, h0n, hn0, _, _, _, hnn, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -896,16 +904,16 @@ theorem thm_1_5_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.5(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.6(i)`):
+/-- **Theorem 1.7(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.6(i)`):
 `det [Φ_0^+(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_5_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_7_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 0 1 (n - 1) x y z w).det =
       (2 : ℚ) ^ (n - 1) *
         (w + x + 2 * (w * x - y * z) + B.etap * (y + z + 2 * y * z - 2 * w * x)) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, hu, h11, h10, _, h1n, h00, _, _, h0n, hn0, _, _, _, hnn, _, _, _, _, _⟩
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
@@ -929,22 +937,22 @@ theorem thm_1_5_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x
   simp (config := { failIfUnchanged := false }) only [he4, he3, he2]
   ring
 
-end Theorem1_5_HankelZero
+end Theorem1_7_HankelZero
 
-/-! ## Theorem 1.6: Shifted Hankel `χ(j + k - 1)` Family (Conjectures 4.1–4.4 + New Theorem) -/
+/-! ## Theorem 1.8: Companion Shifted Hankel `χ(j + k - 1)` Family (Conjectures 4.1–4.4 + New Theorem) -/
 
-section Theorem1_6_ShiftedHankelMinusOne
+section Theorem1_8_ShiftedHankelMinusOne
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.1(i)`):
+/-- **Theorem 1.8(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.1(i)`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_6_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_8_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 n x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ n *
         ((y * z - (w + 1) * x) * B.ap + (w * (1 - x) + (y + 1) * (z + 1)) * B.bp) := by
   have h0_ne_last : (0 : Fin (n + 1)) ≠ Fin.last n := by
     intro h; have := B.hn; have : 0 = n := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, _, h11, h10, _, _, h00, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod1 B.hpn B.hp_mod
   have hU_S : IsUnit (HpSigned p n).det := by rwa [hHS_eq]
@@ -974,14 +982,14 @@ theorem thm_1_6_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.1(i)`):
+/-- **Theorem 1.8(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.1(i)`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_6_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_8_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 n x y z w).det =
       (2 : ℚ) ^ n * (y * z - (w + 1) * x) := by
   have h0_ne_last : (0 : Fin (n + 1)) ≠ Fin.last n := by
     intro h; have := B.hn; have : 0 = n := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, _, h11, h10, _, _, h00, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod3 B.hpn B.hp_mod
   have hdet_S : (-Hp ℚ p n).det = (Hp ℚ p n).det := det_neg_Hp_mod3 B.hpn B.hp_mod
@@ -1018,13 +1026,13 @@ theorem thm_1_6_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.1(ii)`):
+/-- **Theorem 1.8(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.1(ii)`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n + 1}`. -/
-theorem thm_1_6_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_8_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 (n + 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ n *
         ((p : ℚ) * B.bp * ((w + 1) * x - y * z) + B.ap * (w * (x - 1) - (y + 1) * (z + 1))) := by
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, _, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod1 B.hpn B.hp_mod
   have hU_S : IsUnit (HpSigned p n).det := by rwa [hHS_eq]
@@ -1046,12 +1054,12 @@ theorem thm_1_6_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   field_simp [hap0]
   ring
 
-/-- **Theorem 1.6(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.1(ii)`):
+/-- **Theorem 1.8(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.1(ii)`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n + 1}`. -/
-theorem thm_1_6_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_8_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 (n + 1) x y z w).det =
       (2 : ℚ) ^ n * (w * (1 - x) + (y + 1) * (z + 1)) := by
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, _, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod3 B.hpn B.hp_mod
   have hdet_S : (-Hp ℚ p n).det = (Hp ℚ p n).det := det_neg_Hp_mod3 B.hpn B.hp_mod
@@ -1077,9 +1085,9 @@ theorem thm_1_6_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.2`):
+/-- **Theorem 1.8(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.2`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_6_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_8_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 (n - 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ (n - 2) *
         (((2 - chiK ℚ p 2) * B.ap - (p : ℚ) * B.bp) * x +
@@ -1090,7 +1098,7 @@ theorem thm_1_6_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (
     intro h; have := B.hn; have : 0 = n := congrArg Fin.val h; omega
   have h1_ne_last : finOne hn1 ≠ Fin.last n := by
     intro h; have := B.hn; have : 1 = n := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, _, h11, h10, h11_row, _, h00, h01, h10_ent, _, _, h11_ent, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod1 B.hpn B.hp_mod
   have hU_S : IsUnit (HpSigned p n).det := by rwa [hHS_eq]
@@ -1130,9 +1138,9 @@ theorem thm_1_6_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.2`):
+/-- **Theorem 1.8(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.2`):
 `det [Φ_{-1}^+(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_6_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_8_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 1 (n - 1) x y z w).det =
       (2 : ℚ) ^ (n - 2) *
         ((chiK ℚ p 2 - 2) * x - (w + y + z + 1) + (1 - chiK ℚ p 2) * (y * z - w * x)) := by
@@ -1141,7 +1149,7 @@ theorem thm_1_6_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (
     intro h; have := B.hn; have : 0 = n := congrArg Fin.val h; omega
   have h1_ne_last : finOne hn1 ≠ Fin.last n := by
     intro h; have := B.hn; have : 1 = n := congrArg Fin.val h; omega
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, _, h11, h10, h11_row, _, h00, h01, h10_ent, _, _, h11_ent, _, _, _, _, _, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod3 B.hpn B.hp_mod
   have hdet_S : (-Hp ℚ p n).det = (Hp ℚ p n).det := det_neg_Hp_mod3 B.hpn B.hp_mod
@@ -1195,15 +1203,15 @@ theorem thm_1_6_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.3`):
+/-- **Theorem 1.8(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.3`):
 `det [Φ_{-1}^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_6_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_8_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 0 (n + 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
         (((p : ℚ) * B.bp - 2 * B.ap) * (w + y + z + 1) +
           (2 * B.bp - B.ap) * (p : ℚ) * x +
           (((p : ℚ) - 2) * B.ap - (p : ℚ) * B.bp) * (y * z - w * x)) := by
-  rcases thm_1_2B_mod1 B with ⟨hDp_pos, hU, hdet, hu, h11, _, _⟩
+  rcases thm_1_6B_mod1 B with ⟨hDp_pos, hU, hdet, hu, h11, _, _⟩
   have hDp0 : (p : ℚ) * B.bp - 2 * B.ap ≠ 0 := ne_of_gt hDp_pos
   have hsymm : (HpM1 ℚ p n)⁻¹ᵀ = (HpM1 ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, HpM1_transpose]
@@ -1218,14 +1226,14 @@ theorem thm_1_6_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   field_simp [hDp0]
   ring
 
-/-- **Theorem 1.6(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.3`):
+/-- **Theorem 1.8(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.3`):
 `det [Φ_{-1}^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_6_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_8_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 0 (n + 1) x y z w).det =
       (2 : ℚ) ^ (n - 1) *
         (2 * w * (1 - x) + 2 * (y + 1) * (z + 1) + (p : ℚ) * ((w + 1) * x - y * z)) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
-  rcases thm_1_2B_mod3 B with ⟨hU, hdet, hu, h11, _, _⟩
+  rcases thm_1_6B_mod3 B with ⟨hU, hdet, hu, h11, _, _⟩
   have hsymm : (HpM1 ℚ p n)⁻¹ᵀ = (HpM1 ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, HpM1_transpose]
   have h1u : dotProduct (oneVec ℚ n) ((HpM1 ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
@@ -1240,10 +1248,10 @@ theorem thm_1_6_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(v), `p ≡ 1 (mod 4)` (New Closed-Form Theorem, eq. `(1.18)`)**:
+/-- **Theorem 1.8(v), `p ≡ 1 (mod 4)` (New Closed-Form Theorem, eq. `(1.18)`)**:
 exact evaluation of `det [Φ_{-1}^+(j, k)]_{0 ≤ j, k ≤ n - 1}` for `p ≡ 1 (mod 4)`
 (complementing Sun's Conjecture `4.4`). -/
-theorem thm_1_6_v_new_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_8_v_new_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     let αp : ℚ := ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * B.ap -
       (p : ℚ) * ((p : ℚ) - 4 - 2 * chiK ℚ p 2) * B.bp
     let βp : ℚ := ((p : ℚ) - 4 - 2 * chiK ℚ p 2) * B.ap -
@@ -1255,7 +1263,7 @@ theorem thm_1_6_v_new_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n)
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_2B_mod1 B with ⟨hDp_pos, hU, hdet, hu, h11, h1n, hnn⟩
+  rcases thm_1_6B_mod1 B with ⟨hDp_pos, hU, hdet, hu, h11, h1n, hnn⟩
   have hDp0 : (p : ℚ) * B.bp - 2 * B.ap ≠ 0 := ne_of_gt hDp_pos
   have hsymm : (HpM1 ℚ p n)⁻¹ᵀ = (HpM1 ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, HpM1_transpose]
@@ -1282,9 +1290,9 @@ theorem thm_1_6_v_new_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n)
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.6(v), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.4`):
+/-- **Theorem 1.8(v), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.4`):
 `det [Φ_{-1}^+(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_6_v_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_8_v_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p (-1) 0 n x y z w).det =
       (2 : ℚ) ^ (n - 2) *
         ((((p : ℚ) / 2) * (2 - chiK ℚ p 2) - 4) * x +
@@ -1293,7 +1301,7 @@ theorem thm_1_6_v_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x 
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_2B_mod3 B with ⟨hU, hdet, hu, h11, h1n, hnn⟩
+  rcases thm_1_6B_mod3 B with ⟨hU, hdet, hu, h11, h1n, hnn⟩
   have hsymm : (HpM1 ℚ p n)⁻¹ᵀ = (HpM1 ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, HpM1_transpose]
   have h1u : dotProduct (oneVec ℚ n) ((HpM1 ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
@@ -1313,21 +1321,21 @@ theorem thm_1_6_v_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x 
   simp (config := { failIfUnchanged := false }) only [he4, he3, he2]
   ring
 
-end Theorem1_6_ShiftedHankelMinusOne
+end Theorem1_8_ShiftedHankelMinusOne
 
-/-! ## Theorem 1.7: Shifted Hankel `χ(j + k + 1)` Family (Conjectures 4.5, 4.6 + Exact `n_p`) -/
+/-! ## Theorem 1.9: Companion Shifted Hankel `χ(j + k + 1)` Family (Conjectures 4.5, 4.6 + Exact `n_p`) -/
 
-section Theorem1_7_ShiftedHankelPlusOne
+section Theorem1_9_ShiftedHankelPlusOne
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.7(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.5`):
+/-- **Theorem 1.9(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.5`):
 `det [Φ_1^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_7_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_9_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x y z w : ℚ) :
     (PhiPlus p 1 0 (n + 1) x y z w).det =
       chiK ℚ p 2 * (2 : ℚ) ^ n *
         ((p : ℚ) * B.bp * (x + (((p : ℚ) - 2) / 2) * (y * z - w * x)) +
           B.ap * (w * (x + ((p : ℚ) - 2) / 2) - (y + 1) * (z + 1))) := by
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, _, h11, _, _, _, _, _, _, _, _, _, _, _, _, h1q, hrq, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod1 B.hpn B.hp_mod
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
@@ -1342,12 +1350,12 @@ theorem thm_1_7_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
   field_simp [hap0]
   ring
 
-/-- **Theorem 1.7(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.5`):
+/-- **Theorem 1.9(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.5`):
 `det [Φ_1^+(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_7_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_9_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 1 0 (n + 1) x y z w).det =
       (2 : ℚ) ^ n * (w * (((p : ℚ) - 2) / 2 - x) + (y + 1) * (z + 1)) := by
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, _, h11, _, _, _, _, _, _, _, _, _, _, _, _, h1q, hrq, _, _, _⟩
   have hHS_eq := HpSigned_eq_mod3 B.hpn B.hp_mod
   have hdet_S : (-Hp ℚ p n).det = (Hp ℚ p n).det := det_neg_Hp_mod3 B.hpn B.hp_mod
@@ -1371,11 +1379,11 @@ theorem thm_1_7_i_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.7(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.6(i)` + **New Closed Form of `n_p`
+/-- **Theorem 1.9(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.6(i)` + **New Closed Form of `n_p`
 and `4`-Variable Generalization**, eqs. `(1.19)–(1.20)`):
 `det [Φ_1^+(j, k)]_{1 ≤ j, k ≤ n}`, where `n_p = (p(p-1) b_p - 2(p-3) a_p - 4) / 4 ∈ ℤ_{>0}`
 (integrality and positivity proved in `np_integrality_and_positivity`). -/
-theorem thm_1_7_ii_new_np_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n)
+theorem thm_1_9_ii_new_np_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n)
     (x y z w : ℚ) :
     let np : ℚ := ((p : ℚ) * ((p : ℚ) - 1) * B.bp - 2 * ((p : ℚ) - 3) * B.ap - 4) / 4
     let cw : ℚ := (((p : ℚ) - 1) * B.ap - 2 * ((p : ℚ) - 2) * B.bp) / 2
@@ -1386,7 +1394,7 @@ theorem thm_1_7_ii_new_np_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 
           (2 * B.bp - B.ap - 1) * (y + z + 1) + 1) := by
   intro np cw
   have hn1 : 1 ≤ n := by have := B.hn; omega
-  rcases thm_1_2A_mod1 B with
+  rcases thm_1_6A_mod1 B with
     ⟨hU, _, h11, _, _, h1n, _, _, _, _, _, _, _, _, hnn, h1q, hrq, _, _, hqn⟩
   have hHS_eq := HpSigned_eq_mod1 B.hpn B.hp_mod
   have hHsymm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
@@ -1408,15 +1416,15 @@ theorem thm_1_7_ii_new_np_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.7(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.6(ii)`):
+/-- **Theorem 1.9(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.6(ii)`):
 `det [Φ_1^+(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_7_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_9_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x y z w : ℚ) :
     (PhiPlus p 1 1 n x y z w).det =
       (2 : ℚ) ^ (n - 1) *
         ((1 - B.etap) * (y + z + 2 * (y * z - w * x)) +
           ((p : ℚ) - 3) * (y * z - w * x + w / 2) - 2 * x + 1) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
-  rcases thm_1_2A_mod3 B with
+  rcases thm_1_6A_mod3 B with
     ⟨hU, _, h11, _, _, h1n, _, _, _, _, _, _, _, _, hnn, h1q, hrq, _, _, hqn⟩
   have hHS_eq := HpSigned_eq_mod3 B.hpn B.hp_mod
   have hdet_S : (-Hp ℚ p n).det = (Hp ℚ p n).det := det_neg_Hp_mod3 B.hpn B.hp_mod
@@ -1450,18 +1458,18 @@ theorem thm_1_7_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) (x
   simp (config := { failIfUnchanged := false }) only [he4, he3, he2]
   ring
 
-end Theorem1_7_ShiftedHankelPlusOne
+end Theorem1_9_ShiftedHankelPlusOne
 
-/-! ## Theorem 1.8: Toeplitz–Legendre Family & Resolution of Chapman's 2003 Conjecture -/
+/-! ## Theorem 1.4: Toeplitz–Legendre Family & Resolution of Chapman's 2003 Conjecture -/
 
-section Theorem1_8_ToeplitzAndChapman
+section Theorem1_4_ToeplitzAndChapman
 
-/-- **Theorem 1.8(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.1(ii)`):
+/-- **Theorem 1.4(i), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.1(ii)`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_i_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_i_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 (n + 1) x y z w).det =
       B.ap' * (w * x - (y + 1) * (z + 1)) + chiK ℚ p 2 * (p : ℚ) * B.bp' * x := by
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1475,12 +1483,12 @@ theorem thm_1_8_i_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (
   field_simp [hap0]
   ring
 
-/-- **Theorem 1.8(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.1(ii)`):
+/-- **Theorem 1.4(i), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.1(ii)`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_i_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_i_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 (n + 1) x y z w).det =
       w * x + (1 + y) * (1 - z) := by
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, _, _, _, _, _, _, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1493,14 +1501,14 @@ theorem thm_1_8_i_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.2(ii)`):
+/-- **Theorem 1.4(ii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.2(ii)`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 n x y z w).det =
       -B.ap' * x - chiK ℚ p 2 * B.bp' * (w * x - (y + 1) * (z + 1)) := by
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have := B.hn; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, _, h1n, _, _, _, hnn, _, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1524,13 +1532,13 @@ theorem thm_1_8_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.2(ii)`):
+/-- **Theorem 1.4(ii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.2(ii)`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 n x y z w).det = x := by
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have := B.hn; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, _, _, _, h1n, _, hnn, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1550,9 +1558,9 @@ theorem thm_1_8_ii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.3`):
+/-- **Theorem 1.4(iii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.3`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n - 2}`. -/
-theorem thm_1_8_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 (n - 1) x y z w).det =
       chiK ℚ p 2 * (2 * B.ap' - (p : ℚ) * B.bp') * x +
         (B.ap' - 2 * B.bp') * ((1 + y) * (1 + z) - w * x) := by
@@ -1561,7 +1569,7 @@ theorem thm_1_8_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
     intro h; have : 0 = 1 := congrArg Fin.val h; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, _, h11, h10, h1n, _, _, h00, hnn, h0n, hn0, _, _, _, _, _, _⟩
   have huM1 := Ep_inv_mulVec_uM1 hn1 hU
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uM1 p n) = 1 := by
@@ -1589,9 +1597,9 @@ theorem thm_1_8_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.3`):
+/-- **Theorem 1.4(iii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.3`):
 `det [Φ_0^-(j, k)]_{0 ≤ j, k ≤ n - 2}`. -/
-theorem thm_1_8_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 0 0 (n - 1) x y z w).det =
       w * x + (1 + y) * (1 - z) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
@@ -1599,7 +1607,7 @@ theorem thm_1_8_iii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n)
     intro h; have : 0 = 1 := congrArg Fin.val h; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, _, h11, h10, _, _, h1n, h00, hnn, _, h0n, _, _, _, _, _⟩
   have hn0 : (Ep ℚ p n)⁻¹ (Fin.last n) 0 = chiK ℚ p 2 := by
     rw [skew_entry_swap hskew (Fin.last n) 0, h0n, neg_neg]
@@ -1634,17 +1642,17 @@ theorem chapman_2003_conjecture {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMo
       (PhiMinus p 0 0 (n - 1) 0 0 0 0)ᵀ := by
     ext i j
     simp [PhiMinus]
-  rw [htr, Matrix.det_transpose, thm_1_8_iii_mod3 B 0 0 0 0]
+  rw [htr, Matrix.det_transpose, thm_1_4_iii_mod3 B 0 0 0 0]
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.5(ii)`):
+/-- **Theorem 1.4(iv), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.5(ii)`):
 `det [Φ_0^-(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 0 1 n x y z w).det =
       B.ap' * (w - x) + chiK ℚ p 2 *
         (B.bp' + (B.bp' - 1) * (y + z) + (((p : ℚ) + 1) * B.bp' - 2) * (y * z - w * x)) := by
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, h10, _, _, _, h00, _, _, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1667,12 +1675,12 @@ theorem thm_1_8_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.5(ii)`):
+/-- **Theorem 1.4(iv), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.5(ii)`):
 `det [Φ_0^-(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 0 1 n x y z w).det =
       w + x - B.etap * (y + z) := by
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, h10, _, _, _, h00, _, _, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1691,9 +1699,9 @@ theorem thm_1_8_iv_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(v), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.6(ii)`):
+/-- **Theorem 1.4(v), `p ≡ 1 (mod 4)`** (Sun's Conjecture `3.6(ii)`):
 `det [Φ_0^-(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_v_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_v_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     let ep' : ℚ := B.ap' - 2 * B.bp'
     (PhiMinus p 0 1 (n - 1) x y z w).det =
       ep' + chiK ℚ p 2 * ((2 * B.ap' - (p : ℚ) * B.bp') * x - B.bp' * w) +
@@ -1702,7 +1710,7 @@ theorem thm_1_8_v_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, h10, h1n, _, _, h00, hnn, h0n, hn0, _, _, _, _, _, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1729,15 +1737,15 @@ theorem thm_1_8_v_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(v), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.6(ii)`):
+/-- **Theorem 1.4(v), `p ≡ 3 (mod 4)`** (Sun's Conjecture `3.6(ii)`):
 `det [Φ_0^-(j, k)]_{1 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_v_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_v_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 0 1 (n - 1) x y z w).det =
       1 + (1 - B.etap * chiK ℚ p 2) * (2 * (w * x - y * z) + y - z) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, h10, _, _, h1n, h00, hnn, _, h0n, _, _, _, _, _⟩
   have hn0 : (Ep ℚ p n)⁻¹ (Fin.last n) 0 = chiK ℚ p 2 := by
     rw [skew_entry_swap hskew (Fin.last n) 0, h0n, neg_neg]
@@ -1763,15 +1771,15 @@ theorem thm_1_8_v_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(vi), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.7`):
+/-- **Theorem 1.4(vi), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.7`):
 `det [Φ_1^-(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_vi_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_vi_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 1 0 (n + 1) x y z w).det =
       ((p : ℚ) * B.bp' - B.ap') * (w * (1 - x) + (y + 1) * (z + 1)) +
         (p : ℚ) * (w * x - (y + 1) * z +
           chiK ℚ p 2 * (B.bp' - B.ap') * ((w + 1) * x - y * z)) := by
   have hn0 : 0 < n := by have := B.hn; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, _, h1n, _, _, _, _, _, _, _, _, _, hup_n, h1_up, hup_up⟩
   have hcol0 : ∀ j : Fin (n + 1),
       PhiMinus p 1 0 (n + 1) x y z w j 0 =
@@ -1807,14 +1815,14 @@ theorem thm_1_8_vi_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(vi), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.7`):
+/-- **Theorem 1.4(vi), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.7`):
 `det [Φ_1^-(j, k)]_{0 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_vi_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_vi_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 1 0 (n + 1) x y z w).det =
       1 - chiK ℚ p 2 * (p : ℚ) * x + w + y + ((p : ℚ) * chiK ℚ p 2 * B.etap - 1) * z +
         ((p : ℚ) * chiK ℚ p 2 * (1 + B.etap) - 1) * (y * z - w * x) := by
   have hn0 : 0 < n := by have := B.hn; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, _, _, _, h1n, _, _, _, _, _, _, hup_n, h1_up, hup_up⟩
   have hcol0 : ∀ j : Fin (n + 1),
       PhiMinus p 1 0 (n + 1) x y z w j 0 =
@@ -1846,9 +1854,9 @@ theorem thm_1_8_vi_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) 
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(vii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.8`):
+/-- **Theorem 1.4(vii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.8`):
 `det [Φ_1^-(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_vii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_vii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 1 0 n x y z w).det =
       ((p : ℚ) * B.bp' - B.ap') * ((w + 1) * x - y * z) +
         chiK ℚ p 2 * (w * x - (y + 1) * z) +
@@ -1856,7 +1864,7 @@ theorem thm_1_8_vii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, h10, h1n, _, _, _, _, _, hn0, _, _, _, _, _, _⟩
   have huM1 := Ep_inv_mulVec_uM1 hn1 hU
   have h1_uM1 : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uM1 p n) = 1 := by
@@ -1884,16 +1892,16 @@ theorem thm_1_8_vii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(vii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.8`):
+/-- **Theorem 1.4(vii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.8`):
 `det [Φ_1^-(j, k)]_{0 ≤ j, k ≤ n - 1}`. -/
-theorem thm_1_8_vii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_vii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 1 0 n x y z w).det =
       x - chiK ℚ p 2 * (w + y - z + 1) - B.etap * z +
         (1 + B.etap - chiK ℚ p 2) * (w * x - y * z) := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
   have hlast_ne1 : Fin.last n ≠ finOne hn1 := by
     intro h; have := B.hn; have : n = 1 := congrArg Fin.val h; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, h10, _, _, h1n, _, _, _, h0n, _, _, _, _, _⟩
   have hn0 : (Ep ℚ p n)⁻¹ (Fin.last n) 0 = chiK ℚ p 2 := by
     rw [skew_entry_swap hskew (Fin.last n) 0, h0n, neg_neg]
@@ -1919,16 +1927,16 @@ theorem thm_1_8_vii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n)
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(viii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.9`):
+/-- **Theorem 1.4(viii), `p ≡ 1 (mod 4)`** (Sun's Conjecture `4.9`):
 `det [Φ_1^-(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_viii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
+theorem thm_1_4_viii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (x y z w : ℚ) :
     (PhiMinus p 1 1 n x y z w).det =
       chiK ℚ p 2 * (((p : ℚ) - 1) / 2) * ((y + 1) * z - w * x) +
         ((p : ℚ) * B.bp' - B.ap') * ((w + 1) * x - y * z) +
         chiK ℚ p 2 * (B.bp' - B.ap') * (w * (1 - x) + (y + 1) * (z + 1)) := by
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have := B.hn; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, hu, h11, h10, h1n, _, _, _, _, _, hn0, _, _, hup0, _, h1_up, _⟩
   have h1u : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 1 := by
     rw [hu]; simp [oneVec, dotProduct_single]
@@ -1955,15 +1963,15 @@ theorem thm_1_8_viii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.8(viii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.9`):
+/-- **Theorem 1.4(viii), `p ≡ 3 (mod 4)`** (Sun's Conjecture `4.9`):
 `det [Φ_1^-(j, k)]_{1 ≤ j, k ≤ n}`. -/
-theorem thm_1_8_viii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
+theorem thm_1_4_viii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x y z w : ℚ) :
     (PhiMinus p 1 1 n x y z w).det =
       (w + 1) * x - y * z + chiK ℚ p 2 * ((y + 1) * (z - 1) - w * (x + 1)) +
         B.etap * (((p : ℚ) + 1) / 2) * (w * x - (y + 1) * z) := by
   have hlast_ne0 : (Fin.last n) ≠ 0 := by
     intro h; have := B.hn; have : n = 0 := congrArg Fin.val h; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, hu, h11, h10, _, _, h1n, _, _, _, h0n, _, hup0, _, h1_up, _⟩
   have hn0 : (Ep ℚ p n)⁻¹ (Fin.last n) 0 = chiK ℚ p 2 := by
     rw [skew_entry_swap hskew (Fin.last n) 0, h0n, neg_neg]
@@ -1990,24 +1998,24 @@ theorem thm_1_8_viii_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n
   simp (config := { failIfUnchanged := false }) only [he4, he3, he2, hc4, hc3, hc2]
   ring
 
-end Theorem1_8_ToeplitzAndChapman
+end Theorem1_4_ToeplitzAndChapman
 
-/-! ## Theorem 1.9: Resolution of Ren & Sun's Conjecture 1.1 and Exact Closed Form of `d_p` -/
+/-! ## Theorem 1.5: Resolution of Ren & Sun's Conjecture 1.1 and Exact Closed Form of `d_p` -/
 
-section Theorem1_9_RenSun
+section Theorem1_5_RenSun
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.9, `p ≡ 1 (mod 4)`** (Ren & Sun's Conjecture `1.1`, `arXiv:2507.18589`,
+/-- **Theorem 1.5, `p ≡ 1 (mod 4)`** (Ren & Sun's Conjecture `1.1`, `arXiv:2507.18589`,
 with **Exact Closed Form `d_p = ((p + 1)/2) a_p' - p b_p' ∈ ℤ`**, eqs. `(1.21)–(1.22)`):
 integrality of `d_p` is proved in `dp_integrality`. -/
-theorem thm_1_9_ren_sun_new_dp_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
+theorem thm_1_5_ren_sun_new_dp_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
     (x : ℚ) :
     let dp : ℚ := (((p : ℚ) + 1) / 2) * B.ap' - (p : ℚ) * B.bp'
     (RenSunMatrix p n x).det =
       chiK ℚ p 2 * (B.ap' - (((p : ℚ) + 1) / 2) * B.bp') + dp * x := by
   intro dp
   have hn1 : 1 ≤ n := by have := B.hn; omega
-  rcases thm_1_4_mod1 B with
+  rcases thm_1_3_mod1 B with
     ⟨hU, hdet, hsymm, _, h11, h10, _, h11_row, _, _, _, _, _, h01, _, _, _, _, _⟩
   have hsign : (-1 : ℚ) ^ (((finOne hn1 : Fin (n + 1)) : ℕ) + ((0 : Fin (n + 1)) : ℕ)) = -1 := by
     simp [finOne]
@@ -2027,13 +2035,13 @@ theorem thm_1_9_ren_sun_new_dp_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBrid
   ring
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.9, `p ≡ 3 (mod 4)`** (Ren & Sun's Conjecture `1.1`, character form):
+/-- **Theorem 1.5, `p ≡ 3 (mod 4)`** (Ren & Sun's Conjecture `1.1`, character form):
 `det C_p(x) = -χ(2) + (2 χ(2) η_p - (p - 1)/2) x`. -/
-theorem thm_1_9_ren_sun_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x : ℚ) :
+theorem thm_1_5_ren_sun_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x : ℚ) :
     (RenSunMatrix p n x).det =
       -chiK ℚ p 2 + (2 * chiK ℚ p 2 * B.etap - ((p : ℚ) - 1) / 2) * x := by
   have hn1 : 1 ≤ n := by have := B.hn; omega
-  rcases thm_1_3_mod3 B with
+  rcases thm_1_2_mod3 B with
     ⟨hU, hdet, hskew, _, h11, h10, h11_row, _, _, h00, _, h01, _, _, _, _, _, _⟩
   let tildeOne : Fin (n + 1) → ℚ := oneVec ℚ n - (2 : ℚ) • Pi.single 0 1
   have h1_tilde : dotProduct (oneVec ℚ n) ((Ep ℚ p n)⁻¹ *ᵥ tildeOne) = -2 * B.etap := by
@@ -2061,29 +2069,196 @@ theorem thm_1_9_ren_sun_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 
   simp (config := { failIfUnchanged := false }) only [he4, he3, he2]
   ring
 
-/-- **Theorem 1.9, `p ≡ 3 (mod 4)`** (Ren & Sun's Conjecture `1.1`, `(-1)^((p - 3) / 4)` form,
+/-- **Theorem 1.5, `p ≡ 3 (mod 4)`** (Ren & Sun's Conjecture `1.1`, `(-1)^((p - 3) / 4)` form,
 eq. `(1.21)`):
 `det C_p(x) = (-1)^((p - 3)/4) + (2 χ(2) η_p - (p - 1)/2) x`. -/
-theorem thm_1_9_ren_sun_mod3_pow {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x : ℚ) :
+theorem thm_1_5_ren_sun_mod3_pow {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) (x : ℚ) :
     (RenSunMatrix p n x).det =
       (-1 : ℚ) ^ ((p - 3) / 4) + (2 * chiK ℚ p 2 * B.etap - ((p : ℚ) - 1) / 2) * x := by
-  rw [thm_1_9_ren_sun_mod3 B x, ← neg_chiK_two_eq_pow_mod3 p B.hp_mod]
+  rw [thm_1_5_ren_sun_mod3 B x, ← neg_chiK_two_eq_pow_mod3 p B.hp_mod]
 
-end Theorem1_9_RenSun
+end Theorem1_5_RenSun
 
-/-! ## Unconditional Small-Prime Matrix Verifications (`p = 5`, `p = 7`)
+/-! ## Concrete `CyclotomicField p ℚ` Bridge Instantiations & Zero-Hypothesis Verifications
 
-Concrete zero-hypothesis `Matrix.det` polynomial evaluations over `ℚ` directly verifying
-the definitions of `PhiPlus`, `PhiMinus`, and `RenSunMatrix` against our closed-form theorems
-at `p = 5` (`n = 2`, `a_5 = b_5 = 1/2`, `a_5' = b_5' = 2`, `n_5 = 1`, `d_5 = -4`) and
-`p = 7` (`n = 3`, `η_7 = 1`).
+Concrete zero-hypothesis inhabitants of all four bridge structures (`HankelBridgeMod1`,
+`HankelBridgeMod3`, `ToeplitzBridgeMod1`, `ToeplitzBridgeMod3`) over Mathlib's canonical
+`CyclotomicField p ℚ`, together with zero-hypothesis `Matrix.det` polynomial evaluations over `ℚ`
+at:
+* `p = 5` (`n = 2`, `p ≡ 5 mod 8`, `a_5 = b_5 = 1/2`, `a_5' = 2, b_5' = 1`, `n_5 = 1`, `d_5 = 1`),
+* `p = 7` (`n = 3`, `p ≡ 7 mod 8`, `χ(2) = 1`, `η_7 = 1`),
+* `p = 11` (`n = 5`, `p ≡ 3 mod 8`, `χ(2) = -1`, `η_{11} = 1`), and
+* `p = 13` (`n = 6`, `p ≡ 5 mod 8`, `χ(2) = -1`, `a_{13}' = 18, b_{13}' = 5`, `d_{13} = 61`).
 -/
 
 section UnconditionalSmallPrimeVerifications
 
+set_option linter.unusedSimpArgs false
+
+open Polynomial
+
 instance fact_prime_5 : Fact (Nat.Prime 5) := ⟨by decide⟩
 
 instance fact_prime_7 : Fact (Nat.Prime 7) := ⟨by decide⟩
+
+instance fact_prime_11 : Fact (Nat.Prime 11) := ⟨by decide⟩
+
+instance fact_prime_13 : Fact (Nat.Prime 13) := ⟨by decide⟩
+
+private lemma primRoot_pow_mod {E : Type*} [CommMonoid E] {p : ℕ} {ζ : E}
+    (hζ : IsPrimitiveRoot ζ p) (k : ℕ) :
+    ζ ^ k = ζ ^ (k % p) := by
+  conv_lhs => rw [← Nat.mod_add_div k p]
+  rw [pow_add, pow_mul, hζ.pow_eq_one, one_pow, mul_one]
+
+private lemma geom_sum_mul_sub_one {E : Type*} [CommRing E] (ζ : E) :
+    ∀ m : ℕ, (∑ k ∈ Finset.range m, ζ ^ k) * (ζ - 1) = ζ ^ m - 1
+  | 0 => by simp
+  | m + 1 => by
+    rw [Finset.sum_range_succ, add_mul, geom_sum_mul_sub_one ζ m, pow_succ]
+    ring
+
+private lemma primRoot_geom_sum_zero {E : Type*} [Field E] {p : ℕ} (hp : 1 < p)
+    {ζ : E} (hζ : IsPrimitiveRoot ζ p) :
+    ∑ k ∈ Finset.range p, ζ ^ k = 0 := by
+  have hne1 : ζ - 1 ≠ 0 := sub_ne_zero.mpr (hζ.ne_one hp)
+  apply mul_right_cancel₀ hne1
+  rw [geom_sum_mul_sub_one, hζ.pow_eq_one, sub_self, zero_mul]
+
+private def finEquivZMod (p : ℕ) [Fact p.Prime] : Fin p ≃ ZMod p where
+  toFun i := (i.val : ZMod p)
+  invFun a := ⟨a.val, a.val_lt⟩
+  left_inv i := by
+    have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+    ext; simp [ZMod.val_natCast, Nat.mod_eq_of_lt i.isLt]
+  right_inv a := by simp
+
+private lemma gaussTau_eq_sum_range {E : Type*} [Field E] (p : ℕ) [Fact p.Prime] (ζ : E) :
+    gaussTau p ζ = ∑ k ∈ Finset.range p, (legendreSym p (k : ℤ) : E) * ζ ^ k := by
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  unfold gaussTau chiMod chiK zetaMod
+  rw [← Equiv.sum_comp (finEquivZMod p)]
+  have hcongr : (∑ i : Fin p,
+      (legendreSym p (((finEquivZMod p i).val : ℤ)) : E) * ζ ^ (finEquivZMod p i).val) =
+      ∑ i : Fin p, (legendreSym p (i.val : ℤ) : E) * ζ ^ i.val := by
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hv : (finEquivZMod p i).val = i.val := by
+      dsimp [finEquivZMod]
+      rw [ZMod.val_natCast, Nat.mod_eq_of_lt i.isLt]
+    rw [hv]
+  rw [hcongr]
+  exact Fin.sum_univ_eq_sum_range (fun k : ℕ => (legendreSym p (k : ℤ) : E) * ζ ^ k) p
+
+private lemma prod_univ_erase_zero_fin {M : Type*} [CommMonoid M] {n : ℕ}
+    (f : Fin (n + 1) → M) :
+    ∏ s ∈ Finset.univ.erase (0 : Fin (n + 1)), f s = ∏ i : Fin n, f i.succ := by
+  let g : Fin (n + 1) → M := fun s => if s = 0 then 1 else f s
+  have h1 : ∏ s : Fin (n + 1), g s = ∏ s ∈ Finset.univ.erase (0 : Fin (n + 1)), f s := by
+    rw [← Finset.mul_prod_erase Finset.univ g (Finset.mem_univ 0)]
+    simp only [g, ↓reduceIte, one_mul]
+    refine Finset.prod_congr rfl fun s hs => ?_
+    simp [Finset.ne_of_mem_erase hs]
+  have h2 : ∏ s : Fin (n + 1), g s = ∏ i : Fin n, f i.succ := by
+    rw [Fin.prod_univ_succ]
+    simp [g, Fin.succ_ne_zero]
+  exact h1.symm.trans h2
+
+private lemma F_poly_deriv_eval_one_eq {E : Type*} [Field E] {p n : ℕ} [Fact p.Prime]
+    {ζ : E} (hζ : IsPrimitiveRoot ζ p) :
+    (derivative (F_poly p n ζ)).eval 1 = ∏ k ∈ Finset.range n, (1 - ζ ^ ((k + 1) ^ 2)) := by
+  have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
+  have h0 : xr p n ζ 0 = 1 := xr_zero p n ζ
+  rw [← h0, ← Fr_poly_eval_self ζ 0, h0]
+  unfold Fr_poly
+  rw [Polynomial.eval_prod, prod_univ_erase_zero_fin]
+  have hcongr : (∏ i : Fin n, (Polynomial.eval (1 : E) (X - C (xr p n ζ i.succ)))) =
+      ∏ i : Fin n, (1 - ζ ^ ((i.val + 1) ^ 2)) := by
+    refine Finset.prod_congr rfl fun i _ => ?_
+    simp only [Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C, xr, zetaMod,
+      Fin.val_succ]
+    have hv : (((i.val + 1 : ℕ) : ZMod p) ^ 2).val = ((i.val + 1) ^ 2) % p := by
+      rw [← Nat.cast_pow, ZMod.val_natCast]
+    rw [hv, ← primRoot_pow_mod hζ]
+  rw [hcongr]
+  exact Fin.prod_univ_eq_prod_range (fun k : ℕ => 1 - ζ ^ ((k + 1) ^ 2)) n
+
+private lemma gPoly_deriv_eval_one_eq {E : Type*} [Field E] [CharZero E] (p n : ℕ) (ζ : E) :
+    (derivative (gPoly p n ζ)).eval 1 = ∏ k ∈ Finset.range n, (1 - ζ ^ (2 * (k + 1))) := by
+  have h0 : yiNode p n ζ 0 = 1 := yiNode_zero p n ζ
+  have hev := gLagrange_eval_yi p n ζ 0 0
+  simp only [↓reduceIte, h0] at hev
+  rw [← hev]
+  unfold gLagrange
+  rw [Polynomial.eval_prod, prod_univ_erase_zero_fin]
+  have hcongr : (∏ i : Fin n, Polynomial.eval (1 : E) (X - C (yiNode p n ζ i.succ))) =
+      ∏ i : Fin n, (1 - ζ ^ (2 * (i.val + 1))) := by
+    refine Finset.prod_congr rfl fun i _ => ?_
+    simp [yiNode, qRoot, pow_mul]
+  rw [hcongr]
+  exact Fin.prod_univ_eq_prod_range (fun k : ℕ => 1 - ζ ^ (2 * (k + 1))) n
+
+private lemma DeltaVal_eq_prod_range {E : Type*} [Field E] [CharZero E] {p n : ℕ}
+    [Fact p.Prime] (hpn : p = 2 * n + 1) (ζ : E) :
+    DeltaVal p n ζ =
+      ∏ k ∈ Finset.range n, ((legendreSym p ((k + 1 : ℕ) : ℤ) : E) * ζ ^ (k + 1)) := by
+  unfold DeltaVal
+  rw [Fin.prod_univ_succ, aiNode_zero, one_mul]
+  have hcongr : (∏ i : Fin n, aiNode p n ζ i.succ) =
+      ∏ i : Fin n, ((legendreSym p ((i.val + 1 : ℕ) : ℤ) : E) * ζ ^ (i.val + 1)) := by
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [aiNode_of_ne_zero hpn ζ (Fin.succ_ne_zero i)]
+    simp [chiK]
+  rw [hcongr]
+  exact Fin.prod_univ_eq_prod_range
+    (fun k : ℕ => (legendreSym p ((k + 1 : ℕ) : ℤ) : E) * ζ ^ (k + 1)) n
+
+private lemma D1Poly_eval_eq_prod_range {E : Type*} [Field E] [CharZero E] {p n : ℕ}
+    [Fact p.Prime] (hpn : p = 2 * n + 1) (ζ : E) (c : E) :
+    (D1Poly p n ζ).eval c =
+      ∏ k ∈ Finset.range n, (1 + ((legendreSym p ((k + 1 : ℕ) : ℤ) : E) * ζ ^ (k + 1)) * c) := by
+  unfold D1Poly
+  rw [Polynomial.eval_prod, prod_univ_erase_zero_fin]
+  have hcongr : (∏ i : Fin n, Polynomial.eval c (1 + C (aiNode p n ζ i.succ) * X)) =
+      ∏ i : Fin n, (1 + ((legendreSym p ((i.val + 1 : ℕ) : ℤ) : E) * ζ ^ (i.val + 1)) * c) := by
+    refine Finset.prod_congr rfl fun i _ => ?_
+    rw [aiNode_of_ne_zero hpn ζ (Fin.succ_ne_zero i)]
+    simp [chiK]
+  rw [hcongr]
+  exact Fin.prod_univ_eq_prod_range
+    (fun k : ℕ => 1 + ((legendreSym p ((k + 1 : ℕ) : ℤ) : E) * ζ ^ (k + 1)) * c) n
+
+private lemma Ep_rat_det_eq_intCast (p n : ℕ) [Fact p.Prime] :
+    (Ep ℚ p n).det = ((Ep ℤ p n).det : ℚ) := by
+  have hmap : (Int.castRingHom ℚ).mapMatrix (Ep ℤ p n) = Ep ℚ p n := by
+    ext i j; simp [Ep, chiK]
+  rw [← hmap, ← RingHom.map_det]
+  rfl
+
+private lemma Hp_rat_det_eq_intCast (p n : ℕ) [Fact p.Prime] :
+    (Hp ℚ p n).det = ((Hp ℤ p n).det : ℚ) := by
+  have hmap : (Int.castRingHom ℚ).mapMatrix (Hp ℤ p n) = Hp ℚ p n := by
+    ext i j; simp [Hp, chiK]
+  rw [← hmap, ← RingHom.map_det]
+  rfl
+
+private lemma int_det_eq_of_finRotate_col_lu {m : ℕ}
+    (A L U : Matrix (Fin m) (Fin m) ℤ) (s lprod uprod d : ℤ)
+    (hs : ((Equiv.Perm.sign (finRotate m) : ℤˣ) : ℤ) = s)
+    (hL : L.IsLowerTriangular) (hU : U.IsUpperTriangular)
+    (hLU : L * A.submatrix id (finRotate m) = U)
+    (hlp : ∏ i : Fin m, L i i = lprod) (hup : ∏ i : Fin m, U i i = uprod)
+    (hls_ne : lprod * s ≠ 0) (heq : lprod * s * d = uprod) :
+    A.det = d := by
+  have hperm : (A.submatrix id (finRotate m)).det = s * A.det := by
+    have htr : (A.submatrix id (finRotate m))ᵀ = Aᵀ.submatrix (finRotate m) id := rfl
+    rw [← Matrix.det_transpose, htr, Matrix.det_permute, hs, Int.cast_id, Matrix.det_transpose]
+  apply mul_left_cancel₀ hls_ne
+  calc
+    lprod * s * A.det = L.det * (A.submatrix id (finRotate m)).det := by
+      rw [Matrix.det_of_isLowerTriangular L hL, hlp, hperm, mul_assoc]
+    _ = U.det := by rw [← Matrix.det_mul, hLU]
+    _ = uprod := by rw [Matrix.det_of_isUpperTriangular hU, hup]
+    _ = lprod * s * d := heq.symm
 
 private lemma chiK_5_vals :
     chiK ℚ 5 (-1) = 1 ∧ chiK ℚ 5 0 = 0 ∧ chiK ℚ 5 1 = 1 ∧
@@ -2097,62 +2272,473 @@ private lemma chiK_7_vals :
   unfold chiK
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> exact_mod_cast (by decide : legendreSym 7 _ = _)
 
-/-- Unconditional verification of our **new `p ≡ 1 (mod 4)` Theorem 1.6(v)** at `p = 5` (`n = 2`,
+/-- Concrete zero-hypothesis inhabitant of `HankelBridgeMod1 5 2` over `CyclotomicField 5 ℚ`. -/
+noncomputable def hankelBridge5 : HankelBridgeMod1 5 2 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  ap := 1 / 2
+  bp := 1 / 2
+  hap := by norm_num
+  hbp := by norm_num
+  hpell := by norm_num
+  hFp1 := by
+    have hζ : IsPrimitiveRoot (cycloZeta 5) 5 := cycloZeta_isPrimitiveRoot 5
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 5) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz4 : (cycloZeta 5) ^ 4 =
+        -(1 + cycloZeta 5 + (cycloZeta 5) ^ 2 + (cycloZeta 5) ^ 3) := by
+      linear_combination hsum
+    have hl : legendreSym 5 0 = 0 ∧ legendreSym 5 1 = 1 ∧ legendreSym 5 2 = -1 ∧
+        legendreSym 5 3 = -1 ∧ legendreSym 5 4 = 1 := by decide
+    rcases hl with ⟨hl0, hl1, hl2, hl3, hl4⟩
+    rw [F_poly_deriv_eval_one_eq hζ, gaussTau_eq_sum_range]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [hl0, hl1, hl2, hl3, hl4]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 5, primRoot_pow_mod hζ 6, primRoot_pow_mod hζ 7, primRoot_pow_mod hζ 8]
+    norm_num
+    rw [hz4]
+    ring
+  hdetHp := by
+    rw [Hp_rat_det_eq_intCast, (by decide : (Hp ℤ 5 2).det = 2), chiK_5_vals.2.2.2.1]
+    norm_num
+
+/-- Concrete zero-hypothesis inhabitant of `ToeplitzBridgeMod1 5 2` over `CyclotomicField 5 ℚ`. -/
+noncomputable def toeplitzBridge5 : ToeplitzBridgeMod1 5 2 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  ap' := 2
+  bp' := 1
+  hap' := by norm_num
+  hbp' := by norm_num
+  hpell' := by norm_num
+  hg1 := by
+    unfold ToeplitzG1Mod1
+    have hζ : IsPrimitiveRoot (cycloZeta 5) 5 := cycloZeta_isPrimitiveRoot 5
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 5) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz4 : (cycloZeta 5) ^ 4 =
+        -(1 + cycloZeta 5 + (cycloZeta 5) ^ 2 + (cycloZeta 5) ^ 3) := by
+      linear_combination hsum
+    have hl : legendreSym 5 0 = 0 ∧ legendreSym 5 1 = 1 ∧ legendreSym 5 2 = -1 ∧
+        legendreSym 5 3 = -1 ∧ legendreSym 5 4 = 1 := by decide
+    rcases hl with ⟨hl0, hl1, hl2, hl3, hl4⟩
+    rw [gPoly_deriv_eval_one_eq, gaussTau_eq_sum_range,
+      DeltaVal_eq_prod_range (by rfl : 5 = 2 * 2 + 1)]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [hl0, hl1, hl2, hl3, hl4]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 5, primRoot_pow_mod hζ 6, primRoot_pow_mod hζ 7]
+    norm_num
+    simp (config := { failIfUnchanged := false }) only [hz4]
+    ring
+  heta' := by
+    unfold ToeplitzD1RatioMod1
+    have hζ : IsPrimitiveRoot (cycloZeta 5) 5 := cycloZeta_isPrimitiveRoot 5
+    have hl : legendreSym 5 0 = 0 ∧ legendreSym 5 1 = 1 ∧ legendreSym 5 2 = -1 ∧
+        legendreSym 5 3 = -1 ∧ legendreSym 5 4 = 1 := by decide
+    rcases hl with ⟨hl0, hl1, hl2, hl3, hl4⟩
+    rw [D1Poly_eval_eq_prod_range (by rfl : 5 = 2 * 2 + 1),
+      D1Poly_eval_eq_prod_range (by rfl : 5 = 2 * 2 + 1), gaussTau_eq_sum_range]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [hl0, hl1, hl2, hl3, hl4]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 5, primRoot_pow_mod hζ 6, primRoot_pow_mod hζ 7]
+    norm_num
+    ring
+  hdetEp := by
+    rw [Ep_rat_det_eq_intCast, (by decide : (Ep ℤ 5 2).det = -2)]
+    norm_num
+
+/-- Concrete zero-hypothesis inhabitant of `HankelBridgeMod3 7 3` over `CyclotomicField 7 ℚ`. -/
+noncomputable def hankelBridge7 : HankelBridgeMod3 7 3 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  etap := 1
+  hetap_sq := by norm_num
+  hFp1 := by
+    have hζ : IsPrimitiveRoot (cycloZeta 7) 7 := cycloZeta_isPrimitiveRoot 7
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 7) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz6 : (cycloZeta 7) ^ 6 =
+        -(1 + cycloZeta 7 + (cycloZeta 7) ^ 2 + (cycloZeta 7) ^ 3 +
+          (cycloZeta 7) ^ 4 + (cycloZeta 7) ^ 5) := by
+      linear_combination hsum
+    have hl : legendreSym 7 0 = 0 ∧ legendreSym 7 1 = 1 ∧ legendreSym 7 2 = 1 ∧
+        legendreSym 7 3 = -1 ∧ legendreSym 7 4 = 1 ∧ legendreSym 7 5 = -1 ∧
+        legendreSym 7 6 = -1 := by decide
+    rcases hl with ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    rw [F_poly_deriv_eval_one_eq hζ, gaussTau_eq_sum_range]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [h0, h1, h2, h3, h4, h5, h6]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 7, primRoot_pow_mod hζ 8, primRoot_pow_mod hζ 9,
+      primRoot_pow_mod hζ 10, primRoot_pow_mod hζ 11, primRoot_pow_mod hζ 12,
+      primRoot_pow_mod hζ 13, primRoot_pow_mod hζ 14]
+    norm_num
+    rw [hz6]
+    ring
+  hdetHp := by
+    rw [Hp_rat_det_eq_intCast, (by decide : (Hp ℤ 7 3).det = 8)]
+    norm_num
+
+/-- Concrete zero-hypothesis inhabitant of `ToeplitzBridgeMod3 7 3` over `CyclotomicField 7 ℚ`. -/
+noncomputable def toeplitzBridge7 : ToeplitzBridgeMod3 7 3 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  etap := 1
+  hetap_sq := by norm_num
+  hg1 := by
+    unfold ToeplitzG1Mod3
+    have hζ : IsPrimitiveRoot (cycloZeta 7) 7 := cycloZeta_isPrimitiveRoot 7
+    have hl : legendreSym 7 0 = 0 ∧ legendreSym 7 1 = 1 ∧ legendreSym 7 2 = 1 ∧
+        legendreSym 7 3 = -1 ∧ legendreSym 7 4 = 1 ∧ legendreSym 7 5 = -1 ∧
+        legendreSym 7 6 = -1 := by decide
+    rcases hl with ⟨h0, h1, h2, h3, h4, h5, h6⟩
+    have hc2 : chiK (CycloField 7) 7 2 = 1 := by unfold chiK; rw [h2]; simp
+    rw [gPoly_deriv_eval_one_eq, hc2, gaussTau_eq_sum_range,
+      DeltaVal_eq_prod_range (by rfl : 7 = 2 * 3 + 1)]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [h0, h1, h2, h3, h4, h5, h6]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 7, primRoot_pow_mod hζ 8, primRoot_pow_mod hζ 9,
+      primRoot_pow_mod hζ 10, primRoot_pow_mod hζ 11, primRoot_pow_mod hζ 12]
+    norm_num
+    ring
+  hdetEp := by
+    rw [Ep_rat_det_eq_intCast, (by decide : (Ep ℤ 7 3).det = 1)]
+    norm_num
+
+/-- Concrete zero-hypothesis inhabitant of `ToeplitzBridgeMod3 11 5` over `CyclotomicField 11 ℚ`
+(`p = 11 ≡ 3 mod 8`, `χ(2) = -1`, `η_{11} = 1`). -/
+noncomputable def toeplitzBridge11 : ToeplitzBridgeMod3 11 5 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  etap := 1
+  hetap_sq := by norm_num
+  hg1 := by
+    unfold ToeplitzG1Mod3
+    have hζ : IsPrimitiveRoot (cycloZeta 11) 11 := cycloZeta_isPrimitiveRoot 11
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 11) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz10 : (cycloZeta 11) ^ 10 =
+        -(1 + cycloZeta 11 + (cycloZeta 11) ^ 2 + (cycloZeta 11) ^ 3 + (cycloZeta 11) ^ 4 +
+          (cycloZeta 11) ^ 5 + (cycloZeta 11) ^ 6 + (cycloZeta 11) ^ 7 + (cycloZeta 11) ^ 8 +
+          (cycloZeta 11) ^ 9) := by
+      linear_combination hsum
+    have hl : legendreSym 11 0 = 0 ∧ legendreSym 11 1 = 1 ∧ legendreSym 11 2 = -1 ∧
+        legendreSym 11 3 = 1 ∧ legendreSym 11 4 = 1 ∧ legendreSym 11 5 = 1 ∧
+        legendreSym 11 6 = -1 ∧ legendreSym 11 7 = -1 ∧ legendreSym 11 8 = -1 ∧
+        legendreSym 11 9 = 1 ∧ legendreSym 11 10 = -1 := by decide
+    rcases hl with ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
+    have hc2 : chiK (CycloField 11) 11 2 = -1 := by unfold chiK; rw [h2]; simp
+    rw [gPoly_deriv_eval_one_eq, hc2, gaussTau_eq_sum_range,
+      DeltaVal_eq_prod_range (by rfl : 11 = 2 * 5 + 1)]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 11, primRoot_pow_mod hζ 12, primRoot_pow_mod hζ 13,
+      primRoot_pow_mod hζ 14, primRoot_pow_mod hζ 15, primRoot_pow_mod hζ 16,
+      primRoot_pow_mod hζ 17, primRoot_pow_mod hζ 18, primRoot_pow_mod hζ 19,
+      primRoot_pow_mod hζ 20, primRoot_pow_mod hζ 21, primRoot_pow_mod hζ 22,
+      primRoot_pow_mod hζ 23, primRoot_pow_mod hζ 24, primRoot_pow_mod hζ 25,
+      primRoot_pow_mod hζ 26, primRoot_pow_mod hζ 27, primRoot_pow_mod hζ 28,
+      primRoot_pow_mod hζ 29, primRoot_pow_mod hζ 30]
+    norm_num
+    simp (config := { failIfUnchanged := false }) only [hz10]
+    ring
+  hdetEp := by
+    let L11 : Matrix (Fin 6) (Fin 6) ℤ := ![
+      ![1, 0, 0, 0, 0, 0],
+      ![0, -1, 0, 0, 0, 0],
+      ![-1, -1, -1, 0, 0, 0],
+      ![0, -1, -1, -1, 0, 0],
+      ![-1, 1, 1, 1, -1, 0],
+      ![0, -1, 1, 1, 1, -1]
+    ]
+    let U11 : Matrix (Fin 6) (Fin 6) ℤ := ![
+      ![-1, 1, -1, -1, -1, 0],
+      ![0, 1, -1, 1, 1, -1],
+      ![0, 0, 1, 1, 3, 0],
+      ![0, 0, 0, 1, 1, -1],
+      ![0, 0, 0, 0, 1, 0],
+      ![0, 0, 0, 0, 0, -1]
+    ]
+    have hdetZ : (Ep ℤ 11 5).det = 1 :=
+      int_det_eq_of_finRotate_col_lu (Ep ℤ 11 5) L11 U11 (-1) (-1) 1 1
+        (by decide)
+        (fun i j hij => by revert i j hij; decide)
+        (fun i j hij => by revert i j hij; decide)
+        (Matrix.ext fun i j => by revert i j; decide)
+        (by decide) (by decide) (by decide) (by decide)
+    rw [Ep_rat_det_eq_intCast, hdetZ]
+    norm_num
+
+/-- Concrete zero-hypothesis inhabitant of `ToeplitzBridgeMod1 13 6` over `CyclotomicField 13 ℚ`
+(`p = 13 ≡ 5 mod 8`, `χ(2) = -1`, `a_{13}' = 18`, `b_{13}' = 5`). -/
+noncomputable def toeplitzBridge13 : ToeplitzBridgeMod1 13 6 where
+  hpn := rfl
+  hn := by decide
+  hp_mod := rfl
+  ap' := 18
+  bp' := 5
+  hap' := by norm_num
+  hbp' := by norm_num
+  hpell' := by norm_num
+  hg1 := by
+    unfold ToeplitzG1Mod1
+    have hζ : IsPrimitiveRoot (cycloZeta 13) 13 := cycloZeta_isPrimitiveRoot 13
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 13) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz12 : (cycloZeta 13) ^ 12 =
+        -(1 + cycloZeta 13 + (cycloZeta 13) ^ 2 + (cycloZeta 13) ^ 3 + (cycloZeta 13) ^ 4 +
+          (cycloZeta 13) ^ 5 + (cycloZeta 13) ^ 6 + (cycloZeta 13) ^ 7 + (cycloZeta 13) ^ 8 +
+          (cycloZeta 13) ^ 9 + (cycloZeta 13) ^ 10 + (cycloZeta 13) ^ 11) := by
+      linear_combination hsum
+    have hl : legendreSym 13 0 = 0 ∧ legendreSym 13 1 = 1 ∧ legendreSym 13 2 = -1 ∧
+        legendreSym 13 3 = 1 ∧ legendreSym 13 4 = 1 ∧ legendreSym 13 5 = -1 ∧
+        legendreSym 13 6 = -1 ∧ legendreSym 13 7 = -1 ∧ legendreSym 13 8 = -1 ∧
+        legendreSym 13 9 = 1 ∧ legendreSym 13 10 = 1 ∧ legendreSym 13 11 = -1 ∧
+        legendreSym 13 12 = 1 := by decide
+    rcases hl with ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+    rw [gPoly_deriv_eval_one_eq, gaussTau_eq_sum_range,
+      DeltaVal_eq_prod_range (by rfl : 13 = 2 * 6 + 1)]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 13, primRoot_pow_mod hζ 14, primRoot_pow_mod hζ 15,
+      primRoot_pow_mod hζ 16, primRoot_pow_mod hζ 17, primRoot_pow_mod hζ 18,
+      primRoot_pow_mod hζ 19, primRoot_pow_mod hζ 20, primRoot_pow_mod hζ 21,
+      primRoot_pow_mod hζ 22, primRoot_pow_mod hζ 23, primRoot_pow_mod hζ 24,
+      primRoot_pow_mod hζ 25, primRoot_pow_mod hζ 26, primRoot_pow_mod hζ 27,
+      primRoot_pow_mod hζ 28, primRoot_pow_mod hζ 29, primRoot_pow_mod hζ 30,
+      primRoot_pow_mod hζ 31, primRoot_pow_mod hζ 32, primRoot_pow_mod hζ 33,
+      primRoot_pow_mod hζ 34, primRoot_pow_mod hζ 35, primRoot_pow_mod hζ 36,
+      primRoot_pow_mod hζ 37, primRoot_pow_mod hζ 38, primRoot_pow_mod hζ 39,
+      primRoot_pow_mod hζ 40, primRoot_pow_mod hζ 41, primRoot_pow_mod hζ 42]
+    norm_num
+    simp (config := { failIfUnchanged := false }) only [hz12]
+    ring
+  heta' := by
+    unfold ToeplitzD1RatioMod1
+    have hζ : IsPrimitiveRoot (cycloZeta 13) 13 := cycloZeta_isPrimitiveRoot 13
+    have hsum := primRoot_geom_sum_zero (by decide : 1 < 13) hζ
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hsum
+    have hz12 : (cycloZeta 13) ^ 12 =
+        -(1 + cycloZeta 13 + (cycloZeta 13) ^ 2 + (cycloZeta 13) ^ 3 + (cycloZeta 13) ^ 4 +
+          (cycloZeta 13) ^ 5 + (cycloZeta 13) ^ 6 + (cycloZeta 13) ^ 7 + (cycloZeta 13) ^ 8 +
+          (cycloZeta 13) ^ 9 + (cycloZeta 13) ^ 10 + (cycloZeta 13) ^ 11) := by
+      linear_combination hsum
+    have hl : legendreSym 13 0 = 0 ∧ legendreSym 13 1 = 1 ∧ legendreSym 13 2 = -1 ∧
+        legendreSym 13 3 = 1 ∧ legendreSym 13 4 = 1 ∧ legendreSym 13 5 = -1 ∧
+        legendreSym 13 6 = -1 ∧ legendreSym 13 7 = -1 ∧ legendreSym 13 8 = -1 ∧
+        legendreSym 13 9 = 1 ∧ legendreSym 13 10 = 1 ∧ legendreSym 13 11 = -1 ∧
+        legendreSym 13 12 = 1 := by decide
+    rcases hl with ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+    -- Reduce `D1Poly(-1)` first so `simp` stays at tiny syntax depth (`≤ 22` terms)
+    have hDm1 : (D1Poly 13 6 (cycloZeta 13)).eval (-1) =
+        (1 - cycloZeta 13) * (1 + (cycloZeta 13) ^ 2) * (1 - (cycloZeta 13) ^ 3) *
+          (1 - (cycloZeta 13) ^ 4) * (1 + (cycloZeta 13) ^ 5) * (1 + (cycloZeta 13) ^ 6) := by
+      rw [D1Poly_eval_eq_prod_range (by rfl : 13 = 2 * 6 + 1)]
+      simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul, Nat.reduceAdd,
+        Nat.cast_one, Nat.cast_ofNat, h1, h2, h3, h4, h5, h6, Int.cast_one, Int.cast_neg]
+      ring
+    have hDm1_red : (D1Poly 13 6 (cycloZeta 13)).eval (-1) =
+        3 - 3 * cycloZeta 13 + (cycloZeta 13) ^ 2 - 3 * (cycloZeta 13) ^ 3 +
+          3 * (cycloZeta 13) ^ 5 - (cycloZeta 13) ^ 6 + 3 * (cycloZeta 13) ^ 7 -
+          3 * (cycloZeta 13) ^ 8 - (cycloZeta 13) ^ 9 - (cycloZeta 13) ^ 10 +
+          (cycloZeta 13) ^ 11 + (cycloZeta 13) ^ 12 := by
+      rw [hDm1]
+      ring_nf
+      simp (config := { failIfUnchanged := false }) only [
+        primRoot_pow_mod hζ 13, primRoot_pow_mod hζ 14, primRoot_pow_mod hζ 15,
+        primRoot_pow_mod hζ 16, primRoot_pow_mod hζ 17, primRoot_pow_mod hζ 18,
+        primRoot_pow_mod hζ 19, primRoot_pow_mod hζ 20, primRoot_pow_mod hζ 21]
+      norm_num
+      ring
+    rw [hDm1_red, D1Poly_eval_eq_prod_range (by rfl : 13 = 2 * 6 + 1), gaussTau_eq_sum_range]
+    simp only [Finset.prod_range_succ, Finset.prod_range_zero, one_mul,
+      Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    norm_num [h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12]
+    ring_nf
+    simp (config := { failIfUnchanged := false }) only [
+      primRoot_pow_mod hζ 13, primRoot_pow_mod hζ 14, primRoot_pow_mod hζ 15,
+      primRoot_pow_mod hζ 16, primRoot_pow_mod hζ 17, primRoot_pow_mod hζ 18,
+      primRoot_pow_mod hζ 19, primRoot_pow_mod hζ 20, primRoot_pow_mod hζ 21,
+      primRoot_pow_mod hζ 22, primRoot_pow_mod hζ 23, primRoot_pow_mod hζ 24]
+    norm_num
+    simp (config := { failIfUnchanged := false }) only [hz12]
+    ring
+  hdetEp := by
+    let L13 : Matrix (Fin 7) (Fin 7) ℤ := ![
+      ![1, 0, 0, 0, 0, 0, 0],
+      ![0, 1, 0, 0, 0, 0, 0],
+      ![-1, -1, 1, 0, 0, 0, 0],
+      ![2, 1, -1, 1, 0, 0, 0],
+      ![-3, 1, -1, 1, 5, 0, 0],
+      ![-8, -9, -5, 5, 11, 7, 0],
+      ![-5, -17, -21, -5, 15, 19, 13]
+    ]
+    let U13 : Matrix (Fin 7) (Fin 7) ℤ := ![
+      ![1, -1, 1, 1, -1, -1, 0],
+      ![0, 1, -1, 1, 1, -1, 1],
+      ![0, 0, 1, -3, 1, 3, -2],
+      ![0, 0, 0, 5, -3, -3, 3],
+      ![0, 0, 0, 0, 7, -3, 8],
+      ![0, 0, 0, 0, 0, 13, 5],
+      ![0, 0, 0, 0, 0, 0, -18]
+    ]
+    have hdetZ : (Ep ℤ 13 6).det = -18 :=
+      int_det_eq_of_finRotate_col_lu (Ep ℤ 13 6) L13 U13 1 455 (-8190) (-18)
+        (by decide)
+        (fun i j hij => by revert i j hij; decide)
+        (fun i j hij => by revert i j hij; decide)
+        (Matrix.ext fun i j => by revert i j; decide)
+        (by decide) (by decide) (by decide) (by decide)
+    rw [Ep_rat_det_eq_intCast, hdetZ]
+    norm_num
+
+/-- Unconditional verification of our **`p ≡ 1 (mod 4)` Theorem 1.8(v)** at `p = 5` (`n = 2`,
 `a_5 = b_5 = 1/2`, `χ(2) = -1`, `α_5 = -4`, `β_5 = -2`, `β_5 - α_5 = 2`, `2^{2-3} = 1/2`). -/
-theorem unconditional_p5_new_thm_1_6_v (x y z w : ℚ) :
+theorem unconditional_p5_new_thm_1_8_v (x y z w : ℚ) :
     (PhiPlus 5 (-1) 0 2 x y z w).det =
       (-1 : ℚ) * (1 / 2) *
         ((-4) * x + (-2) * (w + y + z + 1) + 2 * (y * z - w * x)) := by
-  rcases chiK_5_vals with ⟨hm1, h0, h1, _, _, _⟩
-  rw [Matrix.det_fin_two]
-  simp only [PhiPlus, of_apply, Fin.val_zero, Fin.val_one]
-  norm_num [hm1, h0, h1]
-  ring
+  have h := thm_1_8_v_new_mod1 hankelBridge5 x y z w
+  have hc2 : chiK ℚ 5 2 = -1 := chiK_5_vals.2.2.2.1
+  dsimp [hankelBridge5] at h
+  rw [h, hc2]
+  norm_num
 
-/-- Unconditional verification of **Theorem 1.7(ii) (`n_5 = 1`)** at `p = 5` (`n = 2`,
+/-- Unconditional verification of **Theorem 1.9(ii) (`n_5 = 1`)** at `p = 5` (`n = 2`,
 `a_5 = b_5 = 1/2`, `χ(2) = -1`, `n_5 = 1`, `c_w = -1/2`). -/
-theorem unconditional_p5_thm_1_7_ii_np (x y z w : ℚ) :
+theorem unconditional_p5_thm_1_9_ii_np (x y z w : ℚ) :
     (PhiPlus 5 1 1 2 x y z w).det =
       (-1 : ℚ) * 2 *
         ((3 / 2) * x + (-1 / 2) * w + 2 * (1 : ℚ) * (y * z - w * x) +
           (-1 / 2) * (y + z + 1) + 1) := by
-  rcases chiK_5_vals with ⟨_, _, h1, h2, h3, h4⟩
-  have h5 : chiK ℚ 5 5 = 0 := chiK_eq_zero_of_dvd ℚ 5 ⟨1, by ring⟩
-  rw [Matrix.det_fin_two]
-  simp only [PhiPlus, of_apply, Fin.val_zero, Fin.val_one]
-  norm_num [h1, h2, h3, h4, h5]
-  ring
+  have h := thm_1_9_ii_new_np_mod1 hankelBridge5 x y z w
+  have hc2 : chiK ℚ 5 2 = -1 := chiK_5_vals.2.2.2.1
+  dsimp [hankelBridge5] at h
+  rw [h, hc2]
+  norm_num
 
-/-- Unconditional verification of **Theorem 1.9 (`d_5 = 1`)** at `p = 5` (`n = 2`,
+/-- Unconditional verification of **Theorem 1.5 (`d_5 = 1`)** at `p = 5` (`n = 2`,
 `a_5' = 2, b_5' = 1`, `χ(2) = -1`, `d_5 = 3 · 2 - 5 · 1 = 1`). -/
 theorem unconditional_p5_ren_sun (x : ℚ) :
     (RenSunMatrix 5 2 x).det = 1 + x := by
-  rcases chiK_5_vals with ⟨_, h0, h1, h2, _, _⟩
-  rw [Matrix.det_fin_two]
-  simp only [RenSunMatrix, of_apply, Fin.val_zero, Fin.val_one, ↓reduceIte, one_ne_zero]
-  norm_num [h0, h1, h2]
+  have h := thm_1_5_ren_sun_new_dp_mod1 toeplitzBridge5 x
+  have hc2 : chiK ℚ 5 2 = -1 := chiK_5_vals.2.2.2.1
+  dsimp [toeplitzBridge5] at h
+  rw [h, hc2]
   ring
 
-/-- Unconditional verification of **Robin Chapman's 2003 Conjecture** and **Theorem 1.8(iii)**
+/-- Unconditional verification of **Robin Chapman's 2003 Conjecture** and **Theorem 1.4(iii)**
 at `p = 7` (`n = 3`, `n - 1 = 2`). -/
 theorem unconditional_p7_chapman_and_conj_3_3 (x y z w : ℚ) :
-    (PhiMinus 7 0 0 2 x y z w).det = w * x + (1 + y) * (1 - z) := by
-  rcases chiK_7_vals with ⟨_, hm1, h0, h1, _, _⟩
-  rw [Matrix.det_fin_two]
-  simp only [PhiMinus, of_apply, Fin.val_zero, Fin.val_one]
-  norm_num [hm1, h0, h1]
-  ring
+    (PhiMinus 7 0 0 2 x y z w).det = w * x + (1 + y) * (1 - z) :=
+  thm_1_4_iii_mod3 toeplitzBridge7 x y z w
 
-/-- Unconditional verification of **Theorem 1.9 (Ren–Sun Conjecture `1.1`)** at `p = 7`
+/-- Unconditional verification of **Theorem 1.5 (Ren–Sun Conjecture `1.1`)** at `p = 7`
 (`n = 3`, `χ(2) = 1`, `η_7 = 1`, `(-1)^((7-3)/4) = -1`, `2 · 1 · 1 - 3 = -1`). -/
 theorem unconditional_p7_ren_sun (x : ℚ) :
     (RenSunMatrix 7 3 x).det = -1 - x := by
-  rcases chiK_7_vals with ⟨_, hm1, h0, h1, h2, h3⟩
-  rw [Matrix.det_fin_three]
-  have v2 : ((2 : Fin 3) : ℕ) = 2 := rfl
-  simp only [RenSunMatrix, of_apply, Fin.val_zero, Fin.val_one, v2, ↓reduceIte,
-    one_ne_zero, (by decide : (2 : ℕ) ≠ 0)]
-  norm_num [hm1, h0, h1, h2, h3]
+  have h := thm_1_5_ren_sun_mod3_pow toeplitzBridge7 x
+  have hc2 : chiK ℚ 7 2 = 1 := chiK_7_vals.2.2.2.2.1
+  dsimp [toeplitzBridge7] at h
+  rw [h, hc2]
+  ring
+
+/-- Unconditional zero-hypothesis verification of **Robin Chapman's 2003 Conjecture** (`4 × 4`
+determinant `= 1`) at `p = 11` (`p ≡ 3 mod 8`, `n = 5`). -/
+theorem unconditional_p11_chapman_2003 :
+    (Matrix.of fun (i j : Fin 4) => chiK ℚ 11 ((j : ℤ) - (i : ℤ))).det = 1 :=
+  chapman_2003_conjecture toeplitzBridge11
+
+/-- Unconditional zero-hypothesis verification of **Sun's Conjecture `3.3`** (`4 × 4`
+four-variable Toeplitz polynomial identity) at `p = 11` (`p ≡ 3 mod 8`, `n = 5`). -/
+theorem unconditional_p11_conj_3_3 (x y z w : ℚ) :
+    (PhiMinus 11 0 0 4 x y z w).det = w * x + (1 + y) * (1 - z) :=
+  thm_1_4_iii_mod3 toeplitzBridge11 x y z w
+
+/-- Unconditional zero-hypothesis verification of **Sun's Conjecture `4.7`** (`6 × 6`
+four-variable shifted Toeplitz polynomial identity) at `p = 11` (`p ≡ 3 mod 8`, `n = 5`). -/
+theorem unconditional_p11_conj_4_7 (x y z w : ℚ) :
+    (PhiMinus 11 1 0 6 x y z w).det =
+      1 + 11 * x + w + y - 12 * z - 23 * (y * z - w * x) := by
+  have h := thm_1_4_vi_mod3 toeplitzBridge11 x y z w
+  have hc2 : chiK ℚ 11 2 = -1 := by
+    unfold chiK; exact_mod_cast (by decide : legendreSym 11 2 = -1)
+  dsimp [toeplitzBridge11] at h
+  rw [h, hc2]
+  ring
+
+/-- Unconditional zero-hypothesis verification of **Ren & Sun's Conjecture `1.1`** (`5 × 5`
+row-modified Toeplitz determinant) at `p = 11` (`p ≡ 3 mod 8`, `n = 5`). -/
+theorem unconditional_p11_ren_sun (x : ℚ) :
+    (RenSunMatrix 11 5 x).det = 1 - 7 * x := by
+  have h := thm_1_5_ren_sun_mod3_pow toeplitzBridge11 x
+  have hc2 : chiK ℚ 11 2 = -1 := by
+    unfold chiK; exact_mod_cast (by decide : legendreSym 11 2 = -1)
+  dsimp [toeplitzBridge11] at h
+  rw [h, hc2]
+  ring
+
+/-- Unconditional zero-hypothesis verification of **Sun's Conjecture `3.3`** (`5 × 5`
+four-variable Toeplitz polynomial identity) at `p = 13` (`p ≡ 5 mod 8`, `n = 6`,
+`a_{13}' = 18`, `b_{13}' = 5`). -/
+theorem unconditional_p13_conj_3_3 (x y z w : ℚ) :
+    (PhiMinus 13 0 0 5 x y z w).det =
+      29 * x + 8 * ((1 + y) * (1 + z) - w * x) := by
+  have h := thm_1_4_iii_mod1 toeplitzBridge13 x y z w
+  have hc2 : chiK ℚ 13 2 = -1 := by
+    unfold chiK; exact_mod_cast (by decide : legendreSym 13 2 = -1)
+  dsimp [toeplitzBridge13] at h
+  rw [h, hc2]
+  ring
+
+/-- Unconditional zero-hypothesis verification of **Sun's Conjecture `4.7`** (`7 × 7`
+four-variable shifted Toeplitz polynomial identity) at `p = 13` (`p ≡ 5 mod 8`, `n = 6`,
+`a_{13}' = 18`, `b_{13}' = 5`). -/
+theorem unconditional_p13_conj_4_7 (x y z w : ℚ) :
+    (PhiMinus 13 1 0 7 x y z w).det =
+      47 * (w * (1 - x) + (y + 1) * (z + 1)) +
+        13 * (w * x - (y + 1) * z + 13 * ((w + 1) * x - y * z)) := by
+  have h := thm_1_4_vi_mod1 toeplitzBridge13 x y z w
+  have hc2 : chiK ℚ 13 2 = -1 := by
+    unfold chiK; exact_mod_cast (by decide : legendreSym 13 2 = -1)
+  dsimp [toeplitzBridge13] at h
+  rw [h, hc2]
+  ring
+
+/-- Unconditional zero-hypothesis verification of **Ren & Sun's Conjecture `1.1`** and
+**`d_{13} = 7 · 18 - 13 · 5 = 61`** (`6 × 6` row-modified Toeplitz determinant) at `p = 13`. -/
+theorem unconditional_p13_ren_sun (x : ℚ) :
+    (RenSunMatrix 13 6 x).det = 17 + 61 * x := by
+  have h := thm_1_5_ren_sun_new_dp_mod1 toeplitzBridge13 x
+  have hc2 : chiK ℚ 13 2 = -1 := by
+    unfold chiK; exact_mod_cast (by decide : legendreSym 13 2 = -1)
+  dsimp [toeplitzBridge13] at h
+  rw [h, hc2]
   ring
 
 end UnconditionalSmallPrimeVerifications

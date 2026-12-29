@@ -1,10 +1,10 @@
 //! Exact Rational Verification Suite for:
-//! "Boundary Inverses of Legendre-Symbol Matrices and Resolutions of Conjectures of Sun, Chapman, and Ren"
+//! "Boundary Inverses of Toeplitz--Legendre Matrices and Resolutions of Conjectures of Chapman, Sun, and Ren--Sun"
 //!
 //! Uses exact 128-bit rational arithmetic (`Frac`) to verify across all primes 5 <= p <= 37:
-//!   1. Theorem 1: Universal Bordered-Minor Reduction Identity
-//!   2. Theorem 2: Master Boundary Inverse of Hankel-Legendre Matrices H_p and H_p^{(-1)}
-//!   3. Theorems 3 & 4: Master Boundary Inverse of Toeplitz-Legendre Matrices E_p (p = 3 mod 4 and p = 1 mod 4)
+//!   1. Theorem 1.1: Universal Bordered-Minor Reduction Identity
+//!   2. Theorems 1.2 & 1.3: Master Boundary Inverses of Toeplitz-Legendre Matrices E_p (p = 3 mod 4 and p = 1 mod 4)
+//!   3. Theorem 1.6(A)-(B): Companion Master Boundary Inverses of Hankel-Legendre Matrices H_p and H_p^{(-1)}
 //!   4. Exact 4-variable polynomial identities in Q[x, y, z, w] (tested on all 16 vertices of {0,1}^4
 //!      plus generic rational tuple (3/2, -5/3, 7/5, -11/7)) for:
 //!      - Z.-W. Sun (arXiv:2405.03626): Conjectures 3.1(i), 3.1(ii), 3.2(i), 3.2(ii),
@@ -875,13 +875,13 @@ fn main() {
                 .div(Frac::int(4));
             let dp = Frac::new(p + 1, 2).mul(ap2).sub(Frac::int(p).mul(bp2));
             println!(
-                "  [PASS] p = {:2} (1 mod 4): Theorems 2A, 2B, 4 + all 20 polynomial identities EXACT | n_p = {:6}, d_p = {:7}",
+                "  [PASS] p = {:2} (1 mod 4): Theorems 1.3, 1.6A, 1.6B + all 20 polynomial identities EXACT | n_p = {:6}, d_p = {:7}",
                 p, np.0, dp.0
             );
         } else {
             let h = class_number_imag(p);
             println!(
-                "  [PASS] p = {:2} (3 mod 4): Theorems 2A, 2B, 3 + all 20 polynomial identities EXACT | h(-p) = {:2}",
+                "  [PASS] p = {:2} (3 mod 4): Theorems 1.2, 1.6A, 1.6B + all 20 polynomial identities EXACT | h(-p) = {:2}",
                 p, h
             );
         }

@@ -22,11 +22,11 @@ studied in the paper:
 and formally proves:
 1. Character multiplicativity, periodicity modulo `p`, parity `χ(-a) = (-1)^n χ(a)`, symmetry/skew-symmetry
    of `Hp`, `HpM1`, `Ep`, and the exact column identities `Hp *ᵥ e_0 = u`, `HpM1 *ᵥ e_1 = u`, `Ep *ᵥ e_0 = u`;
-2. Strict positivity `D_p = p b_p - 2 a_p > 0` (`Theorem 1.2(B)`);
+2. Strict positivity `D_p = p b_p - 2 a_p > 0` (`Theorem 1.6(B)`);
 3. Integrality and strict positivity `n_p ∈ ℤ` and `n_p ≥ 1` of Sun's constant
-   `n_p = (p(p-1)b_p - 2(p-3)a_p - 4) / 4` (`Theorem 1.7`, eq. `(1.20)`);
+   `n_p = (p(p-1)b_p - 2(p-3)a_p - 4) / 4` (`Theorem 1.9`);
 4. Integrality `a_p', b_p', d_p ∈ ℤ` of `(a_p', b_p')` and Ren–Sun's constant
-   `d_p = ((p+1)/2) a_p' - p b_p'` (`Theorem 1.9`, eq. `(1.22)`);
+   `d_p = ((p+1)/2) a_p' - p b_p'` (`Theorem 1.5`);
 5. Dirichlet's half-interval character sum identity
    `(2 - χ(2)) ∑_{k=1}^{p-1} k χ(k) = -p ∑_{i=1}^n χ(i)` for `p ≡ 3 (mod 4)`.
 -/
@@ -270,7 +270,7 @@ end MasterMatrices
 
 section IntegralityAndPositivity
 
-/-- Strict positivity `D_p = p b_p - 2 a_p > 0` (**Theorem 1.2(B)**) for every `p ≥ 5`
+/-- Strict positivity `D_p = p b_p - 2 a_p > 0` (**Theorem 1.6(B)**) for every `p ≥ 5`
 and `(a_p, b_p) ∈ ℚ_{>0}²` satisfying the Pell norm equation `a_p² - p b_p² = -1`. -/
 theorem Dp_pos {p : ℚ} {ap bp : ℚ}
     (hp : 5 ≤ p) (hap : 0 < ap) (hbp : 0 < bp) (hpell : ap ^ 2 - p * bp ^ 2 = -1) :
@@ -336,7 +336,7 @@ private lemma same_parity_AB_of_pell_mod8_eq_5 {p k A B : ℤ}
   · exact ⟨b - a, by ring⟩
 
 /-- Exact integrality and strict positivity of Sun's constant
-`n_p = (p(p-1) b_p - 2(p-3) a_p - 4) / 4 ∈ ℤ_{>0}` (**Theorem 1.7**, eq. `(1.20)`). -/
+`n_p = (p(p-1) b_p - 2(p-3) a_p - 4) / 4 ∈ ℤ_{>0}` (**Theorem 1.9**). -/
 theorem np_integrality_and_positivity {p A B : ℤ}
     (hp : 5 ≤ p) (hp_mod : p % 4 = 1)
     (hA : 0 < A) (hB : 0 < B) (hpell4 : A ^ 2 - p * B ^ 2 = -4) :
@@ -393,7 +393,7 @@ theorem np_integrality_and_positivity {p A B : ℤ}
     linarith
 
 /-- Exact integrality of `(a_p', b_p')` and Ren–Sun's constant
-`d_p = ((p + 1)/2) a_p' - p b_p' ∈ ℤ` (**Theorem 1.9**, eq. `(1.22)`). -/
+`d_p = ((p + 1)/2) a_p' - p b_p' ∈ ℤ` (**Theorem 1.5**). -/
 theorem dp_integrality {p A B : ℤ}
     (hp_mod : p % 4 = 1) (hpell4 : A ^ 2 - p * B ^ 2 = -4) :
     let ap : ℚ := (A : ℚ) / 2

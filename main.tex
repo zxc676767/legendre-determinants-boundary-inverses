@@ -39,19 +39,24 @@
 
 \begin{document}
 
-\title[Boundary Inverses of Legendre-Symbol Matrices]{Boundary Inverses of Legendre-Symbol Matrices and Resolutions of Conjectures of Sun, Chapman, and Ren}
+\title[Boundary Inverses of Toeplitz--Legendre Matrices]{Boundary Inverses of Toeplitz--Legendre Matrices and Resolutions of Conjectures of Chapman, Sun, and Ren--Sun}
+
+\author{zxc676767}
+% Replace with full legal name and affiliation prior to journal submission
+\date{December 30, 2026}
 
 \subjclass[2020]{Primary 11C20, 15A15; Secondary 11A15, 11L05, 11R11, 11R29.}
-\keywords{Determinant, Legendre symbol, quadratic Gauss sum, class number, fundamental unit, Schur's Pfaffian identity, Cauchy matrix, bordered minor.}
+\keywords{Determinant, Toeplitz--Legendre matrix, quadratic Gauss sum, class number, fundamental unit, Schur's Pfaffian identity, symmetric Cauchy matrix, bordered minor.}
 
 \begin{abstract}
-Let $p=2n+1>3$ be an odd prime and $\chi(a)=\leg{a}{p}$ be the Legendre symbol. Determinants of Hankel and Toeplitz matrices formed by perturbed Legendre symbols have been studied extensively since the foundational work of Carlitz (1959), Chapman (2003, 2004), and Vsemirnov (2012, 2013). Recently, Z.-W.~Sun (\emph{arXiv:2405.03626}) and C.-K.~Ren and Z.-W.~Sun (\emph{arXiv:2507.18589}) posed a wide-ranging suite of open conjectures on four-variable and one-variable determinants involving $x+\chi(j\pm k+c)+\chi(j)y+\chi(k)z+\chi(jk)w$, several of which involve undetermined integer sequences or class numbers and fundamental units of quadratic fields $\Q(\sqrt{\pm p})$.
+Let $p=2n+1>3$ be an odd prime and $\chi(a)=\leg{a}{p}$ be the Legendre symbol modulo $p$. Determinants of Toeplitz and Hankel matrices formed by Legendre symbols on half-intervals have attracted sustained investigation since the foundational work of Carlitz (1959), Chapman (2003, 2004), and Vsemirnov (2012, 2013). In recent monographs and preprints, Z.-W.~Sun (\emph{arXiv:2405.03626}) and C.-K.~Ren and Z.-W.~Sun (\emph{arXiv:2507.18589}) posed a suite of open conjectures on four-variable and row-modified Toeplitz--Legendre determinants involving $x+\chi(j-k+c)+\chi(j)y+\chi(k)z+\chi(jk)w$, which resist Hankel elimination methods and involve undetermined arithmetic sequences tied to the class numbers and fundamental units of $\Q(\sqrt{\pm p})$.
 
-In this paper, we establish a unified boundary-inverse theory that simultaneously settles nineteen open conjectures of Sun, Chapman, and Ren--Sun, and proves three new closed-form determinant theorems where explicit formulas were previously unknown:
+In this paper, we develop an explicit boundary-inverse theory for Toeplitz--Legendre matrices that resolves Robin Chapman's $2003$ conjecture, all seven open four-variable Toeplitz conjectures of Z.-W.~Sun, and Conjecture~$1.1$ of Ren and Sun:
 \begin{enumerate}[(1)]
-\item We prove a universal bordered-minor reduction identity expressing any minor of a rank-$2$ perturbed matrix $A+UCV^T$ obtained by deleting $r$ rows and $r$ columns in terms of an $(r+2)\times(r+2)$ determinant built solely from boundary entries of $A^{-1}$.
-\item Using quadratic Gauss-sum Vandermonde decompositions, logarithmic residue generating functions, Schur's Pfaffian two-point Cauchy kernel (for $p\equiv 3\pmod 4$), a new rank-$1$ augmented symmetric Cauchy kernel (for $p\equiv 1\pmod 4$), and a cyclotomic $q$-binomial residue identity, we explicitly determine the boundary corners, row-sum entries, and shifted-vector images of $H_p^{-1}$, $(H_p^{(-1)})^{-1}$, and $E_p^{-1}$, where $H_p=[\chi(j+k)]_{0\le j,k\le n}$, $H_p^{(-1)}=[\chi(j+k-1)]_{0\le j,k\le n}$, and $E_p=[\chi(j-k)]_{0\le j,k\le n}$.
-\item As applications, we prove Conjectures 3.1(i), 3.1(ii), 3.3 (including R.~Chapman's 2003 conjecture $\det[\chi(j-k)]_{0\le j,k\le (p-5)/2}=1$ for $p\equiv 3\pmod 4$), 3.5(i), 3.5(ii), 3.6(i), 3.6(ii), 4.1(i), 4.1(ii), 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, and 4.9 of Sun (\emph{arXiv:2405.03626}), together with Conjecture 1.1 of Ren and Sun (\emph{arXiv:2507.18589}). Furthermore, we discover and prove the exact closed forms of the previously unknown integers $n_p=\frac{p(p-1)b_p-2(p-3)a_p-4}{4}\in\Z_{>0}$ in Sun's Conjecture~4.6 and $d_p=\frac{p+1}{2}a_p'-p b_p'\in\Z$ in Ren--Sun's Conjecture~1.1, extend Conjecture~4.6 ($p\equiv 1\pmod 4$) to all four variables $(x,y,z,w)$, and establish the new $p\equiv 1\pmod 4$ closed-form counterpart to Sun's Conjecture~4.4.
+\item We prove a universal bordered-minor reduction identity expressing any minor of a rank-$2$ perturbed matrix $A+UCV^T$ obtained by deleting $r$ rows and $r$ columns in terms of an $(r+2)\times(r+2)$ determinant built solely from boundary entries of $A^{-1}$, together with a cyclic rank-$3$ column-shift reduction for shifted Toeplitz matrices.
+\item Combining Vsemirnov's cyclotomic factorizations of Chapman's ``evil'' Toeplitz--Legendre matrix $E_p=[\chi(j-k)]_{0\le j,k\le n}$ with Schur's Pfaffian two-point Cauchy kernel (for $p\equiv 3\pmod 4$), a new rank-$1$ augmented symmetric Cauchy kernel $\widetilde{K}_+^{-1}$ (for $p\equiv 1\pmod 4$), and a unified cyclotomic $q$-binomial residue decomposition of $E_p^{-1}\uu_+$, we determine in closed form all boundary corners, boundary row sums, and shifted-vector images of $E_p^{-1}$.
+\item As primary applications, we prove R.~Chapman's $2003$ conjecture $\det[\chi(j-k)]_{0\le j,k\le (p-5)/2}=1$ for $p\equiv 3\pmod 4$, settle Conjectures~3.1(ii), 3.3, 3.5(ii), 3.6(ii), 4.7, 4.8, and 4.9 of Sun (\emph{arXiv:2405.03626}) (and recover~3.2(ii)), and resolve Conjecture~1.1 of Ren and Sun (\emph{arXiv:2507.18589}) while discovering and proving the exact closed form of their previously unknown integer sequence $d_p=\frac{p+1}{2}a_p'-p b_p'\in\Z$.
+\item As companion unified-framework applications, we derive the master boundary inverses of $H_p=[\chi(j+k)]_{0\le j,k\le n}$ and $H_p^{(-1)}=[\chi(j+k-1)]_{0\le j,k\le n}$, giving self-contained proofs of the companion Hankel evaluations (Conjectures~3.1(i), 3.2(i), 3.5(i), 3.6(i), and 4.1--4.6, including $n_p=\frac{p(p-1)b_p-2(p-3)a_p-4}{4}\in\Z_{>0}$ and the $p\equiv 1\pmod 4$ counterpart to Conjecture~4.4, with full attribution of concurrent December~$2026$ independent work on the Hankel family).
 \end{enumerate}
 \end{abstract}
 
@@ -60,7 +65,7 @@ In this paper, we establish a unified boundary-inverse theory that simultaneousl
 \section{Introduction and Main Results}\label{sec:intro}
 
 \subsection{Background and arithmetic setup}
-Let $p=2n+1$ be an odd prime, and let $\chi(a)=\leg{a}{p}$ denote the Legendre symbol modulo $p$ (with $\chi(0)=0$). Evaluating determinants of character matrices in terms of arithmetic invariants of cyclotomic and quadratic fields is a classical theme originating with Lehmer~\cite{Lehmer} and Carlitz~\cite{Carlitz1959}, and surveyed in Krattenthaler~\cite{Krattenthaler1999,Krattenthaler2005}. In 2004, R.~Chapman~\cite{Chapman2004} discovered striking evaluations of $(n+1)\times(n+1)$ and $n\times n$ determinants formed by Legendre symbols on half-intervals. Throughout this paper, we adopt the following standard arithmetic notation:
+Let $p=2n+1$ be an odd prime, and let $\chi(a)=\leg{a}{p}$ denote the Legendre symbol modulo $p$ (with $\chi(0)=0$). Evaluating determinants of character matrices in terms of arithmetic invariants of cyclotomic and quadratic fields is a classical theme originating with Lehmer~\cite{Lehmer} and Carlitz~\cite{Carlitz1959}, and surveyed in Krattenthaler~\cite{Krattenthaler1999,Krattenthaler2005}. In 2003 and 2004, R.~Chapman~\cite{Chapman2003,Chapman2004} discovered striking evaluations and conjectures for $(n+1)\times(n+1)$ and smaller determinants formed by Legendre symbols on half-intervals. Throughout this paper, we adopt the following standard arithmetic notation:
 \begin{itemize}
 \item When $p\equiv 1\pmod 4$, let $\varepsilon_p>1$ and $h(p)$ denote the fundamental unit and class number of $\Q(\sqrt{p})$, respectively. Since $N_{\Q(\sqrt{p})/\Q}(\varepsilon_p)=-1$ and $h(p)$ is odd for every prime $p\equiv 1\pmod 4$, we define $a_p,b_p,a_p',b_p'\in\tfrac{1}{2}\Z$ by
 \begin{equation}\label{eq:ap-bp-def}
@@ -77,37 +82,41 @@ a_p^2 - p b_p^2 = -1, \qquad (a_p')^2 - p (b_p')^2 = -1.
 \end{equation}
 \end{itemize}
 
-Chapman~\cite{Chapman2004} proved that for any prime $p>3$, the $(n+1)\times(n+1)$ Hankel--Legendre matrix $H_p := [\chi(j+k)]_{0\le j,k\le n}$ satisfies
-\begin{equation}\label{eq:chapman-Hp}
-\det H_p = \begin{cases}
--\chi(2) 2^n a_p & \text{if } p\equiv 1\pmod 4,\\
-2^n & \text{if } p\equiv 3\pmod 4,
-\end{cases}
-\end{equation}
-and conjectured the evaluation of his celebrated ``evil'' determinant for the $(n+1)\times(n+1)$ Toeplitz--Legendre matrix $E_p := [\chi(j-k)]_{0\le j,k\le n}$:
+Chapman~\cite{Chapman2004} conjectured the evaluation of his celebrated ``evil'' determinant for the $(n+1)\times(n+1)$ Toeplitz--Legendre matrix $E_p := [\chi(j-k)]_{0\le j,k\le n}$:
 \begin{equation}\label{eq:vsemirnov-Ep}
 \det E_p = \begin{cases}
 -a_p' & \text{if } p\equiv 1\pmod 4,\\
-1 & \text{if } p\equiv 3\pmod 4.
+1 & \text{if } p\equiv 3\pmod 4,
 \end{cases}
 \end{equation}
-Identity~\eqref{eq:vsemirnov-Ep} was famously confirmed by M.~Vsemirnov~\cite{Vsemirnov2012,Vsemirnov2013} via Pfaffian and Cauchy-like matrix factorizations. Earlier, in an unpublished 2003 manuscript~\cite{Chapman2003}, Chapman also conjectured that for every prime $p\ge 5$ with $p\equiv 3\pmod 4$,
+which resisted elementary row-reduction techniques for nearly a decade before being famously confirmed by M.~Vsemirnov~\cite{Vsemirnov2012,Vsemirnov2013} via Pfaffian and Cauchy-like cyclotomic matrix factorizations. Earlier, in his 2003 manuscript~\cite{Chapman2003}, Chapman also posed the $(n-1)\times(n-1)$ Toeplitz--Legendre conjecture that for every prime $p\ge 5$ with $p\equiv 3\pmod 4$,
 \begin{equation}\label{eq:chapman-2003}
-\det\big[\chi(j-k)\big]_{0\le j,k\le (p-5)/2} = 1.
+\det\big[\chi(j-k)\big]_{0\le j,k\le (p-5)/2} = 1,
+\end{equation}
+which remained open for twenty-three years. By contrast, for the $(n+1)\times(n+1)$ Hankel--Legendre matrix $H_p := [\chi(j+k)]_{0\le j,k\le n}$, Chapman~\cite{Chapman2004} proved directly that for any prime $p>3$,
+\begin{equation}\label{eq:chapman-Hp}
+\det H_p = \begin{cases}
+-\chi(2) 2^n a_p & \text{if } p\equiv 1\pmod 4,\\
+2^n & \text{if } p\equiv 3\pmod 4.
+\end{cases}
 \end{equation}
 
-Building upon~\eqref{eq:chapman-Hp} and~\eqref{eq:vsemirnov-Ep}, Z.-W.~Sun~\cite{Sun2019,Sun2024} systematically studied four-variable multilinear character perturbations of the form
+Building upon~\eqref{eq:vsemirnov-Ep} and~\eqref{eq:chapman-Hp}, Z.-W.~Sun~\cite{Sun2019,Sun2024} systematically investigated four-variable multilinear character perturbations of the form
 \begin{equation}\label{eq:general-4var}
 \det\left[x + \leg{j\pm k + c}{p} + \leg{j}{p}y + \leg{k}{p}z + \leg{jk}{p}w\right]_{a\le j,k\le b}
 \end{equation}
-and posed in~\cite[Sections~3--4]{Sun2024} a comprehensive list of open conjectures across $c\in\{-1,0,1\}$ and subintervals $[a,b]\subseteq[0,n+1]$. Several individual conjectures from~\cite{Sun2019,Sun2024} have been solved in dedicated papers: Wang and Wu~\cite{WW2022,WW2025} and Wang, Wu, and Ni~\cite{WWN2024} treated single-row and constant-$x$ perturbations; Chen and Sun~\cite{ChenSun2024} resolved Conjectures~3.7--3.9 on $\chi(j+k)\pm\chi(j-k)$; Yang, Yang, and Zhang~\cite{YYZ2026} resolved Conjecture~3.4; Liu, Sun, and Wang~\cite{LSW2027} resolved Conjecture~3.2(ii); and Le~Lan and Liu~\cite{LeLanLiu2026} resolved Conjecture~3.2(i). Furthermore, C.-K.~Ren and Z.-W.~Sun~\cite{RenSun2025} evaluated the row-modified Hankel determinant $A_p(x)$, but remarked explicitly that their method does not work for its Toeplitz counterpart $C_p(x)$ (\cite[Conjecture~1.1]{RenSun2025}), where even the conjectural formula for the linear coefficient $d_p$ when $p\equiv 1\pmod 4$ remained unknown. Similarly, Sun~\cite[Conjecture~4.6]{Sun2024} left an unknown positive integer $n_p$ in the $p\equiv 1\pmod 4$ case of $\chi(j+k+1)$ on $1\le j,k\le n$, and formulated Conjecture~4.4 only for $p\equiv 3\pmod 4$.
+and formulated in~\cite[Sections~3--4]{Sun2024} a comprehensive collection of open conjectures across $c\in\{-1,0,1\}$ and subintervals $[a,b]\subseteq[0,n+1]$:
+\begin{itemize}
+\item \textbf{The Toeplitz--Legendre problems.} Unlike Hankel matrices $[\chi(j+k+c)]$---where index reversal $j\mapsto n+1-j$ or $n-j$ relates different shifts $c$ to $H_p$---the Toeplitz matrices $[\chi(j-k+c)]$ are invariant under simultaneous reversal and require inverting Vsemirnov's skew-symmetric and rank-$1$ modified symmetric Cauchy kernels. Prior to the present work, Wang and Wu~\cite{WW2025} and Wang, Wu, and Ni~\cite{WWN2024} treated single-variable constant-$x$ perturbations, and Liu, Sun, and Wang~\cite{LSW2027} resolved Sun's Conjecture~3.2(ii) ($0\le j,k\le n-1$, $c=0$). All seven remaining four-variable Toeplitz conjectures in~\cite{Sun2024}---namely Conjectures~3.1(ii), 3.3 (whose specialization $x=y=z=w=0$ for $p\equiv 3\pmod 4$ is Chapman's 2003 conjecture~\eqref{eq:chapman-2003}), 3.5(ii), 3.6(ii), 4.7, 4.8, and 4.9---remained open. Furthermore, in 2025, C.-K.~Ren and Z.-W.~Sun~\cite{RenSun2025} evaluated a row-modified Hankel determinant $A_p(x)$, but remarked explicitly that their method fails for its Toeplitz counterpart $C_p(x)$~\cite[Conjecture~1.1]{RenSun2025}, where for $p\equiv 1\pmod 4$ even a conjectural closed-form expression for the integer linear coefficient $d_p$ was unknown.
+\item \textbf{The companion Hankel--Legendre problems.} On the Hankel and mixed-sum side, Wang and Wu~\cite{WW2022} treated constant perturbations; Chen and Sun~\cite{ChenSun2024} resolved Conjectures~3.7--3.9 on $\chi(j+k)\pm\chi(j-k)$; Yang, Yang, and Zhang~\cite{YYZ2026} resolved Conjecture~3.4; and Le~Lan and Liu~\cite{LeLanLiu2026} resolved Conjecture~3.2(i). Very recently, in concurrent December~2026 public GitHub repositories, independent proofs were announced for the eight Hankel conjectures~3.5(i), 3.6(i), 4.1(i)--(ii), 4.2, 4.3, 4.4 (including its $p\equiv 1\pmod 4$ counterpart), 4.5, and 4.6 (including the constant $n_p$)~\cite{Shu2026,Sgy2026}, whereas Conjecture~3.1(i) was not separately tabulated there and none of the open Toeplitz conjectures or Ren--Sun's Conjecture~1.1 were addressed.
+\end{itemize}
 
-\subsection{The unified boundary-inverse framework}
-The purpose of this paper is to show that all of these open conjectures---and three new closed-form theorems where explicit expressions were previously unknown---flow uniformly from determining the \emph{boundary inverse structure} of the three master $(n+1)\times(n+1)$ matrices
+\subsection{Universal bordered-minor reduction and master boundary inverses of $E_p$}
+The central idea of this paper is to reduce all subinterval and shifted character-perturbed determinants to the \emph{boundary inverse structure} of the master $(n+1)\times(n+1)$ matrices
 \begin{equation}\label{eq:three-masters}
+E_p = \big[\chi(j-k)\big]_{0\le j,k\le n}, \quad
 H_p = \big[\chi(j+k)\big]_{0\le j,k\le n}, \quad
-H_p^{(-1)} = \big[\chi(j+k-1)\big]_{0\le j,k\le n}, \quad
-E_p = \big[\chi(j-k)\big]_{0\le j,k\le n}.
+H_p^{(-1)} = \big[\chi(j+k-1)\big]_{0\le j,k\le n}.
 \end{equation}
 
 For an $(n+1)\times(n+1)$ matrix $M$ indexed by $\{0,1,\dots,n\}$ and subsets $I,J\subseteq\{0,1,\dots,n\}$ with $|I|=|J|=r$, let $M[\widehat{I},\widehat{J}]$ denote the $(n+1-r)\times(n+1-r)$ submatrix obtained by deleting rows in $I$ and columns in $J$, and let $M[I,J]$ (abbreviated $M[I]$ when $I=J$) denote the $r\times r$ submatrix on rows $I$ and columns $J$. Let $\ee_0,\ee_1,\dots,\ee_n$ be the standard basis of $\C^{n+1}$, $\one=(1,1,\dots,1)^T\in\C^{n+1}$, and define
@@ -128,57 +137,7 @@ I_2 + (V^T A^{-1} U) C & V^T A^{-1} P_I \\
 \end{equation}
 \end{theorem}
 
-Our next three structural theorems determine all required boundary inverse entries and row sums of $H_p^{-1}$, $(H_p^{(-1)})^{-1}$, and $E_p^{-1}$.
-
-\begin{theorem}[Master Boundary Inverse of $H_p$ and $H_p^{(-1)}$]\label{thm:hankel-inverse}
-Let $p=2n+1>3$ be a prime. Set
-\[
-\theta_p := \begin{cases} -b_p / a_p & \text{if } p\equiv 1\pmod 4,\\ 0 & \text{if } p\equiv 3\pmod 4, \end{cases}
-\qquad
-s_0 := \begin{cases} -1 / a_p & \text{if } p\equiv 1\pmod 4,\\ \eta_p & \text{if } p\equiv 3\pmod 4. \end{cases}
-\]
-\begin{enumerate}[\rm (A)]
-\item The symmetric matrix $H_p=[\chi(j+k)]_{0\le j,k\le n}$ is invertible with $\det H_p$ given by~\eqref{eq:chapman-Hp}, $H_p^{-1}\uu = \ee_0$, $\one^T H_p^{-1}\one = p\theta_p$,
-\begin{equation}\label{eq:Hp-rowsum-corners}
-\big(H_p^{-1}\one\big)_0 = s_0, \qquad
-\big(H_p^{-1}\one\big)_1 = \frac{s_0}{2}, \qquad
-\big(H_p^{-1}\one\big)_n = (-1)^n s_0,
-\end{equation}
-and its $3\times 3$ boundary principal submatrix on $\{0,1,n\}$ is given by
-\begin{equation}\label{eq:Hp-3x3-corner}
-H_p^{-1}\big[\{0,1,n\}\big]
-= \theta_p \begin{pmatrix} 1 \\ 1/2 \\ 1 \end{pmatrix}\begin{pmatrix} 1 & 1/2 & 1 \end{pmatrix}
-+ \begin{pmatrix}
-0 & 1/2 & 0 \\
-1/2 & \chi(2)/4 & 0 \\
-0 & 0 & (-1)^n/2
-\end{pmatrix}.
-\end{equation}
-Furthermore, $\qq := H_p^{-1}(\mathcal{R}\uu)$ satisfies
-\begin{equation}\label{eq:Hp-q-identities}
-\one^T\qq = (-1)^n, \quad
-(\mathcal{R}\uu)^T\qq = -\frac{p-2}{2}, \quad
-\qq_0 = 1, \quad
-\qq_1 = -\frac{1}{2}, \quad
-\qq_n = \frac{(-1)^n}{2}.
-\end{equation}
-
-\item The shifted Hankel matrix $H_p^{(-1)}=[\chi(j+k-1)]_{0\le j,k\le n}$ satisfies $(H_p^{(-1)})^{-1}\uu = \ee_1$. If $p\equiv 1\pmod 4$, then $D_p := p b_p - 2 a_p > 0$ and
-\begin{align}\label{eq:Hm1-mod1}
-\det H_p^{(-1)} &= \chi(2) 2^{n-1} D_p, \qquad
-\one^T (H_p^{(-1)})^{-1} \one = \frac{p(2 b_p - a_p)}{D_p}, \nonumber\\
-\big((H_p^{(-1)})^{-1}\one\big)_n &= -\frac{p-4}{2 D_p}, \quad
-(H_p^{(-1)})^{-1}_{n,n} = \frac{(p-4-2\chi(2))a_p - ((2-\chi(2))p-8)b_p}{4 D_p}.
-\end{align}
-If $p\equiv 3\pmod 4$, then
-\begin{equation}\label{eq:Hm1-mod3}
-\det H_p^{(-1)} = 2^n, \quad
-\one^T (H_p^{(-1)})^{-1} \one = \frac{p}{2}, \quad
-\big((H_p^{(-1)})^{-1}\one\big)_n = \eta_p\frac{p-4}{4}, \quad
-(H_p^{(-1)})^{-1}_{n,n} = \frac{p-4-2\chi(2)}{8}.
-\end{equation}
-\end{enumerate}
-\end{theorem}
+Our primary structural theorems determine in closed form all boundary corners, boundary row sums, and shifted-vector images $E_p^{-1}\uu_+$ of Chapman's Toeplitz--Legendre matrix $E_p$ for both congruence classes modulo $4$.
 
 \begin{theorem}[Master Boundary Inverse of $E_p$ for $p\equiv 3\pmod 4$]\label{thm:toeplitz-mod3}
 Let $p=2n+1>3$ be a prime with $p\equiv 3\pmod 4$. Then the skew-symmetric Toeplitz matrix $E_p=[\chi(j-k)]_{0\le j,k\le n}$ satisfies $\det E_p = 1$, $E_p^{-1}\uu = \ee_0$, $\uu^T E_p^{-1} = -\ee_0^T$, $\one^T E_p^{-1}\one = 0$,
@@ -222,123 +181,14 @@ Furthermore, the shifted Legendre vector $\uu_+$ satisfies
 \end{align}
 \end{theorem}
 
-\subsection{Main determinant evaluations and resolutions of conjectures}
+\subsection{Primary main results: Toeplitz conjectures of Chapman, Sun, and Ren--Sun}
 For brevity, write
 \[
 \Phi_c^\pm(j,k) := x + \leg{j\pm k+c}{p} + \leg{j}{p}y + \leg{k}{p}z + \leg{jk}{p}w.
 \]
+Combining Theorem~\ref{thm:bordered-minor} with Theorems~\ref{thm:toeplitz-mod3} and~\ref{thm:toeplitz-mod1} yields uniform proofs of Robin Chapman's 2003 conjecture~\eqref{eq:chapman-2003}, all seven open four-variable Toeplitz conjectures of Z.-W.~Sun~\cite{Sun2024} (as well as a short recovery of Conjecture~3.2(ii)~\cite{LSW2027}), and Conjecture~1.1 of Ren and Sun~\cite{RenSun2025} together with the exact closed form of $d_p\in\Z$.
 
-\begin{theorem}[Hankel--Legendre determinants: Sun's Conjectures 3.1(i), 3.2(i), 3.5(i), and 3.6(i)]\label{thm:app-hankel-0}
-Let $p=2n+1>3$ be a prime, and put $v := wx - (y+1)(z+1)$.
-\begin{enumerate}[\rm (i)]
-\item \emph{(Sun~\cite[Conjecture~3.1(i)]{Sun2024})} We have
-\[
-\det\big[\Phi_0^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
-\chi(2) 2^n (p b_p x + a_p v) & \text{if } p\equiv 1\pmod 4,\\
--2^n v & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~3.2(i)]{Sun2024}; cf.~\cite{LeLanLiu2026})} We have
-\[
-\det\big[\Phi_0^+(j,k)\big]_{0\le j,k\le n-1} = \begin{cases}
-\chi(2) 2^{n-1}\big((p b_p - 2 a_p)x + (a_p - 2 b_p)v\big) & \text{if } p\equiv 1\pmod 4,\\
-2^{n-1}(v - 2x) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~3.5(i)]{Sun2024})} We have
-\[
-\det\big[\Phi_0^+(j,k)\big]_{1\le j,k\le n} = \begin{cases}
-\chi(2) 2^n\big(a_p(w-x) + b_p + (b_p-1)(y+z) - ((p+1)b_p-2)(wx-yz)\big) & \text{if } p\equiv 1\pmod 4,\\
--2^n\big(w + x + \eta_p(y + z + 2yz - 2wx)\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~3.6(i)]{Sun2024})} We have
-\[
-\det\big[\Phi_0^+(j,k)\big]_{1\le j,k\le n-1} = \begin{cases}
-\chi(2) 2^{n-1}\big(b_p - a_p x + (a_p-2b_p)w + (b_p-1)(y+z) + ((p+1)b_p-2(a_p+1))(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
-2^{n-1}\big(w + x + 2(wx-yz) + \eta_p(y + z + 2yz - 2wx)\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Shifted Hankel determinants $\chi(j+k-1)$: Sun's Conjectures 4.1(i), 4.1(ii), 4.2, 4.3, 4.4 and new $p\equiv 1\pmod 4$ evaluation]\label{thm:app-hankel-m1}
-Let $p=2n+1>3$ be a prime.
-\begin{enumerate}[\rm (i)]
-\item \emph{(Sun~\cite[Conjecture~4.1(i)]{Sun2024})} We have
-\[
-\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n} = \begin{cases}
-\chi(2) 2^n\big((yz-(w+1)x)a_p + (w(1-x)+(y+1)(z+1))b_p\big) & \text{if } p\equiv 1\pmod 4,\\
-2^n\big(yz - (w+1)x\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~4.1(ii)]{Sun2024})} We have
-\[
-\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n+1} = \begin{cases}
-\chi(2) 2^n\big(p b_p((w+1)x-yz) + a_p(w(x-1)-(y+1)(z+1))\big) & \text{if } p\equiv 1\pmod 4,\\
-2^n\big(w(1-x) + (y+1)(z+1)\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~4.2]{Sun2024})} We have
-\begin{align*}
-&\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n-1}\\
-={}& \begin{cases}
-\chi(2) 2^{n-2}\Big(((2-\chi(2))a_p - p b_p)x + (a_p + (\chi(2)-2)b_p)(w+y+z+1) & \\
-\qquad\qquad\quad + ((p-1)b_p + (\chi(2)-1)(a_p+b_p))(yz-wx)\Big) & \text{if } p\equiv 1\pmod 4,\\
-2^{n-2}\big((\chi(2)-2)x - (w+y+z+1) + (1-\chi(2))(yz-wx)\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\end{align*}
-\item \emph{(Sun~\cite[Conjecture~4.3]{Sun2024})} We have
-\[
-\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
-\chi(2) 2^{n-1}\big((p b_p - 2 a_p)(w+y+z+1) + (2 b_p - a_p)p x + ((p-2)a_p - p b_p)(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
-2^{n-1}\big(2w(1-x) + 2(y+1)(z+1) + p((w+1)x - yz)\big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~4.4]{Sun2024} for $p\equiv 3\pmod 4$, and new closed-form theorem for $p\equiv 1\pmod 4$)} If $p\equiv 3\pmod 4$, then
-\begin{align*}
-\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
-&= 2^{n-2}\bigg(\Big(\frac{p}{2}(2-\chi(2)) - 4\Big)x + \Big(\frac{p}{2} - 2 - \chi(2)\Big)(w+y+z+1)\\
-&\qquad\qquad + \Big(\frac{p}{2}(\chi(2)-1) + 2 - \chi(2)\Big)(yz-wx)\bigg).
-\end{align*}
-If $p\equiv 1\pmod 4$, then
-\begin{equation}\label{eq:new-conj-4-4-mod1}
-\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
-= \chi(2) 2^{n-3}\Big(\alpha_p x + \beta_p(w+y+z+1) + (\beta_p - \alpha_p)(yz-wx)\Big),
-\end{equation}
-where $\alpha_p := ((2-\chi(2))p-8)a_p - p(p-4-2\chi(2))b_p$ and $\beta_p := (p-4-2\chi(2))a_p - ((2-\chi(2))p-8)b_p$.
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Shifted Hankel determinants $\chi(j+k+1)$: Sun's Conjectures 4.5, 4.6, and exact formula for $n_p$]\label{thm:app-hankel-p1}
-Let $p=2n+1>3$ be a prime.
-\begin{enumerate}[\rm (i)]
-\item \emph{(Sun~\cite[Conjecture~4.5]{Sun2024})} We have
-\[
-\det\big[\Phi_{1}^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
-\chi(2) 2^n\Big(p b_p\big(x + \frac{p-2}{2}(yz-wx)\big) + a_p\big(w(x+\frac{p-2}{2}) - (y+1)(z+1)\big)\Big) & \text{if } p\equiv 1\pmod 4,\\
-2^n\Big(w\big(\frac{p-2}{2}-x\big) + (y+1)(z+1)\Big) & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\]
-\item \emph{(Sun~\cite[Conjecture~4.6]{Sun2024}, exact closed form of $n_p$, and $4$-variable generalization)} If $p\equiv 3\pmod 4$, then
-\[
-\det\big[\Phi_{1}^+(j,k)\big]_{1\le j,k\le n}
-= 2^{n-1}\bigg((1-\eta_p)\big(y+z+2(yz-wx)\big) + (p-3)\Big(yz-wx+\frac{w}{2}\Big) - 2x + 1\bigg).
-\]
-If $p\equiv 1\pmod 4$, then for all $(x,y,z,w)$,
-\begin{align}\label{eq:new-conj-4-6-mod1}
-\det\big[\Phi_{1}^+(j,k)\big]_{1\le j,k\le n}
-&= \chi(2) 2^{n-1}\bigg((p b_p - 2 a_p)x + \frac{(p-1)a_p - 2(p-2)b_p}{2}w \nonumber\\
-&\qquad\qquad + 2(n_p + b_p - a_p)(yz-wx) + (2 b_p - a_p - 1)(y+z+1) + 1\bigg),
-\end{align}
-where Sun's constant $n_p$ is a positive integer given explicitly by
-\begin{equation}\label{eq:np-closed-form}
-n_p = \frac{p(p-1)b_p - 2(p-3)a_p - 4}{4} \in \Z_{>0}.
-\end{equation}
-\end{enumerate}
-\end{theorem}
-
-\begin{theorem}[Toeplitz--Legendre determinants: Sun's Conjectures 3.1(ii), 3.2(ii), 3.3, 3.5(ii), 3.6(ii), 4.7, 4.8, 4.9 and Chapman's 2003 Conjecture]\label{thm:app-toeplitz}
+\begin{theorem}[Toeplitz--Legendre determinants: Chapman's 2003 Conjecture and Sun's Conjectures 3.1(ii), 3.2(ii), 3.3, 3.5(ii), 3.6(ii), 4.7, 4.8, and 4.9]\label{thm:app-toeplitz}
 Let $p=2n+1>3$ be a prime, and put $v := wx - (y+1)(z+1)$.
 \begin{enumerate}[\rm (i)]
 \item \emph{(Sun~\cite[Conjecture~3.1(ii)]{Sun2024})} We have
@@ -418,6 +268,169 @@ d_p = \frac{p+1}{2} a_p' - p b_p' \in \Z.
 \end{equation}
 \end{theorem}
 
+\subsection{Companion unified-framework results on Hankel--Legendre matrices}
+To exhibit the full scope of Theorem~\ref{thm:bordered-minor}, we also record the companion master boundary inverses of $H_p$ and $H_p^{(-1)}$ and the resulting four-variable Hankel--Legendre evaluations. As noted in Section~1.1, Conjecture~3.2(i) was proved by Le~Lan and Liu~\cite{LeLanLiu2026}, and independent proofs of the eight Hankel conjectures~3.5(i), 3.6(i), 4.1(i)--(ii), 4.2, 4.3, 4.4 (including $p\equiv 1\pmod 4$), 4.5, and 4.6 (including $n_p$) appeared concurrently in December~2026 in~\cite{Shu2026,Sgy2026}; we include complete, self-contained derivations via Theorem~\ref{thm:hankel-inverse} below so that both halves of the boundary-inverse framework are treated uniformly.
+
+\begin{theorem}[Companion Master Boundary Inverse of $H_p$ and $H_p^{(-1)}$]\label{thm:hankel-inverse}
+Let $p=2n+1>3$ be a prime. Set
+\[
+\theta_p := \begin{cases} -b_p / a_p & \text{if } p\equiv 1\pmod 4,\\ 0 & \text{if } p\equiv 3\pmod 4, \end{cases}
+\qquad
+s_0 := \begin{cases} -1 / a_p & \text{if } p\equiv 1\pmod 4,\\ \eta_p & \text{if } p\equiv 3\pmod 4. \end{cases}
+\]
+\begin{enumerate}[\rm (A)]
+\item The symmetric matrix $H_p=[\chi(j+k)]_{0\le j,k\le n}$ is invertible with $\det H_p$ given by~\eqref{eq:chapman-Hp}, $H_p^{-1}\uu = \ee_0$, $\one^T H_p^{-1}\one = p\theta_p$,
+\begin{equation}\label{eq:Hp-rowsum-corners}
+\big(H_p^{-1}\one\big)_0 = s_0, \qquad
+\big(H_p^{-1}\one\big)_1 = \frac{s_0}{2}, \qquad
+\big(H_p^{-1}\one\big)_n = (-1)^n s_0,
+\end{equation}
+and its $3\times 3$ boundary principal submatrix on $\{0,1,n\}$ is given by
+\begin{equation}\label{eq:Hp-3x3-corner}
+H_p^{-1}\big[\{0,1,n\}\big]
+= \theta_p \begin{pmatrix} 1 \\ 1/2 \\ 1 \end{pmatrix}\begin{pmatrix} 1 & 1/2 & 1 \end{pmatrix}
++ \begin{pmatrix}
+0 & 1/2 & 0 \\
+1/2 & \chi(2)/4 & 0 \\
+0 & 0 & (-1)^n/2
+\end{pmatrix}.
+\end{equation}
+Furthermore, $\qq := H_p^{-1}(\mathcal{R}\uu)$ satisfies
+\begin{equation}\label{eq:Hp-q-identities}
+\one^T\qq = (-1)^n, \quad
+(\mathcal{R}\uu)^T\qq = -\frac{p-2}{2}, \quad
+\qq_0 = 1, \quad
+\qq_1 = -\frac{1}{2}, \quad
+\qq_n = \frac{(-1)^n}{2}.
+\end{equation}
+
+\item The shifted Hankel matrix $H_p^{(-1)}=[\chi(j+k-1)]_{0\le j,k\le n}$ satisfies $(H_p^{(-1)})^{-1}\uu = \ee_1$. If $p\equiv 1\pmod 4$, then $D_p := p b_p - 2 a_p > 0$ and
+\begin{align}\label{eq:Hm1-mod1}
+\det H_p^{(-1)} &= \chi(2) 2^{n-1} D_p, \qquad
+\one^T (H_p^{(-1)})^{-1} \one = \frac{p(2 b_p - a_p)}{D_p}, \nonumber\\
+\big((H_p^{(-1)})^{-1}\one\big)_n &= -\frac{p-4}{2 D_p}, \quad
+(H_p^{(-1)})^{-1}_{n,n} = \frac{(p-4-2\chi(2))a_p - ((2-\chi(2))p-8)b_p}{4 D_p}.
+\end{align}
+If $p\equiv 3\pmod 4$, then
+\begin{equation}\label{eq:Hm1-mod3}
+\det H_p^{(-1)} = 2^n, \quad
+\one^T (H_p^{(-1)})^{-1} \one = \frac{p}{2}, \quad
+\big((H_p^{(-1)})^{-1}\one\big)_n = \eta_p\frac{p-4}{4}, \quad
+(H_p^{(-1)})^{-1}_{n,n} = \frac{p-4-2\chi(2)}{8}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Companion Hankel--Legendre determinants: Sun's Conjectures 3.1(i), 3.2(i), 3.5(i), and 3.6(i)]\label{thm:app-hankel-0}
+Let $p=2n+1>3$ be a prime, and put $v := wx - (y+1)(z+1)$.
+\begin{enumerate}[\rm (i)]
+\item \emph{(Sun~\cite[Conjecture~3.1(i)]{Sun2024})} We have
+\[
+\det\big[\Phi_0^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
+\chi(2) 2^n (p b_p x + a_p v) & \text{if } p\equiv 1\pmod 4,\\
+-2^n v & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~3.2(i)]{Sun2024}; cf.~\cite{LeLanLiu2026})} We have
+\[
+\det\big[\Phi_0^+(j,k)\big]_{0\le j,k\le n-1} = \begin{cases}
+\chi(2) 2^{n-1}\big((p b_p - 2 a_p)x + (a_p - 2 b_p)v\big) & \text{if } p\equiv 1\pmod 4,\\
+2^{n-1}(v - 2x) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~3.5(i)]{Sun2024}; cf.~\cite{Shu2026,Sgy2026})} We have
+\[
+\det\big[\Phi_0^+(j,k)\big]_{1\le j,k\le n} = \begin{cases}
+\chi(2) 2^n\big(a_p(w-x) + b_p + (b_p-1)(y+z) - ((p+1)b_p-2)(wx-yz)\big) & \text{if } p\equiv 1\pmod 4,\\
+-2^n\big(w + x + \eta_p(y + z + 2yz - 2wx)\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~3.6(i)]{Sun2024}; cf.~\cite{Shu2026,Sgy2026})} We have
+\[
+\det\big[\Phi_0^+(j,k)\big]_{1\le j,k\le n-1} = \begin{cases}
+\chi(2) 2^{n-1}\big(b_p - a_p x + (a_p-2b_p)w + (b_p-1)(y+z) + ((p+1)b_p-2(a_p+1))(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
+2^{n-1}\big(w + x + 2(wx-yz) + \eta_p(y + z + 2yz - 2wx)\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Companion shifted Hankel determinants $\chi(j+k-1)$: Sun's Conjectures 4.1(i), 4.1(ii), 4.2, 4.3, and 4.4]\label{thm:app-hankel-m1}
+Let $p=2n+1>3$ be a prime \emph{(cf.~\cite{Shu2026,Sgy2026})}.
+\begin{enumerate}[\rm (i)]
+\item \emph{(Sun~\cite[Conjecture~4.1(i)]{Sun2024})} We have
+\[
+\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n} = \begin{cases}
+\chi(2) 2^n\big((yz-(w+1)x)a_p + (w(1-x)+(y+1)(z+1))b_p\big) & \text{if } p\equiv 1\pmod 4,\\
+2^n\big(yz - (w+1)x\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~4.1(ii)]{Sun2024})} We have
+\[
+\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n+1} = \begin{cases}
+\chi(2) 2^n\big(p b_p((w+1)x-yz) + a_p(w(x-1)-(y+1)(z+1))\big) & \text{if } p\equiv 1\pmod 4,\\
+2^n\big(w(1-x) + (y+1)(z+1)\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~4.2]{Sun2024})} We have
+\begin{align*}
+&\det\big[\Phi_{-1}^+(j,k)\big]_{1\le j,k\le n-1}\\
+={}& \begin{cases}
+\chi(2) 2^{n-2}\Big(((2-\chi(2))a_p - p b_p)x + (a_p + (\chi(2)-2)b_p)(w+y+z+1) & \\
+\qquad\qquad\quad + ((p-1)b_p + (\chi(2)-1)(a_p+b_p))(yz-wx)\Big) & \text{if } p\equiv 1\pmod 4,\\
+2^{n-2}\big((\chi(2)-2)x - (w+y+z+1) + (1-\chi(2))(yz-wx)\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\end{align*}
+\item \emph{(Sun~\cite[Conjecture~4.3]{Sun2024})} We have
+\[
+\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
+\chi(2) 2^{n-1}\big((p b_p - 2 a_p)(w+y+z+1) + (2 b_p - a_p)p x + ((p-2)a_p - p b_p)(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
+2^{n-1}\big(2w(1-x) + 2(y+1)(z+1) + p((w+1)x - yz)\big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~4.4]{Sun2024} for $p\equiv 3\pmod 4$, and closed-form counterpart for $p\equiv 1\pmod 4$)} If $p\equiv 3\pmod 4$, then
+\begin{align*}
+\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
+&= 2^{n-2}\bigg(\Big(\frac{p}{2}(2-\chi(2)) - 4\Big)x + \Big(\frac{p}{2} - 2 - \chi(2)\Big)(w+y+z+1)\\
+&\qquad\qquad + \Big(\frac{p}{2}(\chi(2)-1) + 2 - \chi(2)\Big)(yz-wx)\bigg).
+\end{align*}
+If $p\equiv 1\pmod 4$, then
+\begin{equation}\label{eq:new-conj-4-4-mod1}
+\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
+= \chi(2) 2^{n-3}\Big(\alpha_p x + \beta_p(w+y+z+1) + (\beta_p - \alpha_p)(yz-wx)\Big),
+\end{equation}
+where $\alpha_p := ((2-\chi(2))p-8)a_p - p(p-4-2\chi(2))b_p$ and $\beta_p := (p-4-2\chi(2))a_p - ((2-\chi(2))p-8)b_p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Companion shifted Hankel determinants $\chi(j+k+1)$: Sun's Conjectures 4.5, 4.6, and exact formula for $n_p$]\label{thm:app-hankel-p1}
+Let $p=2n+1>3$ be a prime \emph{(cf.~\cite{Shu2026,Sgy2026})}.
+\begin{enumerate}[\rm (i)]
+\item \emph{(Sun~\cite[Conjecture~4.5]{Sun2024})} We have
+\[
+\det\big[\Phi_{1}^+(j,k)\big]_{0\le j,k\le n} = \begin{cases}
+\chi(2) 2^n\Big(p b_p\big(x + \frac{p-2}{2}(yz-wx)\big) + a_p\big(w(x+\frac{p-2}{2}) - (y+1)(z+1)\big)\Big) & \text{if } p\equiv 1\pmod 4,\\
+2^n\Big(w\big(\frac{p-2}{2}-x\big) + (y+1)(z+1)\Big) & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\]
+\item \emph{(Sun~\cite[Conjecture~4.6]{Sun2024}, exact closed form of $n_p$, and $4$-variable generalization)} If $p\equiv 3\pmod 4$, then
+\[
+\det\big[\Phi_{1}^+(j,k)\big]_{1\le j,k\le n}
+= 2^{n-1}\bigg((1-\eta_p)\big(y+z+2(yz-wx)\big) + (p-3)\Big(yz-wx+\frac{w}{2}\Big) - 2x + 1\bigg).
+\]
+If $p\equiv 1\pmod 4$, then for all $(x,y,z,w)$,
+\begin{align}\label{eq:new-conj-4-6-mod1}
+\det\big[\Phi_{1}^+(j,k)\big]_{1\le j,k\le n}
+&= \chi(2) 2^{n-1}\bigg((p b_p - 2 a_p)x + \frac{(p-1)a_p - 2(p-2)b_p}{2}w \nonumber\\
+&\qquad\qquad + 2(n_p + b_p - a_p)(yz-wx) + (2 b_p - a_p - 1)(y+z+1) + 1\bigg),
+\end{align}
+where Sun's constant $n_p$ is a positive integer given explicitly by
+\begin{equation}\label{eq:np-closed-form}
+n_p = \frac{p(p-1)b_p - 2(p-3)a_p - 4}{4} \in \Z_{>0}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
 \section{Proof of the Universal Bordered-Minor Reduction Identity}\label{sec:bordered}
 
 \begin{proof}[Proof of Theorem~\ref{thm:bordered-minor}]
@@ -461,180 +474,11 @@ I_2 + (V^T A^{-1} U) C & V^T A^{-1} P_I \\
 Equating the two expressions for $\det\mathcal{B}$ establishes~\eqref{eq:master-schur}.
 \end{proof}
 
-\section{Cyclotomic Residue Generating Functions and Proof of Theorem~\ref{thm:hankel-inverse}}\label{sec:hankel}
+\section{Schur's Pfaffian Kernel, Shifted-Vector Decomposition, and Proof of Theorem~\ref{thm:toeplitz-mod3}}\label{sec:toeplitz-mod3}
 
-Let $p=2n+1>3$ be prime, $\zeta := e^{2\pi\ii/p}$, and $\tau_p := \sum_{t=1}^{p-1}\chi(t)\zeta^t$ ($\tau_p=\sqrt{p}$ if $p\equiv 1\pmod 4$, $\tau_p=\ii\sqrt{p}$ if $p\equiv 3\pmod 4$, so $\tau_p^2=(-1)^n p$). Partition $(\Z/p\Z)^\times = R\sqcup N$ into the $n$ quadratic residues $R=\{r^2\bmod p : 1\le r\le n\}$ and $n$ quadratic nonresidues $N$. Put $x_0:=1$ and $x_r:=\zeta^{r^2}$ ($1\le r\le n$), and define
-\begin{equation}\label{eq:F-PN-def}
-F(X) := \prod_{r=0}^n (X - x_r) = (X - 1)\prod_{a\in R}(X - \zeta^a), \qquad
-P_N(X) := \prod_{b\in N}(X - \zeta^b),
-\end{equation}
-so that $F(X)P_N(X) = X^p - 1$. Let $V_0 := [x_r^j]_{0\le j,r\le n}$ and $\Lambda_c := \diag(1, 2x_1^c, \dots, 2x_n^c)$ for $c\in\Z$.
+Throughout Sections~\ref{sec:toeplitz-mod3}--\ref{sec:hankel}, for any odd prime $p=2n+1>3$, let $\zeta := e^{2\pi\ii/p}$, let $\tau_p := \sum_{t=1}^{p-1}\chi(t)\zeta^t$ be the quadratic Gauss sum ($\tau_p=\sqrt{p}$ if $p\equiv 1\pmod 4$ and $\tau_p=\ii\sqrt{p}$ if $p\equiv 3\pmod 4$, so $\tau_p^2=(-1)^n p$), and partition $(\Z/p\Z)^\times = R\sqcup N$ into the $n$ nonzero quadratic residues $R=\{r^2\bmod p : 1\le r\le n\}$ and the $n$ quadratic nonresidues $N$.
 
-\begin{lemma}\label{lem:hankel-vandermonde}
-We have
-\begin{align}
-\tau_p H_p &= V_0 \Lambda_0 V_0^T - p\,\ee_0\ee_0^T, \label{eq:Hp-decomp}\\
-\tau_p H_p^{(-1)} &= V_0 \Lambda_{-1} V_0^T - p(\ee_0\ee_1^T + \ee_1\ee_0^T), \label{eq:Hm1-decomp}
-\end{align}
-and $\tau_p (-1)^n V_0^{-1}(\mathcal{R}\uu) = \boldsymbol{\lambda}_{n+1} - p V_0^{-1}\ee_n$, where $\boldsymbol{\lambda}_{n+1} := (1, 2x_1^{n+1}, \dots, 2x_n^{n+1})^T$.
-\end{lemma}
-
-\begin{proof}
-For every $m\in\Z$, $\sum_{a\in R}\zeta^{ma}+\sum_{b\in N}\zeta^{mb}$ equals $p-1$ if $p\mid m$ and $-1$ if $p\nmid m$, while $\sum_{a\in R}\zeta^{ma}-\sum_{b\in N}\zeta^{mb}=\chi(m)\tau_p$. Adding these gives $1+2\sum_{r=1}^n x_r^m = \tau_p\chi(m) + p\delta_{p\mid m}$. For $0\le j,k\le n$, $p\mid(j+k)\iff j=k=0$, giving~\eqref{eq:Hp-decomp}; and $p\mid(j+k-1)\iff \{j,k\}=\{0,1\}$, giving~\eqref{eq:Hm1-decomp}. Finally, since $n-j\equiv -(j+n+1)\pmod p$ and $p\mid(j+n+1)\iff j=n$ for $0\le j\le n$, we obtain $\tau_p(-1)^n(\mathcal{R}\uu)_j = \tau_p\chi(j+n+1) = (V_0\boldsymbol{\lambda}_{n+1})_j - p\delta_{j,n}$. Left-multiplying by $V_0^{-1}$ completes the proof.
-\end{proof}
-
-\begin{lemma}\label{lem:Fp1-exact}
-For every prime $p=2n+1>3$, $F'(x_r) = \frac{p x_r^{-1}}{P_N(x_r)}$ for $0\le r\le n$, and
-\begin{equation}\label{eq:Fp1-value}
-F'(1) = \prod_{r=1}^n (1 - \zeta^{r^2}) = \begin{cases}
-\sqrt{p}\,(b_p\sqrt{p} - a_p) = \sqrt{p}\,\varepsilon_p^{-h(p)} & \text{if } p\equiv 1\pmod 4,\\
--\eta_p \ii\sqrt{p} = -\eta_p \tau_p & \text{if } p\equiv 3\pmod 4.
-\end{cases}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Differentiating $F(X)P_N(X)=X^p-1$ at $X=x_r$ yields $F'(x_r)P_N(x_r)=p x_r^{p-1}=p x_r^{-1}$; in particular $F'(1)P_N(1)=p$.
-
-If $p\equiv 1\pmod 4$, then $-1\in R$, so $(1-\zeta^a)(1-\zeta^{p-a})=4\sin^2(\pi a/p)>0$ pairs up within $R$ and within $N$, implying $F'(1)>0$ and $P_N(1)>0$. By Dirichlet's class number formula for $\Q(\sqrt{p})$~\cite[Theorem~5.1]{Washington}, $\frac{P_N(1)}{F'(1)} = \prod_{k=1}^{p-1}(1-\zeta^k)^{-\chi(k)} = \varepsilon_p^{2h(p)}$. Dividing $F'(1)P_N(1)=p$ by $P_N(1)/F'(1)=\varepsilon_p^{2h(p)}$ and taking positive square roots yields $F'(1)=\sqrt{p}\,\varepsilon_p^{-h(p)}=\sqrt{p}(b_p\sqrt{p}-a_p)$ by~\eqref{eq:pell-norms}.
-
-If $p>3$ and $p\equiv 3\pmod 4$, then $N=-R$, so $P_N(1)=\overline{F'(1)}$ and $|F'(1)|=\sqrt{p}$. Using $1-\zeta^a = -2\ii\sin(\pi a/p)e^{\pi\ii a/p}$ with $\sin(\pi a/p)>0$ for $a\in R\subseteq\{1,\dots,p-1\}$, the phase of $F'(1)$ is $(-\ii)^n\exp\big(\frac{\pi\ii}{p}\sum_{a\in R} a\big)$. By Dirichlet's class number formula for $\Q(\sqrt{-p})$ ($p>3$), $\sum_{k=1}^{p-1}k\chi(k)=-p h(-p)$, while $\sum_{k=1}^{p-1}k=pn$, so $2\sum_{a\in R}a = p(n-h(-p))$ and
-\[
-\frac{F'(1)}{\sqrt{p}} = (-\ii)^n \exp\!\left(\frac{\pi\ii}{2}(n-h(-p))\right) = (-\ii)^n\ii^{n-h(-p)} = (-\ii)^{h(-p)} = -\ii(-1)^{(h(-p)-1)/2} = -\eta_p\ii,
-\]
-proving $F'(1)=-\eta_p\tau_p$.
-\end{proof}
-
-\begin{lemma}\label{lem:residue-sums}
-Define $S_m := \sum_{r=0}^n \frac{x_r^{-m}}{F'(x_r)^2}$ for $m\in\Z$. For every prime $p=2n+1>3$,
-\begin{align}\label{eq:Sm-values}
-S_{-1} &= \frac{2 + (-1)^n p + (\chi(2)+2)\tau_p}{2p}, \qquad
-S_0 = \frac{\tau_p + 1}{p}, \qquad
-S_1 = \frac{1}{p}, \qquad
-S_2 = \frac{1}{p}, \nonumber\\
-S_3 &= \frac{1 + (-1)^n \tau_p}{p}, \qquad
-S_4 = \frac{2 + (-1)^n p + (-1)^n(\chi(2)+2)\tau_p}{2p}.
-\end{align}
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:Fp1-exact}, $p S_m = \sum_{r=0}^n \frac{x_r^{1-m}P_N(x_r)}{F'(x_r)}$. Recall that for any polynomial $Q(X)$ of degree $\le n$, $\sum_{r=0}^n \frac{Q(x_r)}{F'(x_r)} = [X^n]Q(X)$.
-\begin{itemize}
-\item For $m=1$, $\deg P_N = n$ is monic, so $p S_1 = [X^n]P_N(X) = 1$.
-\item Write $F(X)=X^{n+1}-e_{1,F}X^n+e_{2,F}X^{n-1}-\cdots$ and $P_N(X)=X^n-e_{1,N}X^{n-1}+e_{2,N}X^{n-2}-\cdots$. Here $e_{1,F} = 1 + \frac{\tau_p-1}{2} = \frac{\tau_p+1}{2} = -e_{1,N}$, while the quadratic power sums are $p_2(F) = 1 + \frac{\chi(2)\tau_p-1}{2} = \frac{\chi(2)\tau_p+1}{2}$ and $p_2(N) = \frac{-\chi(2)\tau_p-1}{2}$. For $m=0$, $X P_N(X) - F(X)$ has degree $\le n$ and $[X^n]$-coefficient $e_{1,F}-e_{1,N}=\tau_p+1$, so $p S_0 = \tau_p+1$.
-\item For $m=-1$, $X^2 P_N(X) - (X + \tau_p + 1)F(X)$ has degree $\le n$ and $[X^n]$-coefficient $(e_{2,N}-e_{2,F}) + e_{1,F}(\tau_p+1)$. Since $e_{1,N}^2 = e_{1,F}^2$, Newton's identity $2e_2=e_1^2-p_2$ gives $e_{2,N}-e_{2,F} = \frac{p_2(F)-p_2(N)}{2} = \frac{1+\chi(2)\tau_p}{2}$, and adding $e_{1,F}(\tau_p+1)=\frac{(\tau_p+1)^2}{2}=\frac{1+2\tau_p+(-1)^n p}{2}$ yields $p S_{-1} = \frac{2+(-1)^n p+(\chi(2)+2)\tau_p}{2}$.
-\end{itemize}
-
-For $m\ge 2$, $\frac{P_N(X)}{X^{m-1}F(X)}\,dX$ is holomorphic at $\infty$ on $\mathbb{P}^1(\C)$. Since $p\ge 5$, $\sum_{r=1}^n r^2 = \frac{p(p^2-1)}{24}\equiv 0\pmod p$ (at $p=5$, $1^2+2^2=5$) and $\sum_{k=1}^{p-1}k=pn\equiv 0\pmod p$, so $\prod_{a\in R}\zeta^a = \prod_{b\in N}\zeta^b = 1$, $F(0)=(-1)^{n+1}$, and $P_N(0)=(-1)^n$. Setting $G(X) := -\frac{P_N(X)}{F(X)} = \frac{\prod_{b\in N}(1-\zeta^{-b}X)}{(1-X)\prod_{a\in R}(1-\zeta^{-a}X)}$, the Residue Theorem gives $p S_m = -\Res_{X=0}\frac{P_N(X)}{X^{m-1}F(X)} = [X^{m-2}]G(X)$. Taking formal logarithms,
-\[
-\log G(X) = \sum_{k\ge 1}\frac{X^k}{k}\left(1 + \sum_{a\in R}\zeta^{-ka} - \sum_{b\in N}\zeta^{-kb}\right)
-= \big(1+(-1)^n\tau_p\big)X + \big(1+(-1)^n\chi(2)\tau_p\big)\frac{X^2}{2} + O(X^3),
-\]
-since $1\le k\le 2 < p$. Exponentiating $\log G(X)$ yields $[X^0]G=1$, $[X^1]G=1+(-1)^n\tau_p$, and $[X^2]G = \frac{(1+(-1)^n\tau_p)^2 + 1 + (-1)^n\chi(2)\tau_p}{2} = \frac{2+(-1)^n p + (-1)^n(\chi(2)+2)\tau_p}{2}$, giving $S_2,S_3,S_4$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:hankel-inverse}]
-Since column $0$ of $H_p$ and column $1$ of $H_p^{(-1)}$ equal $\uu$, we immediately have $H_p^{-1}\uu=\ee_0$ and $(H_p^{(-1)})^{-1}\uu=\ee_1$ once invertibility is verified. Using $\prod_{r=0}^n x_r = 1$, Lagrange interpolation on $F(X)$ yields
-\begin{align}\label{eq:V0-inv-basis}
-V_0^{-1}\one &= \ee_0, \qquad
-(V_0^{-1}\ee_n)_r = \frac{1}{F'(x_r)}, \qquad
-(V_0^{-1}\ee_0)_r = \frac{(-1)^n x_r^{-1}}{F'(x_r)}, \nonumber\\
-(V_0^{-1}\ee_1)_r &= \frac{(-1)^{n-1}(\Sigma_{-1} x_r^{-1} - x_r^{-2})}{F'(x_r)},
-\qquad \Sigma_{-1} := \sum_{s=0}^n x_s^{-1} = \frac{1 + (-1)^n\tau_p}{2}.
-\end{align}
-Put $f_0 := \frac{1}{F'(1)}$. By Lemma~\ref{lem:Fp1-exact}, if $p\equiv 1\pmod 4$ ($\tau_p=\sqrt{p}$, $(-1)^n=1$), then $f_0 = \frac{a_p+b_p\sqrt{p}}{\sqrt{p}}$ and $p f_0^2 = (a_p+b_p\sqrt{p})^2$; if $p\equiv 3\pmod 4$ ($\tau_p=\ii\sqrt{p}$, $(-1)^n=-1$), then $f_0 = -\frac{\eta_p}{\tau_p}$ and $p f_0^2 = -1$.
-
-\medskip\noindent\textbf{Part (A).} Set $W_0 := V_0\Lambda_0 V_0^T$, so $\tau_p H_p = W_0 - p\ee_0\ee_0^T$. Since $\Lambda_0^{-1}=\frac{1}{2}I_{n+1}+\frac{1}{2}\ee_0\ee_0^T$, any $\mathbf{a},\mathbf{b}\in\C^{n+1}$ with $\boldsymbol{\alpha}=V_0^{-1}\mathbf{a}$, $\boldsymbol{\beta}=V_0^{-1}\mathbf{b}$ satisfy $\mathbf{a}^T W_0^{-1}\mathbf{b} = \frac{1}{2}\sum_{r=0}^n \alpha_r\beta_r + \frac{1}{2}\alpha_0\beta_0$. Using~\eqref{eq:V0-inv-basis} and Lemma~\ref{lem:residue-sums} ($S_1=S_2=\frac{1}{p}$, $S_3=\frac{2\Sigma_{-1}}{p}$), we compute:
-\begin{align}\label{eq:W0-entries}
-\one^T W_0^{-1}\one &= 1, \quad
-\one^T W_0^{-1}\ee_0 = (-1)^n f_0, \quad
-\one^T W_0^{-1}\ee_n = f_0, \quad
-\one^T W_0^{-1}\ee_1 = (-1)^{n-1}(\Sigma_{-1}-1)f_0, \nonumber\\
-\ee_0^T W_0^{-1}\ee_0 &= \frac{1 + p f_0^2}{2p}, \qquad
-\ee_0^T W_0^{-1}\ee_n = \frac{(-1)^n(1 + p f_0^2)}{2p}, \qquad
-\ee_n^T W_0^{-1}\ee_n = \frac{\tau_p + 1 + p f_0^2}{2p}, \\
-\ee_0^T W_0^{-1}\ee_1 &= \frac{\Sigma_{-1} - (\Sigma_{-1}-1)p f_0^2}{2p}, \qquad
-\ee_n^T W_0^{-1}\ee_1 = \frac{(-1)^{n-1}(\Sigma_{-1}-1)(1 + p f_0^2)}{2p}, \nonumber\\
-\ee_1^T W_0^{-1}\ee_1 &= \frac{1 - (-1)^n p + 2(-1)^n(\chi(2)-1)\tau_p}{8p} + \frac{(\Sigma_{-1}-1)^2}{2}f_0^2. \nonumber
-\end{align}
-Here the Sherman--Morrison denominator $\delta_0 := 1 - p\,\ee_0^T W_0^{-1}\ee_0 = \frac{1-pf_0^2}{2}$ equals $1$ when $p\equiv 3\pmod 4$ and equals $-a_p(a_p+b_p\sqrt{p}) = -a_p\sqrt{p}f_0 \neq 0$ when $p\equiv 1\pmod 4$. Hence $H_p$ is invertible with $\det H_p$ given by~\eqref{eq:chapman-Hp} (cf.~\cite[Section~2]{Chapman2004}), and
-\begin{equation}\label{eq:Hp-inv-SM}
-H_p^{-1} = \tau_p\left(W_0^{-1} + \frac{p}{\delta_0}(W_0^{-1}\ee_0)(\ee_0^T W_0^{-1})\right).
-\end{equation}
-Notice the universal key combination appearing across~\eqref{eq:W0-entries} and~\eqref{eq:Hp-inv-SM}:
-\[
-\kappa := \frac{\tau_p(1 + p f_0^2)}{2p\,\delta_0}
-= \begin{cases}
-\dfrac{\sqrt{p}\big(2 p b_p^2 + 2 a_p b_p\sqrt{p}\big)}{2p\big(-a_p(a_p+b_p\sqrt{p})\big)} = -\dfrac{b_p}{a_p} = \theta_p & \text{if } p\equiv 1\pmod 4,\\[8pt]
-0 = \theta_p & \text{if } p\equiv 3\pmod 4,
-\end{cases}
-\]
-and similarly $\frac{\tau_p f_0}{\delta_0} = (-1)^n s_0$ (since for $p\equiv 1\pmod 4$, $\frac{\sqrt{p}f_0}{-a_p\sqrt{p}f_0}=-\frac{1}{a_p}=s_0$, while for $p\equiv 3\pmod 4$, $\frac{\tau_p(-\eta_p/\tau_p)}{1}=-\eta_p=(-1)^n s_0$). Substituting $\frac{1+pf_0^2}{2p\delta_0}=\frac{\theta_p}{\tau_p}$ and $\frac{\tau_p f_0}{\delta_0}=(-1)^n s_0$ into~\eqref{eq:Hp-inv-SM} immediately yields:
-\begin{itemize}
-\item $\one^T H_p^{-1}\one = \tau_p\big(1 + \frac{p f_0^2}{\delta_0}\big) = \tau_p\frac{1+pf_0^2}{2\delta_0} = p\theta_p$;
-\item $(H_p^{-1}\one)_0 = \tau_p(-1)^n f_0\big(1 + \frac{1+pf_0^2}{2\delta_0}\big) = (-1)^n\frac{\tau_p f_0}{\delta_0} = s_0$, $(H_p^{-1}\one)_n = \frac{\tau_p f_0}{\delta_0} = (-1)^n s_0$, and
-\[
-(H_p^{-1}\one)_1 = (-1)^n\tau_p f_0\left(-(\Sigma_{-1}-1) + \frac{\Sigma_{-1}-(\Sigma_{-1}-1)p f_0^2}{2\delta_0}\right)
-= (-1)^n\tau_p f_0\,\frac{-(1-p f_0^2)(\Sigma_{-1}-1) + \Sigma_{-1} - (\Sigma_{-1}-1)p f_0^2}{2\delta_0}
-= \frac{(-1)^n\tau_p f_0}{2\delta_0} = \frac{s_0}{2};
-\]
-\item In $H_p^{-1}[\{0,1,n\}]$, substituting $\frac{\tau_p(1+pf_0^2)}{2p\delta_0}=\theta_p$ and noting that $(-1)^n\theta_p = \theta_p$ (since $\theta_p=0$ whenever $n$ is odd) gives $(H_p^{-1})_{0,0} = \theta_p$, $(H_p^{-1})_{0,n} = (-1)^n\theta_p = \theta_p$, $(H_p^{-1})_{n,n} = \theta_p + \frac{\tau_p^2}{2p} = \theta_p + \frac{(-1)^n}{2}$, $(H_p^{-1})_{0,1} = \frac{\theta_p}{2} + \frac{1}{2}$, $(H_p^{-1})_{n,1} = \frac{\theta_p}{2}$, and $(H_p^{-1})_{1,1} = \frac{\theta_p}{4} + \frac{\chi(2)}{4}$. This proves~\eqref{eq:Hp-3x3-corner}.
-\end{itemize}
-
-To prove~\eqref{eq:Hp-q-identities} for $\qq = H_p^{-1}(\mathcal{R}\uu)$, recall from Lemma~\ref{lem:hankel-vandermonde} that $\tau_p(-1)^n V_0^{-1}(\mathcal{R}\uu) = \boldsymbol{\lambda}_{n+1} - p V_0^{-1}\ee_n$, where $\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = (1, x_1^{n+1}, \dots, x_n^{n+1})^T$. For any vector $\mathbf{a}\in\C^{n+1}$ with $\boldsymbol{\alpha}=V_0^{-1}\mathbf{a}$, we have $\mathbf{a}^T V_0^{-T}\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = \sum_{r=0}^n \alpha_r x_r^{n+1}$. Evaluating this polynomial-interpolation sum for $\mathbf{a}\in\{\one,\ee_0,\ee_1,\ee_n\}$ using~\eqref{eq:V0-inv-basis}:
-\begin{itemize}
-\item $\mathbf{a}=\one$: $\alpha_r = \delta_{r,0} \implies \sum \alpha_r x_r^{n+1} = 1$.
-\item $\mathbf{a}=\ee_0$: $\sum_{r=0}^n \frac{(-1)^n x_r^n}{F'(x_r)} = (-1)^n [X^n]X^n = (-1)^n$.
-\item $\mathbf{a}=\ee_1$: $\sum_{r=0}^n \frac{(-1)^{n-1}(\Sigma_{-1}x_r^n - x_r^{n-1})}{F'(x_r)} = (-1)^{n-1}(\Sigma_{-1}\cdot 1 - 0) = (-1)^{n-1}\Sigma_{-1}$.
-\item $\mathbf{a}=\ee_n$: $\sum_{r=0}^n \frac{x_r^{n+1}}{F'(x_r)} = [X^n]\big(X^{n+1}-F(X)\big) = e_{1,F} = \frac{\tau_p+1}{2}$.
-\end{itemize}
-Moreover, since $2(n+1)=p+1\equiv 1\pmod p$, $(x_r^{n+1})^2 = x_r^{p+1} = x_r$, so $\boldsymbol{\lambda}_{n+1}^T\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = 1 + 2\sum_{r=1}^n x_r = \tau_p$. Therefore $\ee_0^T W_0^{-1}(\mathcal{R}\uu) = \frac{(-1)^n}{\tau_p}\big((-1)^n - p\ee_0^T W_0^{-1}\ee_n\big) = \frac{1}{\tau_p}\big(1 - \frac{1+pf_0^2}{2}\big) = \frac{\delta_0}{\tau_p}$. Consequently $\frac{p}{\delta_0}\ee_0^T W_0^{-1}(\mathcal{R}\uu) = \frac{p}{\tau_p}$, in which $\delta_0$ cancels completely. Substituting this into~\eqref{eq:Hp-inv-SM} yields:
-\begin{align*}
-\qq_0 &= \tau_p\left(\frac{\delta_0}{\tau_p} + \frac{p}{\tau_p}\frac{1+pf_0^2}{2p}\right) = \delta_0 + \frac{1+pf_0^2}{2} = 1,\\
-\one^T\qq &= \tau_p\left(\frac{(-1)^n(1-pf_0)}{\tau_p} + \frac{p}{\tau_p}(-1)^n f_0\right) = (-1)^n,\\
-\qq_n &= \tau_p\left(\frac{(-1)^n}{\tau_p}\Big(\frac{\tau_p+1}{2} - \frac{\tau_p+1+pf_0^2}{2}\Big) + \frac{p}{\tau_p}\frac{(-1)^n(1+pf_0^2)}{2p}\right) = \frac{(-1)^n}{2},\\
-\qq_1 &= \tau_p\left(\frac{(-1)^n}{\tau_p}\Big((-1)^{n-1}\Sigma_{-1} - \frac{(-1)^{n-1}(\Sigma_{-1}-1)(1+pf_0^2)}{2}\Big) + \frac{p}{\tau_p}\frac{\Sigma_{-1}-(\Sigma_{-1}-1)pf_0^2}{2p}\right) = -\frac{1}{2},
-\end{align*}
-and finally $(\mathcal{R}\uu)^T\qq = \tau_p\left(\frac{1}{\tau_p^2}\big(\tau_p - p(\tau_p+1) + \frac{p(\tau_p+1+pf_0^2)}{2}\big) + \frac{p}{\delta_0}\frac{\delta_0^2}{\tau_p^2}\right) = \frac{2\tau_p - p(\tau_p+1) + p(1+pf_0^2) + p(1-pf_0^2)}{2\tau_p} = \frac{2\tau_p - p\tau_p}{2\tau_p} = -\frac{p-2}{2}$. Every term $f_0^2$ cancels identically, completing Part~(A).
-
-\medskip\noindent\textbf{Part (B).} Set $W_{-1} := V_0\Lambda_{-1}V_0^T$, so $\tau_p H_p^{(-1)} = W_{-1} - p U_2 J_2 U_2^T$ where $U_2=[\ee_0,\ee_1]$ and $J_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Because $\Lambda_{-1}^{-1}=\diag(1,\frac{1}{2}x_1,\dots,\frac{1}{2}x_n)$ and $x_0=1$, the inner product $\mathbf{a}^T W_{-1}^{-1}\mathbf{b} = \frac{1}{2}\sum_{r=0}^n x_r\alpha_r\beta_r + \frac{1}{2}\alpha_0\beta_0$ is obtained from $W_0^{-1}$ simply by shifting every $S_m$ to $S_{m-1}$ ($m=0,1,2,3,4$). Specifically, using Lemma~\ref{lem:residue-sums}:
-\begin{align*}
-\one^T W_{-1}^{-1}\one &= 1, \quad
-\one^T W_{-1}^{-1}\ee_0 = (-1)^n f_0, \quad
-\one^T W_{-1}^{-1}\ee_1 = (-1)^{n-1}(\Sigma_{-1}-1)f_0, \quad
-\one^T W_{-1}^{-1}\ee_n = f_0,\\
-\ee_0^T W_{-1}^{-1}\ee_0 &= \frac{1+pf_0^2}{2p}, \qquad
-\ee_0^T W_{-1}^{-1}\ee_1 = \frac{1 - \Sigma_{-1} - (\Sigma_{-1}-1)pf_0^2}{2p},\\
-\ee_1^T W_{-1}^{-1}\ee_1 &= \frac{\Sigma_{-1}^2 - 2\Sigma_{-1} + 2\Sigma_{-1}}{2p} + \frac{(\Sigma_{-1}-1)^2}{2}f_0^2 = \frac{\Sigma_{-1}^2 + (\Sigma_{-1}-1)^2 pf_0^2}{2p},\\
-\ee_0^T W_{-1}^{-1}\ee_n &= \frac{(-1)^n(\tau_p+1+pf_0^2)}{2p}, \qquad
-\ee_1^T W_{-1}^{-1}\ee_n = \frac{(-1)^{n-1}\big(\Sigma_{-1}(\tau_p+1) - 1 + (\Sigma_{-1}-1)pf_0^2\big)}{2p},\\
-\ee_n^T W_{-1}^{-1}\ee_n &= \frac{2 + (-1)^n p + (\chi(2)+2)\tau_p + 2p f_0^2}{4p}.
-\end{align*}
-By the $2\times 2$ Woodbury identity on $\tau_p H_p^{(-1)} = W_{-1} - p U_2 J_2 U_2^T$, let $M_2 := J_2^{-1} - p\,U_2^T W_{-1}^{-1} U_2 = J_2 - p\,U_2^T W_{-1}^{-1} U_2$; then
-\[
-\det(\tau_p H_p^{(-1)}) = (\det W_{-1})\det(-J_2 M_2), \qquad
-(H_p^{(-1)})^{-1} = \tau_p\big(W_{-1}^{-1} + p\,W_{-1}^{-1} U_2 M_2^{-1} U_2^T W_{-1}^{-1}\big).
-\]
-Notice $\det\Lambda_{-1} = 2^n \prod_{r=1}^n x_r^{-1} = 2^n = \det\Lambda_0$, so $\det W_{-1} = \det W_0$. Computing $\det(-J_2 M_2) = (1 - p\,\ee_0^T W_{-1}^{-1}\ee_1)^2 - p^2(\ee_0^T W_{-1}^{-1}\ee_0)(\ee_1^T W_{-1}^{-1}\ee_1)$ directly from the entries above, the $(p f_0^2)^2$ term cancels identically and leaves
-\[
-\det(-J_2 M_2) = \frac{(1+\Sigma_{-1})^2 - \Sigma_{-1}^2}{4} + \frac{p f_0^2}{4}\big(2(1+\Sigma_{-1})(\Sigma_{-1}-1) - \Sigma_{-1}^2 - (\Sigma_{-1}-1)^2\big)
-= \frac{(2\Sigma_{-1}+1) + (2\Sigma_{-1}-3)p f_0^2}{4}.
-\]
-We evaluate both congruence classes modulo $4$:
-\begin{itemize}
-\item When $p\equiv 3\pmod 4$ ($p f_0^2 = -1$, $\delta_0=1$), we obtain $\det(-J_2 M_2) = \frac{(2\Sigma_{-1}+1)-(2\Sigma_{-1}-3)}{4} = 1 = \delta_0$, whence $\det H_p^{(-1)} = \det H_p = 2^n$.
-\item When $p\equiv 1\pmod 4$ ($2\Sigma_{-1}+1=2+\sqrt{p}$, $2\Sigma_{-1}-3=\sqrt{p}-2$, and $pf_0^2=2p b_p^2-1+2a_p b_p\sqrt{p}$), using $p b_p^2 - 1 = a_p^2$ gives
-\[
-(2+\sqrt{p}) + (\sqrt{p}-2)(2p b_p^2 - 1 + 2a_p b_p\sqrt{p}) = 2(p b_p - 2 a_p)(a_p + b_p\sqrt{p}),
-\]
-so $\frac{\det(-J_2 M_2)}{\delta_0} = \frac{2(p b_p - 2 a_p)(a_p+b_p\sqrt{p})}{-4a_p(a_p+b_p\sqrt{p})} = -\frac{p b_p - 2 a_p}{2 a_p}$. Multiplying by $\det H_p = -\chi(2)2^n a_p$ yields $\det H_p^{(-1)} = \chi(2) 2^{n-1}(p b_p - 2 a_p) = \chi(2) 2^{n-1} D_p$. Moreover, $D_p = p b_p - 2 a_p > 0$ for all $p\ge 5$ since $p b_p > \sqrt{p}\,a_p > 2 a_p$.
-\end{itemize}
-Inverting the $2\times 2$ matrix $M_2$ (whose determinant is $-\det(-J_2 M_2)$) and contracting with $U_2^T W_{-1}^{-1}\one$ and $U_2^T W_{-1}^{-1}\ee_n$ via the exact formulas above directly yields the remaining three rational expressions in~\eqref{eq:Hm1-mod1} and~\eqref{eq:Hm1-mod3}.
-\end{proof}
-
-\section{Schur's Pfaffian Kernel and Proof of Theorem~\ref{thm:toeplitz-mod3}}\label{sec:toeplitz-mod3}
-
-Let $p=2n+1>3$ be a prime with $p\equiv 3\pmod 4$ (so $n$ is odd and $n+1$ is even). Set $\zeta=e^{2\pi\ii/p}$, $a_0:=1$, and $a_i:=\chi(i)\zeta^i$ for $1\le i\le n$. Note that the $n+1$ numbers $a_0,\dots,a_n$ lie on the unit circle ($a_i^{-1}=\overline{a_i}$) with pairwise distinct squares $y_i := a_i^2 = \zeta^{2i}$ ($0\le i\le n$). Define the $(n+1)\times(n+1)$ matrices
+Assume first that $p=2n+1>3$ satisfies $p\equiv 3\pmod 4$ (so $n$ is odd and $n+1$ is even). Set $a_0:=1$ and $a_i:=\chi(i)\zeta^i$ for $1\le i\le n$. Note that the $n+1$ numbers $a_0,\dots,a_n$ lie on the unit circle ($a_i^{-1}=\overline{a_i}$) with pairwise distinct squares $y_i := a_i^2 = \zeta^{2i}$ ($0\le i\le n$). Define the $(n+1)\times(n+1)$ matrices
 \begin{equation}\label{eq:Vsemirnov-VDGK-mod3}
 V := \big[y_i^j\big]_{0\le i,j\le n}, \quad
 D := \diag\!\left(\frac{1}{g'(y_0)},\dots,\frac{1}{g'(y_n)}\right), \quad
@@ -894,55 +738,9 @@ Using~\eqref{eq:c-vec-props}, \eqref{eq:GDV-uplus-unified}, and $\frac{2(\eta')^
 \end{itemize}
 \end{proof}
 
-\section{Proofs of Theorems~\ref{thm:app-hankel-0}--\ref{thm:ren-sun} and Integrality of $n_p$ and $d_p$}\label{sec:applications}
+\section{Proofs of Theorems~\ref{thm:app-toeplitz} and~\ref{thm:ren-sun} and Integrality of $d_p$}\label{sec:toeplitz-apps}
 
-With Theorem~\ref{thm:bordered-minor} and Theorems~\ref{thm:hankel-inverse}--\ref{thm:toeplitz-mod1} established, every determinant in Theorems~\ref{thm:app-hankel-0}--\ref{thm:ren-sun} reduces to an explicit $2\times 2$, $3\times 3$, or $4\times 4$ rational determinant simplified via the Pell norm identities~\eqref{eq:pell-norms} and $\eta_p^2=\chi(2)^2=1$.
-
-\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-0}]
-Write $[\Phi_0^+(j,k)]_{0\le j,k\le n} = H_p + U C V^T$ with $U=V=[\one,\uu]$ and $C=\begin{pmatrix}x&z\\y&w\end{pmatrix}$. By Theorem~\ref{thm:hankel-inverse}(A), $V^T H_p^{-1} U = \begin{pmatrix} p\theta_p & 1 \\ 1 & 0 \end{pmatrix}$. Applying Theorem~\ref{thm:bordered-minor} with:
-\begin{enumerate}[(i)]
-\item $I=J=\emptyset$ ($r=0$) gives $(\det H_p)\det\begin{pmatrix}1+p\theta_p x+y & p\theta_p z+w \\ x & 1+z\end{pmatrix} = (\det H_p)\big((y+1)(z+1)-wx + p\theta_p x\big)$, yielding Theorem~\ref{thm:app-hankel-0}(i).
-\item $I=J=\{n\}$ ($r=1$, $(-1)^{2n}=1$) uses $V^T H_p^{-1}\ee_n = ((-1)^n s_0, 0)^T$ and $(H_p^{-1})_{n,n}=\theta_p+\frac{(-1)^n}{2}$, giving a $3\times 3$ determinant; expanding and substituting $p b_p^2 - 1 = a_p^2$ (for $p\equiv 1\pmod 4$) or $s_0^2=1$ (for $p\equiv 3\pmod 4$) yields Theorem~\ref{thm:app-hankel-0}(ii).
-\item $I=J=\{0\}$ ($r=1$) uses $V^T H_p^{-1}\ee_0 = (s_0, 1)^T$ and $(H_p^{-1})_{0,0}=\theta_p$, yielding Theorem~\ref{thm:app-hankel-0}(iii).
-\item $I=J=\{0,n\}$ ($r=2$) uses $V^T H_p^{-1}[\ee_0,\ee_n]=\begin{pmatrix}s_0 & (-1)^n s_0 \\ 1 & 0\end{pmatrix}$ and $H_p^{-1}[\{0,n\}]=\begin{pmatrix}\theta_p & \theta_p \\ \theta_p & \theta_p+(-1)^n/2\end{pmatrix}$, yielding Theorem~\ref{thm:app-hankel-0}(iv).
-\end{enumerate}
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-m1}]
-For parts (i)--(iii), reverse the indices on $1\le j,k\le n+1$ via $s = n+1-j \in \{0,\dots,n\}$ and $t = n+1-k \in \{0,\dots,n\}$. Since $(n+1-s)+(n+1-t)-1 = p-(s+t)$, we have $\chi(j+k-1)=(-1)^n(H_p)_{s,t}$, and since $n+1-s \equiv -(s+n)\pmod p$, the perturbation vector $\tilde{\uu}_s := \chi(n+1-s) = (-1)^n\chi(s+n) = (-1)^n(H_p\ee_n)_s$ satisfies $\big((-1)^n H_p\big)^{-1}\tilde{\uu} = \ee_n$. Also $\det((-1)^n H_p) = (-1)^{n(n+1)}\det H_p = \det H_p$ because $n(n+1)$ is even. Set $A := (-1)^n H_p$ and $U=V=[\one,\tilde{\uu}]$. By Theorem~\ref{thm:hankel-inverse}(A), $V^T A^{-1} U = \begin{pmatrix} (-1)^n p\theta_p & 1 \\ 1 & 1 \end{pmatrix}$ (as $\tilde{\uu}_n = \chi(1) = 1$ and $(-1)^n\theta_p = \theta_p$). Applying Theorem~\ref{thm:bordered-minor} to $A+UCV^T$ with:
-\begin{itemize}
-\item $I=J=\emptyset$ ($0\le s,t\le n \iff 1\le j,k\le n+1$) yields part~(ii);
-\item $I=J=\{0\}$ ($1\le s,t\le n \iff 1\le j,k\le n$), using $V^T A^{-1}\ee_0 = ((-1)^n s_0, 0)^T$ and $(A^{-1})_{0,0}=\theta_p$, yields part~(i);
-\item $I=J=\{0,1\}$ ($2\le s,t\le n \iff 1\le j,k\le n-1$), using $V^T A^{-1}[\ee_0,\ee_1]=\begin{pmatrix}(-1)^n s_0 & (-1)^n s_0/2 \\ 0 & 0\end{pmatrix}$ and $A^{-1}[\{0,1\}] = (-1)^n H_p^{-1}[\{0,1\}]$ from~\eqref{eq:Hp-3x3-corner} together with $a_p^2-pb_p^2=-1$ and $\chi(2)^2=1$, yields part~(iii).
-\end{itemize}
-
-For parts (iv)--(v), write $[\Phi_{-1}^+(j,k)]_{0\le j,k\le n} = H_p^{(-1)} + U C V^T$ with $U=V=[\one,\uu]$. By Theorem~\ref{thm:hankel-inverse}(B), $(H_p^{(-1)})^{-1}\uu = \ee_1$, so $V^T(H_p^{(-1)})^{-1}U = \begin{pmatrix} s_{\mathrm{all}} & 1 \\ 1 & 1 \end{pmatrix}$ where $s_{\mathrm{all}}=\one^T(H_p^{(-1)})^{-1}\one$. Applying Theorem~\ref{thm:bordered-minor} with $I=J=\emptyset$ gives part~(iv). Deleting $I=J=\{n\}$ ($r=1$) and noting $\ee_n^T\ee_1=0$ (as $n\ge 2$) gives
-\[
-\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
-= (\det H_p^{(-1)})\Big(h_{nn}(1+y+z+w) + (h_{nn}s_{\mathrm{all}}-s_n^2)x + \big(h_{nn}(s_{\mathrm{all}}-1)-s_n^2\big)(wx-yz)\Big),
-\]
-where $s_n=((H_p^{(-1)})^{-1}\one)_n$ and $h_{nn}=(H_p^{(-1)})^{-1}_{n,n}$. Substituting~\eqref{eq:Hm1-mod3} proves Sun's Conjecture~4.4 for $p\equiv 3\pmod 4$. When $p\equiv 1\pmod 4$, substituting~\eqref{eq:Hm1-mod1} and using $(p-4)^2 = (p-4)^2(p b_p^2 - a_p^2)$ from~\eqref{eq:pell-norms} yields the exact polynomial factorization
-\[
-4 D_p^2 (h_{nn}s_{\mathrm{all}} - s_n^2)
-= p(2b_p-a_p)\beta_p - (p-4)^2(p b_p^2 - a_p^2)
-= D_p\,\alpha_p,
-\]
-cancelling $D_p = p b_p - 2 a_p$ and proving our new closed-form formula~\eqref{eq:new-conj-4-4-mod1}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-p1} and positivity/integrality of $n_p$]
-Reverse indices via $s=n-j\in\{0,\dots,n\}$ and $t=n-k\in\{0,\dots,n\}$: since $(n-s)+(n-t)+1=p-(s+t)$, we have $\chi(j+k+1)=(-1)^n(H_p)_{s,t}$ and $\chi(j)=(\mathcal{R}\uu)_s$. Set $A:=(-1)^n H_p$ and $U=V=[\one,\mathcal{R}\uu]$. By~\eqref{eq:Hp-q-identities} in Theorem~\ref{thm:hankel-inverse}(A), $V^T A^{-1} U = \begin{pmatrix} p\theta_p & 1 \\ 1 & -(-1)^n\frac{p-2}{2} \end{pmatrix}$, $V^T A^{-1}\ee_n = (s_0, \tfrac{1}{2})^T$, and $(A^{-1})_{n,n}=\theta_p+\frac{1}{2}$. Applying Theorem~\ref{thm:bordered-minor} with $I=J=\emptyset$ proves part~(i), and applying Theorem~\ref{thm:bordered-minor} with $I=J=\{n\}$ ($0\le s,t\le n-1 \iff 1\le j,k\le n$) proves part~(ii), using $2(p-2)(p b_p^2 - 1)=2(p-2)a_p^2$ when $p\equiv 1\pmod 4$ to cancel $a_p$ in the denominator and obtain~\eqref{eq:new-conj-4-6-mod1}--\eqref{eq:np-closed-form}.
-
-Let us prove directly that $n_p = \frac{p(p-1)b_p - 2(p-3)a_p - 4}{4} \in \Z_{>0}$ for every prime $p\ge 5$ with $p\equiv 1\pmod 4$. Write $A:=2a_p\in\Z_{>0}$ and $B:=2b_p\in\Z_{>0}$, so $A^2 - p B^2 = -4$ and $8 n_p = p(p-1)B - 2(p-3)A - 8$.
-\begin{itemize}
-\item If $p\equiv 1\pmod 8$, then $A^2 - B^2 \equiv -4 \equiv 4\pmod 8$; since odd squares are $\equiv 1\pmod 8$, both $A$ and $B$ must be even. Moreover $8\mid(p-1)$ and $2\mid(p-3)$, so $8\mid p(p-1)B$ and $8\mid 2(p-3)A$.
-\item If $p\equiv 5\pmod 8$, then $A^2 - 5 B^2 \equiv -4\pmod 8 \implies A\equiv B\pmod 2$, while $p(p-1)\equiv 20\equiv 4\pmod 8$ and $2(p-3)\equiv 4\pmod 8$, so $p(p-1)B - 2(p-3)A \equiv 4(B-A) \equiv 0\pmod 8$.
-\end{itemize}
-Thus $n_p\in\Z$ in all cases. Furthermore, $A = \sqrt{p B^2 - 4} < \sqrt{p}\,B$ and $B\ge 1$, so for $p\ge 5$,
-\[
-8 n_p + 8 > \big(p(p-1) - 2(p-3)\sqrt{p}\big)B \ge 20 - 4\sqrt{5} > 11 > 8 \implies n_p \ge 1.
-\]
-\end{proof}
+With Theorem~\ref{thm:bordered-minor} and Theorems~\ref{thm:toeplitz-mod3}--\ref{thm:toeplitz-mod1} established, every determinant in Theorems~\ref{thm:app-toeplitz} and~\ref{thm:ren-sun} reduces directly to an explicit $2\times 2$, $3\times 3$, or $4\times 4$ rational determinant simplified via $(a_p')^2 - p(b_p')^2 = -1$ and $\eta_p^2=\chi(2)^2=1$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:app-toeplitz}]
 Let $A:=E_p$. For parts (i), (ii), (iv), and (v), $U=V=[\one,\uu]$ with $E_p^{-1}\uu=\ee_0$ and $\uu^T E_p^{-1}=(-1)^n\ee_0^T$, so $V^T E_p^{-1} U = \begin{pmatrix} \one^T E_p^{-1}\one & 1 \\ (-1)^n & 0 \end{pmatrix}$. Applying Theorem~\ref{thm:bordered-minor} with $I=J=\emptyset$, $I=J=\{n\}$, $I=J=\{0\}$, and $I=J=\{0,n\}$ using Theorems~\ref{thm:toeplitz-mod3} and~\ref{thm:toeplitz-mod1} (together with $(a_p')^2-p(b_p')^2=-1$) yields (i), (ii), (iv), and (v).
@@ -974,7 +772,7 @@ Observe how the $n\times n$ matrix $C_p(0)$ sits inside the $(n+1)\times(n+1)$ m
 &= a_p'\det\begin{pmatrix} 1 - \chi(2)\frac{p b_p'}{a_p'}x & -\chi(2)\frac{p+1}{2a_p'} \\ -\chi(2)\frac{1}{a_p'}x & \chi(2)\frac{a_p'-\frac{p+1}{2}b_p'}{a_p'} \end{pmatrix}\\
 &= \chi(2)\left(a_p' - \frac{p+1}{2}b_p'\right) + a_p'\left(-\frac{p b_p'\big(a_p'-\frac{p+1}{2}b_p'\big)}{(a_p')^2} - \frac{p+1}{2(a_p')^2}\right)x.
 \end{align*}
-Using $\frac{p(p+1)}{2}(b_p')^2 - \frac{p+1}{2} = \frac{p+1}{2}\big(p(b_p')^2 - 1\big) = \frac{p+1}{2}(a_p')^2$ from~\eqref{eq:pell-norms}, the factor $a_p'$ cancels and leaves $d_p = \frac{p+1}{2}a_p' - p b_p'$. Moreover, $a_p',b_p'\in\Z$ for every prime $p\equiv 1\pmod 4$ (when $p\equiv 1\pmod 8$, $A^2-B^2\equiv 4\pmod 8\implies 2\mid A,B$; when $p\equiv 5\pmod 8$, cubing $\frac{A+B\sqrt{p}}{2}$ with $A\equiv B\pmod 2$ gives $\frac{A(A^2+3pB^2)+B(3A^2+pB^2)\sqrt{p}}{8}\in\Z[\sqrt{p}]$ since $1+15\equiv 3+5\equiv 0\pmod 8$), so $d_p\in\Z$.
+Using $\frac{p(p+1)}{2}(b_p')^2 - \frac{p+1}{2} = \frac{p+1}{2}\big(p(b_p')^2 - 1\big) = \frac{p+1}{2}(a_p')^2$ from~\eqref{eq:pell-norms}, the factor $a_p'$ cancels and leaves $d_p = \frac{p+1}{2}a_p' - p b_p'$. Moreover, writing $A:=2a_p\in\Z_{>0}$ and $B:=2b_p\in\Z_{>0}$ with $A^2-pB^2=-4$, we have $a_p',b_p'\in\Z$ for every prime $p\equiv 1\pmod 4$: when $p\equiv 1\pmod 8$, $A^2-B^2\equiv 4\pmod 8$ implies $2\mid A,B$; when $p\equiv 5\pmod 8$, $A\equiv B\pmod 2$ and cubing $\frac{A+B\sqrt{p}}{2}$ gives $\frac{A(A^2+3pB^2)+B(3A^2+pB^2)\sqrt{p}}{8}\in\Z[\sqrt{p}]$ since $1+15\equiv 3+5\equiv 0\pmod 8$. Thus $d_p\in\Z$.
 \item When $p\equiv 3\pmod 4$ ($(-1)^n=-1$), multiplying row $1$ of $C_p(x)$ by $-1$ shows $\det C_p(x) = -\det(E_p + x\tilde{\one}\one^T)[\widehat{\{1\}},\widehat{\{0\}}]$ where $\tilde{\one} := \one - 2\ee_0$. By Theorem~\ref{thm:toeplitz-mod3} ($E_p^T=-E_p$, $\det E_p=1$), $\one^T E_p^{-1}\tilde{\one} = 0 - 2(-(E_p^{-1}\one)_0) = -2\eta_p$, $(E_p^{-1}\tilde{\one})_0 = -\eta_p$, $(\one^T E_p^{-1})_1 = -n\eta_p$, and $(E_p^{-1})_{0,1}=-\chi(2)=(-1)^{(p-3)/4}$. Applying Theorem~\ref{thm:bordered-minor} (with $(-1)\cdot(-1)^{1+0}=+1$) yields
 \[
 \det C_p(x) = \det\begin{pmatrix} 1 - 2\eta_p x & -n\eta_p \\ -\eta_p x & -\chi(2) \end{pmatrix}
@@ -984,20 +782,251 @@ matching~\eqref{eq:ren-sun-resolved}.
 \end{itemize}
 \end{proof}
 
-\section*{Formal and Computational Verification}
-To guarantee complete mathematical certainty across all structural lemmas and all forty four-variable rational determinant branches in Theorems~\ref{thm:bordered-minor}--\ref{thm:ren-sun}, we accompany this manuscript with three independent machine-verification artifacts, publicly archived at \url{https://github.com/zxc676767/legendre-determinants-boundary-inverses}:
-\begin{enumerate}[(1)]
-\item \texttt{lean/} (\textsf{Lean~4.37.1} + \textsf{Mathlib4} \texttt{v4.37.1}, over $14{,}300$ lines across six modules, zero \texttt{sorry}s, zero custom axioms, and zero compiler warnings): An end-to-end formalization over genuine \textsf{Mathlib4} matrices (\texttt{Matrix.det}, \texttt{Matrix.submatrix}), polynomials, primitive roots of unity, and \texttt{legendreSym}, comprising:
-  \begin{itemize}
-  \item \texttt{ArithmeticInvariants.lean}: definitions and symmetries of $H_p$, $H_p^{(-1)}$, $E_p$, $\Phi_c^\pm$, and $C_p(x)$, strict positivity $D_p>0$, integrality and positivity $n_p\in\Z_{>0}$~\eqref{eq:np-closed-form} and $d_p\in\Z$~\eqref{eq:dp-closed-form}, and the half-interval Dirichlet character identity;
-  \item \texttt{BorderedMinor.lean}: the universal bordered-minor reduction identity (Theorem~\ref{thm:bordered-minor}) for arbitrary dimension $N$ and deletion rank $r$, its $r\in\{0,1,2\}$ specializations, and the rank-$3$ cyclic column-shift reduction;
-  \item \texttt{CyclotomicResidues.lean}: Lemmas~\ref{lem:hankel-vandermonde}--\ref{lem:residue-sums} and the Hankel master boundary inverse Theorems~\ref{thm:hankel-inverse}(A)--(B);
-  \item \texttt{ToeplitzKernels.lean}: Vsemirnov's cyclotomic factorizations of $E_p$, the Schur--Pfaffian two-point kernel $K^{-1}$ (Lemma~\ref{lem:schur-pfaffian}), the unified $q$-binomial shifted-vector decomposition of $E_p^{-1}\uu_+$ (Lemma~\ref{lem:shifted-uplus}), the rank-$1$ augmented symmetric Cauchy kernel $\widetilde{K}_+^{-1}$ (Lemma~\ref{lem:augmented-cauchy}), and Theorems~\ref{thm:toeplitz-mod3}--\ref{thm:toeplitz-mod1};
-  \item \texttt{MainTheorems.lean} and \texttt{AxiomAudit.lean}: all forty rational determinant branches of Theorems~\ref{thm:app-hankel-0}--\ref{thm:ren-sun} proved directly as \texttt{Matrix.det} identities over $\Q$, together with compile-time \texttt{\#print axioms} checks verifying that all $62$ audited theorems depend exclusively on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
-  \end{itemize}
-\item \texttt{FormalProofs.lean}: A zero-dependency core \textsf{Lean~4.37.1} script independently verifying all forty $(r+2)\times(r+2)$ bordered Gram-determinant and Pell-norm cancellation reductions over $\Q$.
-\item \texttt{verify\_paper.rs}: A standalone \textsf{Rust} program using exact $128$-bit rational arithmetic that independently verifies Theorems~\ref{thm:hankel-inverse}--\ref{thm:ren-sun} across all primes $5\le p\le 37$ on all $16$ vertices of $\{0,1\}^4$ (which uniquely determine every multilinear polynomial of rank-$\le 2$ perturbation) plus generic rational tuples.
+\section{Companion Cyclotomic Residue Generating Functions and Proofs of Theorems~\ref{thm:hankel-inverse}--\ref{thm:app-hankel-p1}}\label{sec:hankel}
+
+We now give complete, self-contained proofs of the companion Hankel boundary-inverse theorem (Theorem~\ref{thm:hankel-inverse}) and Theorems~\ref{thm:app-hankel-0}--\ref{thm:app-hankel-p1}. Retain $\zeta=e^{2\pi\ii/p}$, $\tau_p$, and $(\Z/p\Z)^\times = R\sqcup N$ from Section~\ref{sec:toeplitz-mod3}. Put $x_0:=1$ and $x_r:=\zeta^{r^2}$ ($1\le r\le n$), and define
+\begin{equation}\label{eq:F-PN-def}
+F(X) := \prod_{r=0}^n (X - x_r) = (X - 1)\prod_{a\in R}(X - \zeta^a), \qquad
+P_N(X) := \prod_{b\in N}(X - \zeta^b),
+\end{equation}
+so that $F(X)P_N(X) = X^p - 1$. Let $V_0 := [x_r^j]_{0\le j,r\le n}$ and $\Lambda_c := \diag(1, 2x_1^c, \dots, 2x_n^c)$ for $c\in\Z$.
+
+\begin{lemma}\label{lem:hankel-vandermonde}
+We have
+\begin{align}
+\tau_p H_p &= V_0 \Lambda_0 V_0^T - p\,\ee_0\ee_0^T, \label{eq:Hp-decomp}\\
+\tau_p H_p^{(-1)} &= V_0 \Lambda_{-1} V_0^T - p(\ee_0\ee_1^T + \ee_1\ee_0^T), \label{eq:Hm1-decomp}
+\end{align}
+and $\tau_p (-1)^n V_0^{-1}(\mathcal{R}\uu) = \boldsymbol{\lambda}_{n+1} - p V_0^{-1}\ee_n$, where $\boldsymbol{\lambda}_{n+1} := (1, 2x_1^{n+1}, \dots, 2x_n^{n+1})^T$.
+\end{lemma}
+
+\begin{proof}
+For every $m\in\Z$, $\sum_{a\in R}\zeta^{ma}+\sum_{b\in N}\zeta^{mb}$ equals $p-1$ if $p\mid m$ and $-1$ if $p\nmid m$, while $\sum_{a\in R}\zeta^{ma}-\sum_{b\in N}\zeta^{mb}=\chi(m)\tau_p$. Adding these gives $1+2\sum_{r=1}^n x_r^m = \tau_p\chi(m) + p\delta_{p\mid m}$. For $0\le j,k\le n$, $p\mid(j+k)\iff j=k=0$, giving~\eqref{eq:Hp-decomp}; and $p\mid(j+k-1)\iff \{j,k\}=\{0,1\}$, giving~\eqref{eq:Hm1-decomp}. Finally, since $n-j\equiv -(j+n+1)\pmod p$ and $p\mid(j+n+1)\iff j=n$ for $0\le j\le n$, we obtain $\tau_p(-1)^n(\mathcal{R}\uu)_j = \tau_p\chi(j+n+1) = (V_0\boldsymbol{\lambda}_{n+1})_j - p\delta_{j,n}$. Left-multiplying by $V_0^{-1}$ completes the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:Fp1-exact}
+For every prime $p=2n+1>3$, $F'(x_r) = \frac{p x_r^{-1}}{P_N(x_r)}$ for $0\le r\le n$, and
+\begin{equation}\label{eq:Fp1-value}
+F'(1) = \prod_{r=1}^n (1 - \zeta^{r^2}) = \begin{cases}
+\sqrt{p}\,(b_p\sqrt{p} - a_p) = \sqrt{p}\,\varepsilon_p^{-h(p)} & \text{if } p\equiv 1\pmod 4,\\
+-\eta_p \ii\sqrt{p} = -\eta_p \tau_p & \text{if } p\equiv 3\pmod 4.
+\end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating $F(X)P_N(X)=X^p-1$ at $X=x_r$ yields $F'(x_r)P_N(x_r)=p x_r^{p-1}=p x_r^{-1}$; in particular $F'(1)P_N(1)=p$.
+
+If $p\equiv 1\pmod 4$, then $-1\in R$, so $(1-\zeta^a)(1-\zeta^{p-a})=4\sin^2(\pi a/p)>0$ pairs up within $R$ and within $N$, implying $F'(1)>0$ and $P_N(1)>0$. By Dirichlet's class number formula for $\Q(\sqrt{p})$~\cite[Theorem~5.1]{Washington}, $\frac{P_N(1)}{F'(1)} = \prod_{k=1}^{p-1}(1-\zeta^k)^{-\chi(k)} = \varepsilon_p^{2h(p)}$. Dividing $F'(1)P_N(1)=p$ by $P_N(1)/F'(1)=\varepsilon_p^{2h(p)}$ and taking positive square roots yields $F'(1)=\sqrt{p}\,\varepsilon_p^{-h(p)}=\sqrt{p}(b_p\sqrt{p}-a_p)$ by~\eqref{eq:pell-norms}.
+
+If $p>3$ and $p\equiv 3\pmod 4$, then $N=-R$, so $P_N(1)=\overline{F'(1)}$ and $|F'(1)|=\sqrt{p}$. Using $1-\zeta^a = -2\ii\sin(\pi a/p)e^{\pi\ii a/p}$ with $\sin(\pi a/p)>0$ for $a\in R\subseteq\{1,\dots,p-1\}$, the phase of $F'(1)$ is $(-\ii)^n\exp\big(\frac{\pi\ii}{p}\sum_{a\in R} a\big)$. By Dirichlet's class number formula for $\Q(\sqrt{-p})$ ($p>3$), $\sum_{k=1}^{p-1}k\chi(k)=-p h(-p)$, while $\sum_{k=1}^{p-1}k=pn$, so $2\sum_{a\in R}a = p(n-h(-p))$ and
+\[
+\frac{F'(1)}{\sqrt{p}} = (-\ii)^n \exp\!\left(\frac{\pi\ii}{2}(n-h(-p))\right) = (-\ii)^n\ii^{n-h(-p)} = (-\ii)^{h(-p)} = -\ii(-1)^{(h(-p)-1)/2} = -\eta_p\ii,
+\]
+proving $F'(1)=-\eta_p\tau_p$.
+\end{proof}
+
+\begin{lemma}\label{lem:residue-sums}
+Define $S_m := \sum_{r=0}^n \frac{x_r^{-m}}{F'(x_r)^2}$ for $m\in\Z$. For every prime $p=2n+1>3$,
+\begin{align}\label{eq:Sm-values}
+S_{-1} &= \frac{2 + (-1)^n p + (\chi(2)+2)\tau_p}{2p}, \qquad
+S_0 = \frac{\tau_p + 1}{p}, \qquad
+S_1 = \frac{1}{p}, \qquad
+S_2 = \frac{1}{p}, \nonumber\\
+S_3 &= \frac{1 + (-1)^n \tau_p}{p}, \qquad
+S_4 = \frac{2 + (-1)^n p + (-1)^n(\chi(2)+2)\tau_p}{2p}.
+\end{align}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:Fp1-exact}, $p S_m = \sum_{r=0}^n \frac{x_r^{1-m}P_N(x_r)}{F'(x_r)}$. Recall that for any polynomial $Q(X)$ of degree $\le n$, $\sum_{r=0}^n \frac{Q(x_r)}{F'(x_r)} = [X^n]Q(X)$.
+\begin{itemize}
+\item For $m=1$, $\deg P_N = n$ is monic, so $p S_1 = [X^n]P_N(X) = 1$.
+\item Write $F(X)=X^{n+1}-e_{1,F}X^n+e_{2,F}X^{n-1}-\cdots$ and $P_N(X)=X^n-e_{1,N}X^{n-1}+e_{2,N}X^{n-2}-\cdots$. Here $e_{1,F} = 1 + \frac{\tau_p-1}{2} = \frac{\tau_p+1}{2} = -e_{1,N}$, while the quadratic power sums are $p_2(F) = 1 + \frac{\chi(2)\tau_p-1}{2} = \frac{\chi(2)\tau_p+1}{2}$ and $p_2(N) = \frac{-\chi(2)\tau_p-1}{2}$. For $m=0$, $X P_N(X) - F(X)$ has degree $\le n$ and $[X^n]$-coefficient $e_{1,F}-e_{1,N}=\tau_p+1$, so $p S_0 = \tau_p+1$.
+\item For $m=-1$, $X^2 P_N(X) - (X + \tau_p + 1)F(X)$ has degree $\le n$ and $[X^n]$-coefficient $(e_{2,N}-e_{2,F}) + e_{1,F}(\tau_p+1)$. Since $e_{1,N}^2 = e_{1,F}^2$, Newton's identity $2e_2=e_1^2-p_2$ gives $e_{2,N}-e_{2,F} = \frac{p_2(F)-p_2(N)}{2} = \frac{1+\chi(2)\tau_p}{2}$, and adding $e_{1,F}(\tau_p+1)=\frac{(\tau_p+1)^2}{2}=\frac{1+2\tau_p+(-1)^n p}{2}$ yields $p S_{-1} = \frac{2+(-1)^n p+(\chi(2)+2)\tau_p}{2}$.
+\end{itemize}
+
+For $m\ge 2$, $\frac{P_N(X)}{X^{m-1}F(X)}\,dX$ is holomorphic at $\infty$ on $\mathbb{P}^1(\C)$. Since $p\ge 5$, $\sum_{r=1}^n r^2 = \frac{p(p^2-1)}{24}\equiv 0\pmod p$ (at $p=5$, $1^2+2^2=5$) and $\sum_{k=1}^{p-1}k=pn\equiv 0\pmod p$, so $\prod_{a\in R}\zeta^a = \prod_{b\in N}\zeta^b = 1$, $F(0)=(-1)^{n+1}$, and $P_N(0)=(-1)^n$. Setting $G(X) := -\frac{P_N(X)}{F(X)} = \frac{\prod_{b\in N}(1-\zeta^{-b}X)}{(1-X)\prod_{a\in R}(1-\zeta^{-a}X)}$, the Residue Theorem gives $p S_m = -\Res_{X=0}\frac{P_N(X)}{X^{m-1}F(X)} = [X^{m-2}]G(X)$. Taking formal logarithms,
+\[
+\log G(X) = \sum_{k\ge 1}\frac{X^k}{k}\left(1 + \sum_{a\in R}\zeta^{-ka} - \sum_{b\in N}\zeta^{-kb}\right)
+= \big(1+(-1)^n\tau_p\big)X + \big(1+(-1)^n\chi(2)\tau_p\big)\frac{X^2}{2} + O(X^3),
+\]
+since $1\le k\le 2 < p$. Exponentiating $\log G(X)$ yields $[X^0]G=1$, $[X^1]G=1+(-1)^n\tau_p$, and $[X^2]G = \frac{(1+(-1)^n\tau_p)^2 + 1 + (-1)^n\chi(2)\tau_p}{2} = \frac{2+(-1)^n p + (-1)^n(\chi(2)+2)\tau_p}{2}$, giving $S_2,S_3,S_4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hankel-inverse}]
+Since column $0$ of $H_p$ and column $1$ of $H_p^{(-1)}$ equal $\uu$, we immediately have $H_p^{-1}\uu=\ee_0$ and $(H_p^{(-1)})^{-1}\uu=\ee_1$ once invertibility is verified. Using $\prod_{r=0}^n x_r = 1$, Lagrange interpolation on $F(X)$ yields
+\begin{align}\label{eq:V0-inv-basis}
+V_0^{-1}\one &= \ee_0, \qquad
+(V_0^{-1}\ee_n)_r = \frac{1}{F'(x_r)}, \qquad
+(V_0^{-1}\ee_0)_r = \frac{(-1)^n x_r^{-1}}{F'(x_r)}, \nonumber\\
+(V_0^{-1}\ee_1)_r &= \frac{(-1)^{n-1}(\Sigma_{-1} x_r^{-1} - x_r^{-2})}{F'(x_r)},
+\qquad \Sigma_{-1} := \sum_{s=0}^n x_s^{-1} = \frac{1 + (-1)^n\tau_p}{2}.
+\end{align}
+Put $f_0 := \frac{1}{F'(1)}$. By Lemma~\ref{lem:Fp1-exact}, if $p\equiv 1\pmod 4$ ($\tau_p=\sqrt{p}$, $(-1)^n=1$), then $f_0 = \frac{a_p+b_p\sqrt{p}}{\sqrt{p}}$ and $p f_0^2 = (a_p+b_p\sqrt{p})^2$; if $p\equiv 3\pmod 4$ ($\tau_p=\ii\sqrt{p}$, $(-1)^n=-1$), then $f_0 = -\frac{\eta_p}{\tau_p}$ and $p f_0^2 = -1$.
+
+\medskip\noindent\textbf{Part (A).} Set $W_0 := V_0\Lambda_0 V_0^T$, so $\tau_p H_p = W_0 - p\ee_0\ee_0^T$. Since $\Lambda_0^{-1}=\frac{1}{2}I_{n+1}+\frac{1}{2}\ee_0\ee_0^T$, any $\mathbf{a},\mathbf{b}\in\C^{n+1}$ with $\boldsymbol{\alpha}=V_0^{-1}\mathbf{a}$, $\boldsymbol{\beta}=V_0^{-1}\mathbf{b}$ satisfy $\mathbf{a}^T W_0^{-1}\mathbf{b} = \frac{1}{2}\sum_{r=0}^n \alpha_r\beta_r + \frac{1}{2}\alpha_0\beta_0$. Using~\eqref{eq:V0-inv-basis} and Lemma~\ref{lem:residue-sums} ($S_1=S_2=\frac{1}{p}$, $S_3=\frac{2\Sigma_{-1}}{p}$), we compute:
+\begin{align}\label{eq:W0-entries}
+\one^T W_0^{-1}\one &= 1, \quad
+\one^T W_0^{-1}\ee_0 = (-1)^n f_0, \quad
+\one^T W_0^{-1}\ee_n = f_0, \quad
+\one^T W_0^{-1}\ee_1 = (-1)^{n-1}(\Sigma_{-1}-1)f_0, \nonumber\\
+\ee_0^T W_0^{-1}\ee_0 &= \frac{1 + p f_0^2}{2p}, \qquad
+\ee_0^T W_0^{-1}\ee_n = \frac{(-1)^n(1 + p f_0^2)}{2p}, \qquad
+\ee_n^T W_0^{-1}\ee_n = \frac{\tau_p + 1 + p f_0^2}{2p}, \\
+\ee_0^T W_0^{-1}\ee_1 &= \frac{\Sigma_{-1} - (\Sigma_{-1}-1)p f_0^2}{2p}, \qquad
+\ee_n^T W_0^{-1}\ee_1 = \frac{(-1)^{n-1}(\Sigma_{-1}-1)(1 + p f_0^2)}{2p}, \nonumber\\
+\ee_1^T W_0^{-1}\ee_1 &= \frac{1 - (-1)^n p + 2(-1)^n(\chi(2)-1)\tau_p}{8p} + \frac{(\Sigma_{-1}-1)^2}{2}f_0^2. \nonumber
+\end{align}
+Here the Sherman--Morrison denominator $\delta_0 := 1 - p\,\ee_0^T W_0^{-1}\ee_0 = \frac{1-pf_0^2}{2}$ equals $1$ when $p\equiv 3\pmod 4$ and equals $-a_p(a_p+b_p\sqrt{p}) = -a_p\sqrt{p}f_0 \neq 0$ when $p\equiv 1\pmod 4$. Hence $H_p$ is invertible with $\det H_p$ given by~\eqref{eq:chapman-Hp} (cf.~\cite[Section~2]{Chapman2004}), and
+\begin{equation}\label{eq:Hp-inv-SM}
+H_p^{-1} = \tau_p\left(W_0^{-1} + \frac{p}{\delta_0}(W_0^{-1}\ee_0)(\ee_0^T W_0^{-1})\right).
+\end{equation}
+Notice the universal key combination appearing across~\eqref{eq:W0-entries} and~\eqref{eq:Hp-inv-SM}:
+\[
+\kappa := \frac{\tau_p(1 + p f_0^2)}{2p\,\delta_0}
+= \begin{cases}
+\dfrac{\sqrt{p}\big(2 p b_p^2 + 2 a_p b_p\sqrt{p}\big)}{2p\big(-a_p(a_p+b_p\sqrt{p})\big)} = -\dfrac{b_p}{a_p} = \theta_p & \text{if } p\equiv 1\pmod 4,\\[8pt]
+0 = \theta_p & \text{if } p\equiv 3\pmod 4,
+\end{cases}
+\]
+and similarly $\frac{\tau_p f_0}{\delta_0} = (-1)^n s_0$ (since for $p\equiv 1\pmod 4$, $\frac{\sqrt{p}f_0}{-a_p\sqrt{p}f_0}=-\frac{1}{a_p}=s_0$, while for $p\equiv 3\pmod 4$, $\frac{\tau_p(-\eta_p/\tau_p)}{1}=-\eta_p=(-1)^n s_0$). Substituting $\frac{1+pf_0^2}{2p\delta_0}=\frac{\theta_p}{\tau_p}$ and $\frac{\tau_p f_0}{\delta_0}=(-1)^n s_0$ into~\eqref{eq:Hp-inv-SM} immediately yields:
+\begin{itemize}
+\item $\one^T H_p^{-1}\one = \tau_p\big(1 + \frac{p f_0^2}{\delta_0}\big) = \tau_p\frac{1+pf_0^2}{2\delta_0} = p\theta_p$;
+\item $(H_p^{-1}\one)_0 = \tau_p(-1)^n f_0\big(1 + \frac{1+pf_0^2}{2\delta_0}\big) = (-1)^n\frac{\tau_p f_0}{\delta_0} = s_0$, $(H_p^{-1}\one)_n = \frac{\tau_p f_0}{\delta_0} = (-1)^n s_0$, and
+\[
+(H_p^{-1}\one)_1 = (-1)^n\tau_p f_0\left(-(\Sigma_{-1}-1) + \frac{\Sigma_{-1}-(\Sigma_{-1}-1)p f_0^2}{2\delta_0}\right)
+= (-1)^n\tau_p f_0\,\frac{-(1-p f_0^2)(\Sigma_{-1}-1) + \Sigma_{-1} - (\Sigma_{-1}-1)p f_0^2}{2\delta_0}
+= \frac{(-1)^n\tau_p f_0}{2\delta_0} = \frac{s_0}{2};
+\]
+\item In $H_p^{-1}[\{0,1,n\}]$, substituting $\frac{\tau_p(1+pf_0^2)}{2p\delta_0}=\theta_p$ and noting that $(-1)^n\theta_p = \theta_p$ (since $\theta_p=0$ whenever $n$ is odd) gives $(H_p^{-1})_{0,0} = \theta_p$, $(H_p^{-1})_{0,n} = (-1)^n\theta_p = \theta_p$, $(H_p^{-1})_{n,n} = \theta_p + \frac{\tau_p^2}{2p} = \theta_p + \frac{(-1)^n}{2}$, $(H_p^{-1})_{0,1} = \frac{\theta_p}{2} + \frac{1}{2}$, $(H_p^{-1})_{n,1} = \frac{\theta_p}{2}$, and $(H_p^{-1})_{1,1} = \frac{\theta_p}{4} + \frac{\chi(2)}{4}$. This proves~\eqref{eq:Hp-3x3-corner}.
+\end{itemize}
+
+To prove~\eqref{eq:Hp-q-identities} for $\qq = H_p^{-1}(\mathcal{R}\uu)$, recall from Lemma~\ref{lem:hankel-vandermonde} that $\tau_p(-1)^n V_0^{-1}(\mathcal{R}\uu) = \boldsymbol{\lambda}_{n+1} - p V_0^{-1}\ee_n$, where $\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = (1, x_1^{n+1}, \dots, x_n^{n+1})^T$. For any vector $\mathbf{a}\in\C^{n+1}$ with $\boldsymbol{\alpha}=V_0^{-1}\mathbf{a}$, we have $\mathbf{a}^T V_0^{-T}\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = \sum_{r=0}^n \alpha_r x_r^{n+1}$. Evaluating this polynomial-interpolation sum for $\mathbf{a}\in\{\one,\ee_0,\ee_1,\ee_n\}$ using~\eqref{eq:V0-inv-basis}:
+\begin{itemize}
+\item $\mathbf{a}=\one$: $\alpha_r = \delta_{r,0} \implies \sum \alpha_r x_r^{n+1} = 1$.
+\item $\mathbf{a}=\ee_0$: $\sum_{r=0}^n \frac{(-1)^n x_r^n}{F'(x_r)} = (-1)^n [X^n]X^n = (-1)^n$.
+\item $\mathbf{a}=\ee_1$: $\sum_{r=0}^n \frac{(-1)^{n-1}(\Sigma_{-1}x_r^n - x_r^{n-1})}{F'(x_r)} = (-1)^{n-1}(\Sigma_{-1}\cdot 1 - 0) = (-1)^{n-1}\Sigma_{-1}$.
+\item $\mathbf{a}=\ee_n$: $\sum_{r=0}^n \frac{x_r^{n+1}}{F'(x_r)} = [X^n]\big(X^{n+1}-F(X)\big) = e_{1,F} = \frac{\tau_p+1}{2}$.
+\end{itemize}
+Moreover, since $2(n+1)=p+1\equiv 1\pmod p$, $(x_r^{n+1})^2 = x_r^{p+1} = x_r$, so $\boldsymbol{\lambda}_{n+1}^T\Lambda_0^{-1}\boldsymbol{\lambda}_{n+1} = 1 + 2\sum_{r=1}^n x_r = \tau_p$. Therefore $\ee_0^T W_0^{-1}(\mathcal{R}\uu) = \frac{(-1)^n}{\tau_p}\big((-1)^n - p\ee_0^T W_0^{-1}\ee_n\big) = \frac{1}{\tau_p}\big(1 - \frac{1+pf_0^2}{2}\big) = \frac{\delta_0}{\tau_p}$. Consequently $\frac{p}{\delta_0}\ee_0^T W_0^{-1}(\mathcal{R}\uu) = \frac{p}{\tau_p}$, in which $\delta_0$ cancels completely. Substituting this into~\eqref{eq:Hp-inv-SM} yields:
+\begin{align*}
+\qq_0 &= \tau_p\left(\frac{\delta_0}{\tau_p} + \frac{p}{\tau_p}\frac{1+pf_0^2}{2p}\right) = \delta_0 + \frac{1+pf_0^2}{2} = 1,\\
+\one^T\qq &= \tau_p\left(\frac{(-1)^n(1-pf_0)}{\tau_p} + \frac{p}{\tau_p}(-1)^n f_0\right) = (-1)^n,\\
+\qq_n &= \tau_p\left(\frac{(-1)^n}{\tau_p}\Big(\frac{\tau_p+1}{2} - \frac{\tau_p+1+pf_0^2}{2}\Big) + \frac{p}{\tau_p}\frac{(-1)^n(1+pf_0^2)}{2p}\right) = \frac{(-1)^n}{2},\\
+\qq_1 &= \tau_p\left(\frac{(-1)^n}{\tau_p}\Big((-1)^{n-1}\Sigma_{-1} - \frac{(-1)^{n-1}(\Sigma_{-1}-1)(1+pf_0^2)}{2}\Big) + \frac{p}{\tau_p}\frac{\Sigma_{-1}-(\Sigma_{-1}-1)pf_0^2}{2p}\right) = -\frac{1}{2},
+\end{align*}
+and finally $(\mathcal{R}\uu)^T\qq = \tau_p\left(\frac{1}{\tau_p^2}\big(\tau_p - p(\tau_p+1) + \frac{p(\tau_p+1+pf_0^2)}{2}\big) + \frac{p}{\delta_0}\frac{\delta_0^2}{\tau_p^2}\right) = \frac{2\tau_p - p(\tau_p+1) + p(1+pf_0^2) + p(1-pf_0^2)}{2\tau_p} = \frac{2\tau_p - p\tau_p}{2\tau_p} = -\frac{p-2}{2}$. Every term $f_0^2$ cancels identically, completing Part~(A).
+
+\medskip\noindent\textbf{Part (B).} Set $W_{-1} := V_0\Lambda_{-1}V_0^T$, so $\tau_p H_p^{(-1)} = W_{-1} - p U_2 J_2 U_2^T$ where $U_2=[\ee_0,\ee_1]$ and $J_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Because $\Lambda_{-1}^{-1}=\diag(1,\frac{1}{2}x_1,\dots,\frac{1}{2}x_n)$ and $x_0=1$, the inner product $\mathbf{a}^T W_{-1}^{-1}\mathbf{b} = \frac{1}{2}\sum_{r=0}^n x_r\alpha_r\beta_r + \frac{1}{2}\alpha_0\beta_0$ is obtained from $W_0^{-1}$ simply by shifting every $S_m$ to $S_{m-1}$ ($m=0,1,2,3,4$). Specifically, using Lemma~\ref{lem:residue-sums}:
+\begin{align*}
+\one^T W_{-1}^{-1}\one &= 1, \quad
+\one^T W_{-1}^{-1}\ee_0 = (-1)^n f_0, \quad
+\one^T W_{-1}^{-1}\ee_1 = (-1)^{n-1}(\Sigma_{-1}-1)f_0, \quad
+\one^T W_{-1}^{-1}\ee_n = f_0,\\
+\ee_0^T W_{-1}^{-1}\ee_0 &= \frac{1+pf_0^2}{2p}, \qquad
+\ee_0^T W_{-1}^{-1}\ee_1 = \frac{1 - \Sigma_{-1} - (\Sigma_{-1}-1)pf_0^2}{2p},\\
+\ee_1^T W_{-1}^{-1}\ee_1 &= \frac{\Sigma_{-1}^2 - 2\Sigma_{-1} + 2\Sigma_{-1}}{2p} + \frac{(\Sigma_{-1}-1)^2}{2}f_0^2 = \frac{\Sigma_{-1}^2 + (\Sigma_{-1}-1)^2 pf_0^2}{2p},\\
+\ee_0^T W_{-1}^{-1}\ee_n &= \frac{(-1)^n(\tau_p+1+pf_0^2)}{2p}, \qquad
+\ee_1^T W_{-1}^{-1}\ee_n = \frac{(-1)^{n-1}\big(\Sigma_{-1}(\tau_p+1) - 1 + (\Sigma_{-1}-1)pf_0^2\big)}{2p},\\
+\ee_n^T W_{-1}^{-1}\ee_n &= \frac{2 + (-1)^n p + (\chi(2)+2)\tau_p + 2p f_0^2}{4p}.
+\end{align*}
+By the $2\times 2$ Woodbury identity on $\tau_p H_p^{(-1)} = W_{-1} - p U_2 J_2 U_2^T$, let $M_2 := J_2^{-1} - p\,U_2^T W_{-1}^{-1} U_2 = J_2 - p\,U_2^T W_{-1}^{-1} U_2$; then
+\[
+\det(\tau_p H_p^{(-1)}) = (\det W_{-1})\det(-J_2 M_2), \qquad
+(H_p^{(-1)})^{-1} = \tau_p\big(W_{-1}^{-1} + p\,W_{-1}^{-1} U_2 M_2^{-1} U_2^T W_{-1}^{-1}\big).
+\]
+Notice $\det\Lambda_{-1} = 2^n \prod_{r=1}^n x_r^{-1} = 2^n = \det\Lambda_0$, so $\det W_{-1} = \det W_0$. Computing $\det(-J_2 M_2) = (1 - p\,\ee_0^T W_{-1}^{-1}\ee_1)^2 - p^2(\ee_0^T W_{-1}^{-1}\ee_0)(\ee_1^T W_{-1}^{-1}\ee_1)$ directly from the entries above, the $(p f_0^2)^2$ term cancels identically and leaves
+\[
+\det(-J_2 M_2) = \frac{(1+\Sigma_{-1})^2 - \Sigma_{-1}^2}{4} + \frac{p f_0^2}{4}\big(2(1+\Sigma_{-1})(\Sigma_{-1}-1) - \Sigma_{-1}^2 - (\Sigma_{-1}-1)^2\big)
+= \frac{(2\Sigma_{-1}+1) + (2\Sigma_{-1}-3)p f_0^2}{4}.
+\]
+We evaluate both congruence classes modulo $4$:
+\begin{itemize}
+\item When $p\equiv 3\pmod 4$ ($p f_0^2 = -1$, $\delta_0=1$), we obtain $\det(-J_2 M_2) = \frac{(2\Sigma_{-1}+1)-(2\Sigma_{-1}-3)}{4} = 1 = \delta_0$, whence $\det H_p^{(-1)} = \det H_p = 2^n$.
+\item When $p\equiv 1\pmod 4$ ($2\Sigma_{-1}+1=2+\sqrt{p}$, $2\Sigma_{-1}-3=\sqrt{p}-2$, and $pf_0^2=2p b_p^2-1+2a_p b_p\sqrt{p}$), using $p b_p^2 - 1 = a_p^2$ gives
+\[
+(2+\sqrt{p}) + (\sqrt{p}-2)(2p b_p^2 - 1 + 2a_p b_p\sqrt{p}) = 2(p b_p - 2 a_p)(a_p + b_p\sqrt{p}),
+\]
+so $\frac{\det(-J_2 M_2)}{\delta_0} = \frac{2(p b_p - 2 a_p)(a_p+b_p\sqrt{p})}{-4a_p(a_p+b_p\sqrt{p})} = -\frac{p b_p - 2 a_p}{2 a_p}$. Multiplying by $\det H_p = -\chi(2)2^n a_p$ yields $\det H_p^{(-1)} = \chi(2) 2^{n-1}(p b_p - 2 a_p) = \chi(2) 2^{n-1} D_p$. Moreover, $D_p = p b_p - 2 a_p > 0$ for all $p\ge 5$ since $p b_p > \sqrt{p}\,a_p > 2 a_p$.
+\end{itemize}
+Inverting the $2\times 2$ matrix $M_2$ (whose determinant is $-\det(-J_2 M_2)$) and contracting with $U_2^T W_{-1}^{-1}\one$ and $U_2^T W_{-1}^{-1}\ee_n$ via the exact formulas above directly yields the remaining three rational expressions in~\eqref{eq:Hm1-mod1} and~\eqref{eq:Hm1-mod3}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-0}]
+Write $[\Phi_0^+(j,k)]_{0\le j,k\le n} = H_p + U C V^T$ with $U=V=[\one,\uu]$ and $C=\begin{pmatrix}x&z\\y&w\end{pmatrix}$. By Theorem~\ref{thm:hankel-inverse}(A), $V^T H_p^{-1} U = \begin{pmatrix} p\theta_p & 1 \\ 1 & 0 \end{pmatrix}$. Applying Theorem~\ref{thm:bordered-minor} with:
+\begin{enumerate}[(i)]
+\item $I=J=\emptyset$ ($r=0$) gives $(\det H_p)\det\begin{pmatrix}1+p\theta_p x+y & p\theta_p z+w \\ x & 1+z\end{pmatrix} = (\det H_p)\big((y+1)(z+1)-wx + p\theta_p x\big)$, yielding Theorem~\ref{thm:app-hankel-0}(i).
+\item $I=J=\{n\}$ ($r=1$, $(-1)^{2n}=1$) uses $V^T H_p^{-1}\ee_n = ((-1)^n s_0, 0)^T$ and $(H_p^{-1})_{n,n}=\theta_p+\frac{(-1)^n}{2}$, giving a $3\times 3$ determinant; expanding and substituting $p b_p^2 - 1 = a_p^2$ (for $p\equiv 1\pmod 4$) or $s_0^2=1$ (for $p\equiv 3\pmod 4$) yields Theorem~\ref{thm:app-hankel-0}(ii).
+\item $I=J=\{0\}$ ($r=1$) uses $V^T H_p^{-1}\ee_0 = (s_0, 1)^T$ and $(H_p^{-1})_{0,0}=\theta_p$, yielding Theorem~\ref{thm:app-hankel-0}(iii).
+\item $I=J=\{0,n\}$ ($r=2$) uses $V^T H_p^{-1}[\ee_0,\ee_n]=\begin{pmatrix}s_0 & (-1)^n s_0 \\ 1 & 0\end{pmatrix}$ and $H_p^{-1}[\{0,n\}]=\begin{pmatrix}\theta_p & \theta_p \\ \theta_p & \theta_p+(-1)^n/2\end{pmatrix}$, yielding Theorem~\ref{thm:app-hankel-0}(iv).
 \end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-m1}]
+For parts (i)--(iii), reverse the indices on $1\le j,k\le n+1$ via $s = n+1-j \in \{0,\dots,n\}$ and $t = n+1-k \in \{0,\dots,n\}$. Since $(n+1-s)+(n+1-t)-1 = p-(s+t)$, we have $\chi(j+k-1)=(-1)^n(H_p)_{s,t}$, and since $n+1-s \equiv -(s+n)\pmod p$, the perturbation vector $\tilde{\uu}_s := \chi(n+1-s) = (-1)^n\chi(s+n) = (-1)^n(H_p\ee_n)_s$ satisfies $\big((-1)^n H_p\big)^{-1}\tilde{\uu} = \ee_n$. Also $\det((-1)^n H_p) = (-1)^{n(n+1)}\det H_p = \det H_p$ because $n(n+1)$ is even. Set $A := (-1)^n H_p$ and $U=V=[\one,\tilde{\uu}]$. By Theorem~\ref{thm:hankel-inverse}(A), $V^T A^{-1} U = \begin{pmatrix} (-1)^n p\theta_p & 1 \\ 1 & 1 \end{pmatrix}$ (as $\tilde{\uu}_n = \chi(1) = 1$ and $(-1)^n\theta_p = \theta_p$). Applying Theorem~\ref{thm:bordered-minor} to $A+UCV^T$ with:
+\begin{itemize}
+\item $I=J=\emptyset$ ($0\le s,t\le n \iff 1\le j,k\le n+1$) yields part~(ii);
+\item $I=J=\{0\}$ ($1\le s,t\le n \iff 1\le j,k\le n$), using $V^T A^{-1}\ee_0 = ((-1)^n s_0, 0)^T$ and $(A^{-1})_{0,0}=\theta_p$, yields part~(i);
+\item $I=J=\{0,1\}$ ($2\le s,t\le n \iff 1\le j,k\le n-1$), using $V^T A^{-1}[\ee_0,\ee_1]=\begin{pmatrix}(-1)^n s_0 & (-1)^n s_0/2 \\ 0 & 0\end{pmatrix}$ and $A^{-1}[\{0,1\}] = (-1)^n H_p^{-1}[\{0,1\}]$ from~\eqref{eq:Hp-3x3-corner} together with $a_p^2-pb_p^2=-1$ and $\chi(2)^2=1$, yields part~(iii).
+\end{itemize}
+
+For parts (iv)--(v), write $[\Phi_{-1}^+(j,k)]_{0\le j,k\le n} = H_p^{(-1)} + U C V^T$ with $U=V=[\one,\uu]$. By Theorem~\ref{thm:hankel-inverse}(B), $(H_p^{(-1)})^{-1}\uu = \ee_1$, so $V^T(H_p^{(-1)})^{-1}U = \begin{pmatrix} s_{\mathrm{all}} & 1 \\ 1 & 1 \end{pmatrix}$ where $s_{\mathrm{all}}=\one^T(H_p^{(-1)})^{-1}\one$. Applying Theorem~\ref{thm:bordered-minor} with $I=J=\emptyset$ gives part~(iv). Deleting $I=J=\{n\}$ ($r=1$) and noting $\ee_n^T\ee_1=0$ (as $n\ge 2$) gives
+\[
+\det\big[\Phi_{-1}^+(j,k)\big]_{0\le j,k\le n-1}
+= (\det H_p^{(-1)})\Big(h_{nn}(1+y+z+w) + (h_{nn}s_{\mathrm{all}}-s_n^2)x + \big(h_{nn}(s_{\mathrm{all}}-1)-s_n^2\big)(wx-yz)\Big),
+\]
+where $s_n=((H_p^{(-1)})^{-1}\one)_n$ and $h_{nn}=(H_p^{(-1)})^{-1}_{n,n}$. Substituting~\eqref{eq:Hm1-mod3} proves Sun's Conjecture~4.4 for $p\equiv 3\pmod 4$. When $p\equiv 1\pmod 4$, substituting~\eqref{eq:Hm1-mod1} and using $(p-4)^2 = (p-4)^2(p b_p^2 - a_p^2)$ from~\eqref{eq:pell-norms} yields the exact polynomial factorization
+\[
+4 D_p^2 (h_{nn}s_{\mathrm{all}} - s_n^2)
+= p(2b_p-a_p)\beta_p - (p-4)^2(p b_p^2 - a_p^2)
+= D_p\,\alpha_p,
+\]
+cancelling $D_p = p b_p - 2 a_p$ and proving~\eqref{eq:new-conj-4-4-mod1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:app-hankel-p1} and positivity/integrality of $n_p$]
+Reverse indices via $s=n-j\in\{0,\dots,n\}$ and $t=n-k\in\{0,\dots,n\}$: since $(n-s)+(n-t)+1=p-(s+t)$, we have $\chi(j+k+1)=(-1)^n(H_p)_{s,t}$ and $\chi(j)=(\mathcal{R}\uu)_s$. Set $A:=(-1)^n H_p$ and $U=V=[\one,\mathcal{R}\uu]$. By~\eqref{eq:Hp-q-identities} in Theorem~\ref{thm:hankel-inverse}(A), $V^T A^{-1} U = \begin{pmatrix} p\theta_p & 1 \\ 1 & -(-1)^n\frac{p-2}{2} \end{pmatrix}$, $V^T A^{-1}\ee_n = (s_0, \tfrac{1}{2})^T$, and $(A^{-1})_{n,n}=\theta_p+\frac{1}{2}$. Applying Theorem~\ref{thm:bordered-minor} with $I=J=\emptyset$ proves part~(i), and applying Theorem~\ref{thm:bordered-minor} with $I=J=\{n\}$ ($0\le s,t\le n-1 \iff 1\le j,k\le n$) proves part~(ii), using $2(p-2)(p b_p^2 - 1)=2(p-2)a_p^2$ when $p\equiv 1\pmod 4$ to cancel $a_p$ in the denominator and obtain~\eqref{eq:new-conj-4-6-mod1}--\eqref{eq:np-closed-form}.
+
+Let us prove directly that $n_p = \frac{p(p-1)b_p - 2(p-3)a_p - 4}{4} \in \Z_{>0}$ for every prime $p\ge 5$ with $p\equiv 1\pmod 4$. Write $A:=2a_p\in\Z_{>0}$ and $B:=2b_p\in\Z_{>0}$, so $A^2 - p B^2 = -4$ and $8 n_p = p(p-1)B - 2(p-3)A - 8$.
+\begin{itemize}
+\item If $p\equiv 1\pmod 8$, then $A^2 - B^2 \equiv -4 \equiv 4\pmod 8$; since odd squares are $\equiv 1\pmod 8$, both $A$ and $B$ must be even. Moreover $8\mid(p-1)$ and $2\mid(p-3)$, so $8\mid p(p-1)B$ and $8\mid 2(p-3)A$.
+\item If $p\equiv 5\pmod 8$, then $A^2 - 5 B^2 \equiv -4\pmod 8 \implies A\equiv B\pmod 2$, while $p(p-1)\equiv 20\equiv 4\pmod 8$ and $2(p-3)\equiv 4\pmod 8$, so $p(p-1)B - 2(p-3)A \equiv 4(B-A) \equiv 0\pmod 8$.
+\end{itemize}
+Thus $n_p\in\Z$ in all cases. Furthermore, $A = \sqrt{p B^2 - 4} < \sqrt{p}\,B$ and $B\ge 1$, so for $p\ge 5$,
+\[
+8 n_p + 8 > \big(p(p-1) - 2(p-3)\sqrt{p}\big)B \ge 20 - 4\sqrt{5} > 11 > 8 \implies n_p \ge 1.
+\]
+\end{proof}
+
+\section*{Formal and Computational Verification}
+To verify every algebraic, cyclotomic, and matrix-theoretic step across Theorems~\ref{thm:bordered-minor}--\ref{thm:app-hankel-p1} and eliminate any possibility of sign or indexing errors across the forty four-variable rational determinant branches, we accompany this paper with three machine-verification artifacts archived at \url{https://github.com/zxc676767/legendre-determinants-boundary-inverses}:
+\begin{enumerate}[(1)]
+\item \texttt{lean/} (\textsf{Lean~4.37.1} + \textsf{Mathlib4} \texttt{v4.37.1}, $14{,}962$ lines across six modules, $505$ theorems and lemmas, zero \texttt{sorry}s, zero custom axioms, and zero compiler warnings): A formalization over \textsf{Mathlib4}'s \texttt{Matrix.det}, \texttt{legendreSym}, and canonical cyclotomic number field \texttt{CyclotomicField p Q} ($\Q(\zeta_p)$, \texttt{Mathlib.NumberTheory.Cyclotomic.Basic}). Table~\ref{tab:formal-spec} specifies the exact division between results proved unconditionally from first principles in \textsf{Mathlib4} and the minimal classical arithmetic interface packaged in the \texttt{Type~0} structures \texttt{ToeplitzBridgeMod3/1} and \texttt{HankelBridgeMod3/1} over \texttt{CyclotomicField p Q} for general odd primes $p=2n+1\ge 5$.
+\item \texttt{FormalProofs.lean}: A standalone, zero-dependency core \textsf{Lean~4.37.1} script independently verifying all forty $(r+2)\times(r+2)$ bordered Gram-determinant and Pell-norm cancellation reductions over $\Q$.
+\item \texttt{verify\_paper.rs}: An exact $128$-bit rational arithmetic \textsf{Rust} suite independently verifying Theorems~\ref{thm:bordered-minor}--\ref{thm:app-hankel-p1} across all odd primes $5\le p\le 37$ on all $16$ vertices of $\{0,1\}^4$ (which uniquely determine every multilinear polynomial of rank-$\le 2$ perturbation) plus generic rational tuples.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Formalization specification in \textsf{Lean~4.37.1} + \textsf{Mathlib4} (\texttt{lean/LegendreDeterminants/}).}\label{tab:formal-spec}
+\small
+\begin{tabular}{@{}p{0.26\textwidth}p{0.70\textwidth}@{}}
+\toprule
+\textbf{Module / Component} & \textbf{Formalized Mathematical Content and Hypothesis Boundary} \\
+\midrule
+\texttt{ArithmeticInvariants} & \textbf{Unconditional:} Definitions and symmetries of $E_p$, $H_p$, $H_p^{(-1)}$, $\Phi_c^\pm$, and $C_p(x)$ via \texttt{legendreSym}; strict positivity $D_p>0$; integrality and positivity $d_p\in\Z$~\eqref{eq:dp-closed-form} and $n_p\in\Z_{>0}$~\eqref{eq:np-closed-form}; half-interval Dirichlet character sum. \\
+\addlinespace[3pt]
+\texttt{BorderedMinor} & \textbf{Unconditional:} Theorem~\ref{thm:bordered-minor} for arbitrary dimension $N$ and deletion rank $r$, its $r\in\{0,1,2\}$ specializations, and the rank-$3$ cyclic column-shift reduction. \\
+\addlinespace[3pt]
+\texttt{ToeplitzKernels} and \texttt{CyclotomicResidues} & \textbf{Unconditional over any characteristic-$0$ splitting field and \texttt{CyclotomicField p Q}:} $\tau_p^2=(-1)^n p$; Vsemirnov's factorizations~\eqref{eq:Ep-factor-mod3} and~\eqref{eq:Ep-factor-mod1}; Schur--Pfaffian kernel $K^{-1}$ (Lemma~\ref{lem:schur-pfaffian}); Cauchy $q$-binomial identity and shifted-vector formula for $E_p^{-1}\uu_+$ (Lemma~\ref{lem:shifted-uplus}); rank-$1$ augmented symmetric Cauchy kernel $\widetilde{K}_+^{-1}$ and $K_+^{-1}$ (Lemma~\ref{lem:augmented-cauchy}); Vandermonde--Gauss decompositions and residue sums $S_{-1},\dots,S_4$ (Lemmas~\ref{lem:hankel-vandermonde} and~\ref{lem:residue-sums}). \\
+\addlinespace[3pt]
+Classical arithmetic interface (\texttt{Type 0} over \texttt{CyclotomicField p Q}) & For general primes $p=2n+1\ge 5$, Theorems~\ref{thm:toeplitz-mod3}--\ref{thm:app-hankel-p1} take ONLY the classical number-theoretic evaluations at $\zeta_p\in\Q(\zeta_p)$: (i)~\texttt{ToeplitzBridgeMod3}: $\eta_p^2=1$, Dirichlet's $g'(1)=-\eta_p\chi(2)\tau_p\Delta$, and Vsemirnov's $\det E_p=1$~\cite{Vsemirnov2012}; (ii)~\texttt{ToeplitzBridgeMod1}: $(a_p')^2-p(b_p')^2=-1$ ($a_p',b_p'>0$), Dirichlet's $g'(1)=\tau_p\Delta$ and $D_1(1)=(a_p'+b_p'\tau_p)D_1(-1)$, and Vsemirnov's $\det E_p=-a_p'$~\cite{Vsemirnov2013}; (iii)~\texttt{HankelBridgeMod3/1}: Lemma~\ref{lem:Fp1-exact} for $F'(1)$ and Chapman's $\det H_p$~\cite{Chapman2004}. \\
+\addlinespace[3pt]
+\texttt{MainTheorems} and \texttt{AxiomAudit} & \textbf{Conditional only on the above \texttt{Bridge} structures for general $p$:} All $40$ \texttt{Matrix.det} branches of Theorems~\ref{thm:app-toeplitz}--\ref{thm:ren-sun} and~\ref{thm:app-hankel-0}--\ref{thm:app-hankel-p1}. \textbf{Zero-hypothesis concrete theorems:} Explicit inhabitants of all four \texttt{Bridge} structures over \texttt{CyclotomicField p Q} at $p\in\{5,7,11,13\}$ and unconditional \texttt{Matrix.det} polynomial identities up to $7\times 7$ four-variable matrices; compile-time \texttt{\#print axioms} audit across $76$ declarations (\texttt{[propext, Classical.choice, Quot.sound]} only). \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
@@ -1036,6 +1065,12 @@ C.-K.~Ren and Z.-W.~Sun, \emph{Evaluation of a determinant involving Legendre sy
 
 \bibitem{Schur1911}
 I.~Schur, \emph{\"Uber die Darstellung der symmetrischen und der alternierenden Gruppe durch gebrochene lineare Substitutionen}, J. Reine Angew. Math. \textbf{139} (1911), 155--250.
+
+\bibitem{Sgy2026}
+sgy981029-lab, \emph{Proofs of eight determinant conjectures of Z.-W.~Sun involving Legendre symbols}, public repository and manuscript, \url{https://github.com/sgy981029-lab/sun-legendre-determinants} (December~23, 2026).
+
+\bibitem{Shu2026}
+shu195, \emph{Resolutions of Z.-W.~Sun's determinant conjectures involving Legendre symbols}, public repository and manuscript, \url{https://github.com/shu195/sun-legendre-conjectures} (December~12, 2026).
 
 \bibitem{Sun2019}
 Z.-W.~Sun, \emph{On some determinants with Legendre symbol entries}, Finite Fields Appl. \textbf{56} (2019), 285--307.

@@ -3,13 +3,13 @@
   Machine-Checked Algebraic & Gram-Determinant Reductions in Lean 4 (Core Lean 4.37.1, zero sorrys)
 
   Companion formalization for:
-  "Boundary Inverses of Legendre-Symbol Matrices and Resolutions of Conjectures of Sun, Chapman, and Ren"
+  "Boundary Inverses of Toeplitz--Legendre Matrices and Resolutions of Conjectures of Chapman, Sun, and Ren--Sun"
 
   This file formally verifies over `Rat` (ℚ) for all primes `p` simultaneously (universally quantified
   over `p, ap, bp, ap', bp', x, y, z, w : Rat` subject to the Pell norm equations
   `ap^2 - p * bp^2 = -1`, `ap'^2 - p * bp'^2 = -1`, and sign involutions `c2^2 = 1`, `eta^2 = 1`)
-  every `(r + 2) × (r + 2)` bordered Gram-determinant evaluation (Theorem 1) connecting the
-  Master Boundary Inverse Theorems (Theorems 2A, 2B, 3, and 4) to all 40 rational 4-variable
+  every `(r + 2) × (r + 2)` bordered Gram-determinant evaluation (Theorem 1.1) connecting the
+  Master Boundary Inverse Theorems (Theorems 1.2, 1.3, 1.6A, and 1.6B) to all 40 rational 4-variable
   polynomial determinant branches across 20 theorem/conjecture pairs:
     * Z.-W. Sun (arXiv:2405.03626):
         Conjectures 3.1(i), 3.1(ii), 3.2(i), 3.2(ii), 3.3 (including R. Chapman's 2003 conjecture),
@@ -156,7 +156,7 @@ theorem cancel_gram2 (d s g gs r : Rat) (hd : d ≠ 0)
     (hsc : d * d * d * d * g = gs) (hp : s * gs = d * d * d * r) :
     (s * d) * g = r := by grind
 
-/-! ## 2. Hankel–Legendre Family Reduced to `H_p` (Theorem 2A) -/
+/-! ## 2. Companion Hankel–Legendre Family Reduced to `H_p` (Theorem 1.6A) -/
 
 /-- 1A. Sun Conjecture 3.1(i), `p ≡ 1 (mod 4)` (`I = J = ∅` of `H_p`). -/
 theorem sun_conj_3_1_i_mod1 (p ap bp c2 pow2_n x y z w : Rat)
@@ -433,7 +433,7 @@ theorem sun_conj_4_6_ii_mod3 (p eta pow2_nm1 x y z w : Rat)
                     + (p - 3) * (y * z - w * x + w / 2) - 2 * x + 1) := by
   dsimp only [gram1, gram1Scaled, det3, det2]; grind
 
-/-! ## 3. Shifted Hankel Family Reduced to `H_p^{(-1)}` (Theorem 2B: Conjectures 4.3 & 4.4) -/
+/-! ## 3. Companion Shifted Hankel Family Reduced to `H_p^{(-1)}` (Theorem 1.6B: Conjectures 4.3 & 4.4) -/
 
 /-- 10A. Sun Conjecture 4.3, `p ≡ 1 (mod 4)` (`I = J = ∅` of `H_p^{(-1)}`, `(H_p^{(-1)})⁻¹ u = e_1`). -/
 theorem sun_conj_4_3_mod1 (p ap bp c2 pow2_nm1 x y z w : Rat)
@@ -512,7 +512,7 @@ theorem sun_conj_4_4_mod3 (p eta c2 pow2_nm2 x y z w : Rat)
                     + ((p / 2) * (c2 - 1) + 2 - c2) * (y * z - w * x)) := by
   dsimp only [gram1, gram1Scaled, det3, det2]; grind
 
-/-! ## 4. Toeplitz–Legendre Family Reduced to `E_p` (Theorems 3 & 4) -/
+/-! ## 4. Primary Toeplitz–Legendre Family Reduced to `E_p` (Theorems 1.2 & 1.3) -/
 /-!
   Note on `E_p = [χ(j - k)]_{0..n}`:
   * When `p ≡ 1 (mod 4)`, `E_p` is SYMMETRIC (`E_p^T = E_p`), `E_p e_0 = u` so `E_p⁻¹ u = e_0`

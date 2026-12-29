@@ -3,8 +3,10 @@ module
 public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Data.Rat.Cast.CharZero
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.NumberTheory.Cyclotomic.Basic
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import LegendreDeterminants.ArithmeticInvariants
 public import LegendreDeterminants.BorderedMinor
@@ -12,18 +14,20 @@ public import LegendreDeterminants.BorderedMinor
 @[expose] public section
 
 /-!
-# Section 3: Cyclotomic Residue Generating Functions and Hankel Master Inverses
+# Section 6 (Part I): Cyclotomic Residue Generating Functions and Hankel Master Inverses
 
-This module formalizes Section 3 of the paper (**Lemmas 3.1–3.3** and **Theorem 1.2(A)–(B)**):
+This module formalizes the cyclotomic residue generating-function theory and Companion Hankel
+Master Boundary Inverses (**Theorem 1.6(A)–(B)**):
 * `ZMod p`-indexed primitive roots of unity `zetaMod`, quadratic Gauss sum `gaussTau`,
   `gaussTau^2 = (-1)^n p`, and half-interval quadratic-residue power sums;
-* **Lemma 3.1**: Vandermonde–Gauss decompositions of `Hp`, `HpM1`, and `revUVec`;
-* **Lemma 3.2(a)**: `F(X) * P_N(X) = X^p - 1` and `F'(x_r) * P_N(x_r) = p * x_r⁻¹`;
+* Vandermonde–Gauss decompositions of `Hp`, `HpM1`, and `revUVec`;
+* `F(X) * P_N(X) = X^p - 1` and `F'(x_r) * P_N(x_r) = p * x_r⁻¹`;
 * Explicit Lagrange inverse `V0InvMat` of `V0Mat` and basis formulas for `V0⁻¹ *ᵥ {1, e_0, e_1, e_n}`;
-* **Lemma 3.3**: All six cyclotomic residue power sums `S_{-1}, S_0, S_1, S_2, S_3, S_4` via
+* All six cyclotomic residue power sums `S_{-1}, S_0, S_1, S_2, S_3, S_4` via
   Euler–Lagrange polynomial interpolation and exact Taylor division;
-* **Theorem 1.2(A) & (B)**: Sherman–Morrison and `2 × 2` Woodbury boundary inverse formulas
-  for `(Hp ℚ p n)⁻¹` and `(HpM1 ℚ p n)⁻¹`, plus `(HpM1 ℚ p n).det`.
+* **Theorem 1.6(A) & (B)** over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`:
+  Sherman–Morrison and `2 × 2` Woodbury boundary inverse formulas for `(Hp ℚ p n)⁻¹` and
+  `(HpM1 ℚ p n)⁻¹`, plus `(HpM1 ℚ p n).det`.
 -/
 
 namespace LegendreDeterminants
@@ -3026,53 +3030,56 @@ end MatrixCharZeroHelpers
 
 section MasterHankelTheorems
 
-/-- Classical Dirichlet class-number / Chapman bridge data for `H_p` when `p ≡ 1 (mod 4)`:
-packages a characteristic-`0` splitting field `E` with primitive `p`-th root `ζ`,
-the Pell pair `(a_p, b_p)` (`a_p² - p b_p² = -1`), Lemma 3.2(b) (`F'(1) = τ_p (b_p τ_p - a_p)`),
-and Chapman's evaluation `det H_p = -χ(2) 2^n a_p`. -/
-structure HankelBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type 1 where
+/-- The canonical `p`-th cyclotomic number field `ℚ(ζ_p)` from Mathlib (`CyclotomicField p ℚ`),
+equipped automatically with `Field` and `CharZero` instances. -/
+abbrev CycloField (p : ℕ) : Type := CyclotomicField p ℚ
+
+/-- Canonical primitive `p`-th root of unity `ζ_p ∈ CyclotomicField p ℚ`. -/
+noncomputable def cycloZeta (p : ℕ) [Fact p.Prime] : CycloField p :=
+  ((CyclotomicField.isCyclotomicExtension p ℚ).exists_isPrimitiveRoot
+    (Set.mem_singleton p) (Fact.out : p.Prime).ne_zero).choose
+
+/-- `cycloZeta p` is a primitive `p`-th root of unity in `CyclotomicField p ℚ`. -/
+lemma cycloZeta_isPrimitiveRoot (p : ℕ) [Fact p.Prime] :
+    IsPrimitiveRoot (cycloZeta p) p :=
+  ((CyclotomicField.isCyclotomicExtension p ℚ).exists_isPrimitiveRoot
+    (Set.mem_singleton p) (Fact.out : p.Prime).ne_zero).choose_spec
+
+/-- Classical Dirichlet class-number / Chapman arithmetic input for `H_p` when `p ≡ 1 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the positive
+Pell pair `(a_p, b_p)` (`a_p² - p b_p² = -1`), Dirichlet's derivative evaluation
+`F'(1) = τ_p (b_p τ_p - a_p)` at `ζ_p = cycloZeta p`, and Chapman's `det H_p = -χ(2) 2^n a_p`. -/
+structure HankelBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 1
-  E : Type
-  instField : Field E
-  instCharZero : CharZero E
-  ζ : E
-  hζ : IsPrimitiveRoot ζ p
   ap : ℚ
   bp : ℚ
   hap : 0 < ap
   hbp : 0 < bp
   hpell : ap ^ 2 - (p : ℚ) * bp ^ 2 = -1
-  hFp1 : @Polynomial.eval E instField.toSemiring 1
-      (@Polynomial.derivative E instField.toSemiring (@F_poly E instField p n ζ)) =
-    @gaussTau E instField p _ ζ * ((@Rat.cast E instField.toRatCast bp) *
-      @gaussTau E instField p _ ζ - (@Rat.cast E instField.toRatCast ap))
+  hFp1 : (derivative (F_poly p n (cycloZeta p))).eval 1 =
+    gaussTau p (cycloZeta p) *
+      ((bp : CycloField p) * gaussTau p (cycloZeta p) - (ap : CycloField p))
   hdetHp : (Hp ℚ p n).det = -chiK ℚ p 2 * (2 : ℚ) ^ n * ap
 
-/-- Classical Dirichlet class-number / Chapman bridge data for `H_p` when `p ≡ 3 (mod 4)`:
-packages a characteristic-`0` splitting field `E` with primitive `p`-th root `ζ`,
-the class-number parity sign `η_p ∈ {±1}`, Lemma 3.2(b) (`F'(1) = -η_p τ_p`),
-and Chapman's evaluation `det H_p = 2^n`. -/
-structure HankelBridgeMod3 (p n : ℕ) [Fact p.Prime] : Type 1 where
+/-- Classical Dirichlet class-number / Chapman arithmetic input for `H_p` when `p ≡ 3 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the class-number
+parity sign `η_p ∈ {±1}`, Dirichlet's derivative evaluation `F'(1) = -η_p τ_p` at
+`ζ_p = cycloZeta p`, and Chapman's `det H_p = 2^n`. -/
+structure HankelBridgeMod3 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 3
-  E : Type
-  instField : Field E
-  instCharZero : CharZero E
-  ζ : E
-  hζ : IsPrimitiveRoot ζ p
   etap : ℚ
   hetap_sq : etap ^ 2 = 1
-  hFp1 : @Polynomial.eval E instField.toSemiring 1
-      (@Polynomial.derivative E instField.toSemiring (@F_poly E instField p n ζ)) =
-    -(@Rat.cast E instField.toRatCast etap) * @gaussTau E instField p _ ζ
+  hFp1 : (derivative (F_poly p n (cycloZeta p))).eval 1 =
+    -(etap : CycloField p) * gaussTau p (cycloZeta p)
   hdetHp : (Hp ℚ p n).det = (2 : ℚ) ^ n
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.2(A) for `p ≡ 1 (mod 4)`**: complete rational boundary inverse of `H_p⁻¹` over `ℚ`. -/
-theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
+/-- **Theorem 1.6(A) for `p ≡ 1 (mod 4)`**: complete rational boundary inverse of `H_p⁻¹` over `ℚ`. -/
+theorem thm_1_6A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Hinv := (Hp ℚ p n)⁻¹
     let q := Hinv *ᵥ revUVec ℚ p n
@@ -3098,117 +3105,116 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     q 0 = 1 ∧
     q (finOne hn1) = -(1 / 2) ∧
     q (Fin.last n) = 1 / 2 := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Hinv q θp s0
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
-  have hp0 : (p : B.E) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hap0 : (B.ap : B.E) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
+  have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩
-  have hε1 : (-1 : B.E) ^ n = 1 := by
+  have hε1 : (-1 : (CycloField p)) ^ n = 1 := by
     rcases hn_even with ⟨m, rfl⟩
     rw [pow_mul, neg_one_sq, one_pow]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = (p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  have hτ3 : (gaussTau p B.ζ) ^ 3 = (p : B.E) * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 3 = (gaussTau p B.ζ) ^ 2 * gaussTau p B.ζ by ring, hτ2]
-  have hτ4 : (gaussTau p B.ζ) ^ 4 = (p : B.E) ^ 2 := by
-    rw [show (gaussTau p B.ζ) ^ 4 = ((gaussTau p B.ζ) ^ 2) ^ 2 by ring, hτ2]
-  have hτ5 : (gaussTau p B.ζ) ^ 5 = (p : B.E) ^ 2 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 5 = (gaussTau p B.ζ) ^ 4 * gaussTau p B.ζ by ring, hτ4]
-  have hτ6 : (gaussTau p B.ζ) ^ 6 = (p : B.E) ^ 3 := by
-    rw [show (gaussTau p B.ζ) ^ 6 = ((gaussTau p B.ζ) ^ 2) ^ 3 by ring, hτ2]
-  have hτ7 : (gaussTau p B.ζ) ^ 7 = (p : B.E) ^ 3 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 7 = (gaussTau p B.ζ) ^ 6 * gaussTau p B.ζ by ring, hτ6]
-  have hτ8 : (gaussTau p B.ζ) ^ 8 = (p : B.E) ^ 4 := by
-    rw [show (gaussTau p B.ζ) ^ 8 = ((gaussTau p B.ζ) ^ 4) ^ 2 by ring, hτ4]; ring
-  have hτ9 : (gaussTau p B.ζ) ^ 9 = (p : B.E) ^ 4 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 9 = (gaussTau p B.ζ) ^ 8 * gaussTau p B.ζ by ring, hτ8]
-  have hτ10 : (gaussTau p B.ζ) ^ 10 = (p : B.E) ^ 5 := by
-    rw [show (gaussTau p B.ζ) ^ 10 = (gaussTau p B.ζ) ^ 8 * (gaussTau p B.ζ) ^ 2 by ring, hτ8, hτ2]; ring
-  have hpellE : (B.ap : B.E) ^ 2 - (p : B.E) * (B.bp : B.E) ^ 2 = -1 := by
+  have hτ3 : (gaussTau p (cycloZeta p)) ^ 3 = (p : (CycloField p)) * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 3 = (gaussTau p (cycloZeta p)) ^ 2 * gaussTau p (cycloZeta p) by ring, hτ2]
+  have hτ4 : (gaussTau p (cycloZeta p)) ^ 4 = (p : (CycloField p)) ^ 2 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 4 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 2 by ring, hτ2]
+  have hτ5 : (gaussTau p (cycloZeta p)) ^ 5 = (p : (CycloField p)) ^ 2 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 5 = (gaussTau p (cycloZeta p)) ^ 4 * gaussTau p (cycloZeta p) by ring, hτ4]
+  have hτ6 : (gaussTau p (cycloZeta p)) ^ 6 = (p : (CycloField p)) ^ 3 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 6 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 3 by ring, hτ2]
+  have hτ7 : (gaussTau p (cycloZeta p)) ^ 7 = (p : (CycloField p)) ^ 3 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 7 = (gaussTau p (cycloZeta p)) ^ 6 * gaussTau p (cycloZeta p) by ring, hτ6]
+  have hτ8 : (gaussTau p (cycloZeta p)) ^ 8 = (p : (CycloField p)) ^ 4 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 8 = ((gaussTau p (cycloZeta p)) ^ 4) ^ 2 by ring, hτ4]; ring
+  have hτ9 : (gaussTau p (cycloZeta p)) ^ 9 = (p : (CycloField p)) ^ 4 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 9 = (gaussTau p (cycloZeta p)) ^ 8 * gaussTau p (cycloZeta p) by ring, hτ8]
+  have hτ10 : (gaussTau p (cycloZeta p)) ^ 10 = (p : (CycloField p)) ^ 5 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 10 = (gaussTau p (cycloZeta p)) ^ 8 * (gaussTau p (cycloZeta p)) ^ 2 by ring, hτ8, hτ2]; ring
+  have hpellE : (B.ap : (CycloField p)) ^ 2 - (p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 = -1 := by
     exact_mod_cast B.hpell
-  have hap2 : (B.ap : B.E) ^ 2 = (p : B.E) * (B.bp : B.E) ^ 2 - 1 := by
+  have hap2 : (B.ap : (CycloField p)) ^ 2 = (p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1 := by
     linear_combination hpellE
-  have hap3 : (B.ap : B.E) ^ 3 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 3 = (B.ap : B.E) ^ 2 * (B.ap : B.E) by ring, hap2]
-  have hap4 : (B.ap : B.E) ^ 4 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 2 := by
-    rw [show (B.ap : B.E) ^ 4 = ((B.ap : B.E) ^ 2) ^ 2 by ring, hap2]
-  have hap5 : (B.ap : B.E) ^ 5 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 2 * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 5 = (B.ap : B.E) ^ 4 * (B.ap : B.E) by ring, hap4]
-  have hap6 : (B.ap : B.E) ^ 6 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 3 := by
-    rw [show (B.ap : B.E) ^ 6 = ((B.ap : B.E) ^ 2) ^ 3 by ring, hap2]
-  have hap7 : (B.ap : B.E) ^ 7 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 3 * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 7 = (B.ap : B.E) ^ 6 * (B.ap : B.E) by ring, hap6]
-  have hap8 : (B.ap : B.E) ^ 8 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 4 := by
-    rw [show (B.ap : B.E) ^ 8 = ((B.ap : B.E) ^ 4) ^ 2 by ring, hap4]; ring
+  have hap3 : (B.ap : (CycloField p)) ^ 3 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 3 = (B.ap : (CycloField p)) ^ 2 * (B.ap : (CycloField p)) by ring, hap2]
+  have hap4 : (B.ap : (CycloField p)) ^ 4 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 2 := by
+    rw [show (B.ap : (CycloField p)) ^ 4 = ((B.ap : (CycloField p)) ^ 2) ^ 2 by ring, hap2]
+  have hap5 : (B.ap : (CycloField p)) ^ 5 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 2 * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 5 = (B.ap : (CycloField p)) ^ 4 * (B.ap : (CycloField p)) by ring, hap4]
+  have hap6 : (B.ap : (CycloField p)) ^ 6 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 3 := by
+    rw [show (B.ap : (CycloField p)) ^ 6 = ((B.ap : (CycloField p)) ^ 2) ^ 3 by ring, hap2]
+  have hap7 : (B.ap : (CycloField p)) ^ 7 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 3 * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 7 = (B.ap : (CycloField p)) ^ 6 * (B.ap : (CycloField p)) by ring, hap6]
+  have hap8 : (B.ap : (CycloField p)) ^ 8 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 4 := by
+    rw [show (B.ap : (CycloField p)) ^ 8 = ((B.ap : (CycloField p)) ^ 4) ^ 2 by ring, hap4]; ring
   have hnorm :
-      ((B.bp : B.E) * gaussTau p B.ζ - (B.ap : B.E)) *
-        ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) = 1 := by
+      ((B.bp : (CycloField p)) * gaussTau p (cycloZeta p) - (B.ap : (CycloField p))) *
+        ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) = 1 := by
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ2, hap2]
     ring
-  have hap_bp_τ_ne0 : (B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ ≠ 0 := fun h0 => by
+  have hap_bp_τ_ne0 : (B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p) ≠ 0 := fun h0 => by
     rw [h0, mul_zero] at hnorm; exact zero_ne_one hnorm
-  have hf0_eq : f0Val p n B.ζ =
-      ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) / gaussTau p B.ζ := by
+  have hf0_eq : f0Val p n (cycloZeta p) =
+      ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) / gaussTau p (cycloZeta p) := by
     unfold f0Val
     rw [B.hFp1]
     apply inv_eq_of_mul_eq_one_right
     field_simp [hτ0]
     linear_combination hnorm
-  have hSig : SigmaM1 p n B.ζ = (1 + gaussTau p B.ζ) / 2 := by
-    have h := SigmaM1_eq (E := B.E) hpn hζ
+  have hSig : SigmaM1 p n (cycloZeta p) = (1 + gaussTau p (cycloZeta p)) / 2 := by
+    have h := SigmaM1_eq (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  rcases W0Inv_bilinear_entries (E := B.E) hpn hn hζ with
+  rcases W0Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
     ⟨h11, h1_e0, h1_en, h1_e1, he0_e0, he0_en, hen_en, he0_e1, hen_e1, he1_e1,
      h1_rev, he0_rev, he1_rev, hen_rev, hrev_rev⟩
-  have hW0_00 : (WcInvMat p n B.ζ 0) 0 0 =
-      (1 + (p : B.E) * (f0Val p n B.ζ) ^ 2) / (2 * (p : B.E)) := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ 0) 0 0]; exact he0_e0
-  have hδ0_eq : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 =
-      -(B.ap : B.E) * ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) := by
+  have hW0_00 : (WcInvMat p n (cycloZeta p) 0) 0 0 =
+      (1 + (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2) / (2 * (p : (CycloField p))) := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) 0) 0 0]; exact he0_e0
+  have hδ0_eq : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 =
+      -(B.ap : (CycloField p)) * ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) := by
     rw [hW0_00, hf0_eq]
     field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ4, hτ3, hτ2, hap2]
     ring
-  have hδ0_ne : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 ≠ 0 := by
+  have hδ0_ne : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 ≠ 0 := by
     rw [hδ0_eq]
     exact mul_ne_zero (neg_ne_zero.mpr hap0) hap_bp_τ_ne0
-  have hδ0_div : (p : B.E) / (1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0) =
-      (p : B.E) * ((B.ap : B.E) - (B.bp : B.E) * gaussTau p B.ζ) / (B.ap : B.E) := by
-    have hden : -(B.ap : B.E) * ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) ≠ 0 :=
+  have hδ0_div : (p : (CycloField p)) / (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0) =
+      (p : (CycloField p)) * ((B.ap : (CycloField p)) - (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) / (B.ap : (CycloField p)) := by
+    have hden : -(B.ap : (CycloField p)) * ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) ≠ 0 :=
       mul_ne_zero (neg_ne_zero.mpr hap0) hap_bp_τ_ne0
     rw [hδ0_eq]
     field_simp [hden, hap0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ4, hτ3, hτ2, hap4, hap3, hap2]
     ring
-  rcases sherman_morrison_e0 (WcMat p n B.ζ 0) (WcInvMat p n B.ζ 0) (Hp B.E p n)
-    (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
-    (WcInvMat_transpose p n B.ζ 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
+  rcases sherman_morrison_e0 (WcMat p n (cycloZeta p) 0) (WcInvMat p n (cycloZeta p) 0) (Hp (CycloField p) p n)
+    (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
+    (WcInvMat_transpose p n (cycloZeta p) 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
     ⟨hSM_inv, _, hSM_dot⟩
   have hmap_inv :
-      smInvMat (WcInvMat p n B.ζ 0) (gaussTau p B.ζ) (p : B.E) *
-        (Hp ℚ p n).map (Rat.castHom B.E) = 1 := by
+      smInvMat (WcInvMat p n (cycloZeta p) 0) (gaussTau p (cycloZeta p)) (p : (CycloField p)) *
+        (Hp ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_Hp_rat]; exact hSM_inv
   rcases rat_matrix_inv_transfer (Hp ℚ p n)
-    (smInvMat (WcInvMat p n B.ζ 0) (gaussTau p B.ζ) (p : B.E)) hmap_inv with
+    (smInvMat (WcInvMat p n (cycloZeta p) 0) (gaussTau p (cycloZeta p)) (p : (CycloField p))) hmap_inv with
     ⟨hHp_unit, hHinv_map⟩
   have hHinv_symm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
-  have he0_1 : dotProduct (Pi.single 0 (1 : B.E)) (WcInvMat p n B.ζ 0 *ᵥ oneVec B.E n) =
-      f0Val p n B.ζ := by
+  have he0_1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (WcInvMat p n (cycloZeta p) 0 *ᵥ oneVec (CycloField p) n) =
+      f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e0, hε1, one_mul]
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
   have c_u : Hinv *ᵥ uVec ℚ p n = Pi.single 0 1 := Hp_inv_mulVec_u p n hHp_unit
   have c_11 : dotProduct (oneVec ℚ n) (Hinv *ᵥ oneVec ℚ n) = (p : ℚ) * θp := by
     refine rat_inv_dot_eq_of_transfer hHinv_map _ _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_div, h11, h1_e0, he0_1, hε1, one_mul, hf0_eq]
-    change _ = (((p : ℚ) * (-B.bp / B.ap) : ℚ) : B.E)
+    change _ = (((p : ℚ) * (-B.bp / B.ap) : ℚ) : (CycloField p))
     push_cast
     field_simp [hτ0, hap0]
     ring_nf
@@ -3217,7 +3223,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_1_e0 : (Hinv *ᵥ oneVec ℚ n) 0 = s0 := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map 0 _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_div, he0_1, he0_e0, hf0_eq]
-    change _ = ((-1 / B.ap : ℚ) : B.E)
+    change _ = ((-1 / B.ap : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3226,11 +3232,11 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_1_e1 : (Hinv *ᵥ oneVec ℚ n) (finOne hn1) = s0 / 2 := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (finOne hn1) _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_div,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (oneVec B.E n),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (oneVec (CycloField p) n),
       h1_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, he0_1, hε1, hSig, hf0_eq]
-    change _ = (((-1 / B.ap) / 2 : ℚ) : B.E)
+    change _ = (((-1 / B.ap) / 2 : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3239,11 +3245,11 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_1_en : (Hinv *ᵥ oneVec ℚ n) (Fin.last n) = s0 := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (Fin.last n) _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_div,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (oneVec B.E n),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (oneVec (CycloField p) n),
       h1_en,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_1, hε1, hf0_eq]
-    change _ = ((-1 / B.ap : ℚ) : B.E)
+    change _ = ((-1 / B.ap : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3252,7 +3258,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_e0_e0 : Hinv 0 0 = θp := by
     refine rat_inv_entry_eq_of_transfer hHinv_map 0 0 ?_
     rw [hSM_dot, hδ0_div, he0_e0, hf0_eq]
-    change _ = ((-B.bp / B.ap : ℚ) : B.E)
+    change _ = ((-B.bp / B.ap : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3261,7 +3267,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_e0_e1 : Hinv 0 (finOne hn1) = θp / 2 + 1 / 2 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map 0 (finOne hn1) ?_
     rw [hSM_dot, hδ0_div, he0_e1, he0_e0, hSig, hf0_eq]
-    change _ = (((-B.bp / B.ap) / 2 + 1 / 2 : ℚ) : B.E)
+    change _ = (((-B.bp / B.ap) / 2 + 1 / 2 : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3273,7 +3279,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_e0_en : Hinv 0 (Fin.last n) = θp := by
     refine rat_inv_entry_eq_of_transfer hHinv_map 0 (Fin.last n) ?_
     rw [hSM_dot, hδ0_div, he0_en, he0_e0, hε1, hf0_eq]
-    change _ = ((-B.bp / B.ap : ℚ) : B.E)
+    change _ = ((-B.bp / B.ap : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3285,9 +3291,9 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_e1_e1 : Hinv (finOne hn1) (finOne hn1) = θp / 4 + chiK ℚ p 2 / 4 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (finOne hn1) (finOne hn1) ?_
     rw [hSM_dot, hδ0_div, he1_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, hε1, hSig, hf0_eq]
-    change _ = (((-B.bp / B.ap) / 4 + chiK ℚ p 2 / 4 : ℚ) : B.E)
+    change _ = (((-B.bp / B.ap) / 4 + chiK ℚ p 2 / 4 : ℚ) : (CycloField p))
     push_cast; rw [hchi2_cast]
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3296,9 +3302,9 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_en_e1 : Hinv (Fin.last n) (finOne hn1) = θp / 2 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (Fin.last n) (finOne hn1) ?_
     rw [hSM_dot, hδ0_div, hen_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_e1, hε1, hSig, hf0_eq]
-    change _ = (((-B.bp / B.ap) / 2 : ℚ) : B.E)
+    change _ = (((-B.bp / B.ap) / 2 : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3311,9 +3317,9 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_en_en : Hinv (Fin.last n) (Fin.last n) = θp + 1 / 2 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (Fin.last n) (Fin.last n) ?_
     rw [hSM_dot, hδ0_div, hen_en,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, hε1, hf0_eq]
-    change _ = ((-B.bp / B.ap + 1 / 2 : ℚ) : B.E)
+    change _ = ((-B.bp / B.ap + 1 / 2 : ℚ) : (CycloField p))
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3330,7 +3336,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_rev_q : dotProduct (revUVec ℚ p n) q = -(((p : ℚ) - 2) / 2) := by
     refine rat_inv_dot_eq_of_transfer hHinv_map _ _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_div, hrev_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (revUVec B.E p n) (Pi.single 0 1), he0_rev, hf0_eq]
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (revUVec (CycloField p) p n) (Pi.single 0 1), he0_rev, hf0_eq]
     push_cast
     field_simp [hp0, hτ0, hap0]
     ring_nf
@@ -3347,7 +3353,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_q1 : q (finOne hn1) = -(1 / 2) := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (finOne hn1) _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_div, he1_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, he0_rev, hSig, hf0_eq]
     push_cast
     field_simp [hp0, hτ0, hap0]
@@ -3357,7 +3363,7 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_qn : q (Fin.last n) = 1 / 2 := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (Fin.last n) _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_div, hen_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_rev, hε1, hf0_eq]
     push_cast
     field_simp [hp0, hτ0, hap0]
@@ -3369,8 +3375,8 @@ theorem thm_1_2A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     c_1_q, c_rev_q, c_q0, c_q1, c_qn⟩
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.2(B) for `p ≡ 1 (mod 4)`**: determinant and boundary inverse of `H_p^{(-1)}` over `ℚ`. -/
-theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
+/-- **Theorem 1.6(B) for `p ≡ 1 (mod 4)`**: determinant and boundary inverse of `H_p^{(-1)}` over `ℚ`. -/
+theorem thm_1_6B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Hm1_inv := (HpM1 ℚ p n)⁻¹
     let Dp : ℚ := (p : ℚ) * B.bp - 2 * B.ap
@@ -3383,186 +3389,185 @@ theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     Hm1_inv (Fin.last n) (Fin.last n) =
       (((p : ℚ) - 4 - 2 * chiK ℚ p 2) * B.ap - ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * B.bp) /
         (4 * Dp) := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Hm1_inv Dp
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
   have hp5_rat : (5 : ℚ) ≤ (p : ℚ) := by
     have : 5 ≤ p := by omega
     exact_mod_cast this
   have hDp_pos : 0 < Dp := Dp_pos hp5_rat B.hap B.hbp B.hpell
-  have hDpE_ne : (Dp : B.E) ≠ 0 := by exact_mod_cast (ne_of_gt hDp_pos)
-  have hDpE_eq : (Dp : B.E) = (p : B.E) * (B.bp : B.E) - 2 * (B.ap : B.E) := by
-    change (((p : ℚ) * B.bp - 2 * B.ap : ℚ) : B.E) = _
+  have hDpE_ne : (Dp : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt hDp_pos)
+  have hDpE_eq : (Dp : (CycloField p)) = (p : (CycloField p)) * (B.bp : (CycloField p)) - 2 * (B.ap : (CycloField p)) := by
+    change (((p : ℚ) * B.bp - 2 * B.ap : ℚ) : (CycloField p)) = _
     push_cast; ring
-  have hp0 : (p : B.E) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hap0 : (B.ap : B.E) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
+  have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩
-  have hε1 : (-1 : B.E) ^ n = 1 := by
+  have hε1 : (-1 : (CycloField p)) ^ n = 1 := by
     rcases hn_even with ⟨m, rfl⟩
     rw [pow_mul, neg_one_sq, one_pow]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = (p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  have hτ3 : (gaussTau p B.ζ) ^ 3 = (p : B.E) * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 3 = (gaussTau p B.ζ) ^ 2 * gaussTau p B.ζ by ring, hτ2]
-  have hτ4 : (gaussTau p B.ζ) ^ 4 = (p : B.E) ^ 2 := by
-    rw [show (gaussTau p B.ζ) ^ 4 = ((gaussTau p B.ζ) ^ 2) ^ 2 by ring, hτ2]
-  have hτ5 : (gaussTau p B.ζ) ^ 5 = (p : B.E) ^ 2 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 5 = (gaussTau p B.ζ) ^ 4 * gaussTau p B.ζ by ring, hτ4]
-  have hτ6 : (gaussTau p B.ζ) ^ 6 = (p : B.E) ^ 3 := by
-    rw [show (gaussTau p B.ζ) ^ 6 = ((gaussTau p B.ζ) ^ 2) ^ 3 by ring, hτ2]
-  have hτ7 : (gaussTau p B.ζ) ^ 7 = (p : B.E) ^ 3 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 7 = (gaussTau p B.ζ) ^ 6 * gaussTau p B.ζ by ring, hτ6]
-  have hτ8 : (gaussTau p B.ζ) ^ 8 = (p : B.E) ^ 4 := by
-    rw [show (gaussTau p B.ζ) ^ 8 = ((gaussTau p B.ζ) ^ 4) ^ 2 by ring, hτ4]; ring
-  have hτ9 : (gaussTau p B.ζ) ^ 9 = (p : B.E) ^ 4 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 9 = (gaussTau p B.ζ) ^ 8 * gaussTau p B.ζ by ring, hτ8]
-  have hτ10 : (gaussTau p B.ζ) ^ 10 = (p : B.E) ^ 5 := by
-    rw [show (gaussTau p B.ζ) ^ 10 = (gaussTau p B.ζ) ^ 8 * (gaussTau p B.ζ) ^ 2 by ring, hτ8, hτ2]; ring
-  have hτ11 : (gaussTau p B.ζ) ^ 11 = (p : B.E) ^ 5 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 11 = (gaussTau p B.ζ) ^ 10 * gaussTau p B.ζ by ring, hτ10]
-  have hτ12 : (gaussTau p B.ζ) ^ 12 = (p : B.E) ^ 6 := by
-    rw [show (gaussTau p B.ζ) ^ 12 = ((gaussTau p B.ζ) ^ 6) ^ 2 by ring, hτ6]; ring
-  have hpellE : (B.ap : B.E) ^ 2 - (p : B.E) * (B.bp : B.E) ^ 2 = -1 := by
+  have hτ3 : (gaussTau p (cycloZeta p)) ^ 3 = (p : (CycloField p)) * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 3 = (gaussTau p (cycloZeta p)) ^ 2 * gaussTau p (cycloZeta p) by ring, hτ2]
+  have hτ4 : (gaussTau p (cycloZeta p)) ^ 4 = (p : (CycloField p)) ^ 2 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 4 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 2 by ring, hτ2]
+  have hτ5 : (gaussTau p (cycloZeta p)) ^ 5 = (p : (CycloField p)) ^ 2 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 5 = (gaussTau p (cycloZeta p)) ^ 4 * gaussTau p (cycloZeta p) by ring, hτ4]
+  have hτ6 : (gaussTau p (cycloZeta p)) ^ 6 = (p : (CycloField p)) ^ 3 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 6 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 3 by ring, hτ2]
+  have hτ7 : (gaussTau p (cycloZeta p)) ^ 7 = (p : (CycloField p)) ^ 3 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 7 = (gaussTau p (cycloZeta p)) ^ 6 * gaussTau p (cycloZeta p) by ring, hτ6]
+  have hτ8 : (gaussTau p (cycloZeta p)) ^ 8 = (p : (CycloField p)) ^ 4 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 8 = ((gaussTau p (cycloZeta p)) ^ 4) ^ 2 by ring, hτ4]; ring
+  have hτ9 : (gaussTau p (cycloZeta p)) ^ 9 = (p : (CycloField p)) ^ 4 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 9 = (gaussTau p (cycloZeta p)) ^ 8 * gaussTau p (cycloZeta p) by ring, hτ8]
+  have hτ10 : (gaussTau p (cycloZeta p)) ^ 10 = (p : (CycloField p)) ^ 5 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 10 = (gaussTau p (cycloZeta p)) ^ 8 * (gaussTau p (cycloZeta p)) ^ 2 by ring, hτ8, hτ2]; ring
+  have hτ11 : (gaussTau p (cycloZeta p)) ^ 11 = (p : (CycloField p)) ^ 5 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 11 = (gaussTau p (cycloZeta p)) ^ 10 * gaussTau p (cycloZeta p) by ring, hτ10]
+  have hτ12 : (gaussTau p (cycloZeta p)) ^ 12 = (p : (CycloField p)) ^ 6 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 12 = ((gaussTau p (cycloZeta p)) ^ 6) ^ 2 by ring, hτ6]; ring
+  have hpellE : (B.ap : (CycloField p)) ^ 2 - (p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 = -1 := by
     exact_mod_cast B.hpell
-  have hap2 : (B.ap : B.E) ^ 2 = (p : B.E) * (B.bp : B.E) ^ 2 - 1 := by
+  have hap2 : (B.ap : (CycloField p)) ^ 2 = (p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1 := by
     linear_combination hpellE
-  have hap3 : (B.ap : B.E) ^ 3 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 3 = (B.ap : B.E) ^ 2 * (B.ap : B.E) by ring, hap2]
-  have hap4 : (B.ap : B.E) ^ 4 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 2 := by
-    rw [show (B.ap : B.E) ^ 4 = ((B.ap : B.E) ^ 2) ^ 2 by ring, hap2]
-  have hap5 : (B.ap : B.E) ^ 5 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 2 * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 5 = (B.ap : B.E) ^ 4 * (B.ap : B.E) by ring, hap4]
-  have hap6 : (B.ap : B.E) ^ 6 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 3 := by
-    rw [show (B.ap : B.E) ^ 6 = ((B.ap : B.E) ^ 2) ^ 3 by ring, hap2]
-  have hap7 : (B.ap : B.E) ^ 7 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 3 * (B.ap : B.E) := by
-    rw [show (B.ap : B.E) ^ 7 = (B.ap : B.E) ^ 6 * (B.ap : B.E) by ring, hap6]
-  have hap8 : (B.ap : B.E) ^ 8 = ((p : B.E) * (B.bp : B.E) ^ 2 - 1) ^ 4 := by
-    rw [show (B.ap : B.E) ^ 8 = ((B.ap : B.E) ^ 4) ^ 2 by ring, hap4]; ring
+  have hap3 : (B.ap : (CycloField p)) ^ 3 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 3 = (B.ap : (CycloField p)) ^ 2 * (B.ap : (CycloField p)) by ring, hap2]
+  have hap4 : (B.ap : (CycloField p)) ^ 4 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 2 := by
+    rw [show (B.ap : (CycloField p)) ^ 4 = ((B.ap : (CycloField p)) ^ 2) ^ 2 by ring, hap2]
+  have hap5 : (B.ap : (CycloField p)) ^ 5 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 2 * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 5 = (B.ap : (CycloField p)) ^ 4 * (B.ap : (CycloField p)) by ring, hap4]
+  have hap6 : (B.ap : (CycloField p)) ^ 6 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 3 := by
+    rw [show (B.ap : (CycloField p)) ^ 6 = ((B.ap : (CycloField p)) ^ 2) ^ 3 by ring, hap2]
+  have hap7 : (B.ap : (CycloField p)) ^ 7 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 3 * (B.ap : (CycloField p)) := by
+    rw [show (B.ap : (CycloField p)) ^ 7 = (B.ap : (CycloField p)) ^ 6 * (B.ap : (CycloField p)) by ring, hap6]
+  have hap8 : (B.ap : (CycloField p)) ^ 8 = ((p : (CycloField p)) * (B.bp : (CycloField p)) ^ 2 - 1) ^ 4 := by
+    rw [show (B.ap : (CycloField p)) ^ 8 = ((B.ap : (CycloField p)) ^ 4) ^ 2 by ring, hap4]; ring
   have hnorm :
-      ((B.bp : B.E) * gaussTau p B.ζ - (B.ap : B.E)) *
-        ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) = 1 := by
+      ((B.bp : (CycloField p)) * gaussTau p (cycloZeta p) - (B.ap : (CycloField p))) *
+        ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) = 1 := by
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ2, hap2]
     ring
-  have hap_bp_τ_ne0 : (B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ ≠ 0 := fun h0 => by
+  have hap_bp_τ_ne0 : (B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p) ≠ 0 := fun h0 => by
     rw [h0, mul_zero] at hnorm; exact zero_ne_one hnorm
-  have hf0_eq : f0Val p n B.ζ =
-      ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) / gaussTau p B.ζ := by
+  have hf0_eq : f0Val p n (cycloZeta p) =
+      ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) / gaussTau p (cycloZeta p) := by
     unfold f0Val; rw [B.hFp1]
     apply inv_eq_of_mul_eq_one_right
     field_simp [hτ0]
     linear_combination hnorm
-  have hSig : SigmaM1 p n B.ζ = (1 + gaussTau p B.ζ) / 2 := by
-    have h := SigmaM1_eq (E := B.E) hpn hζ
+  have hSig : SigmaM1 p n (cycloZeta p) = (1 + gaussTau p (cycloZeta p)) / 2 := by
+    have h := SigmaM1_eq (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  rcases Wm1Inv_bilinear_entries (E := B.E) hpn hn hζ with
+  rcases Wm1Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
     ⟨h11, h1_e0, h1_e1, h1_en, he0_e0, he0_e1, he1_e1, he0_en, he1_en, hen_en⟩
-  have hWm1_00 : (WcInvMat p n B.ζ (-1)) 0 0 =
-      (1 + (p : B.E) * (f0Val p n B.ζ) ^ 2) / (2 * (p : B.E)) := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) 0 0]; exact he0_e0
-  have hWm1_01 : (WcInvMat p n B.ζ (-1)) 0 (finOne hn1) =
-      (1 - SigmaM1 p n B.ζ - (SigmaM1 p n B.ζ - 1) * (p : B.E) * (f0Val p n B.ζ) ^ 2) /
-        (2 * (p : B.E)) := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)]; exact he0_e1
-  have hWm1_11 : (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) =
-      ((SigmaM1 p n B.ζ) ^ 2 +
-        (SigmaM1 p n B.ζ - 1) ^ 2 * (p : B.E) * (f0Val p n B.ζ) ^ 2) / (2 * (p : B.E)) := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1)]
+  have hWm1_00 : (WcInvMat p n (cycloZeta p) (-1)) 0 0 =
+      (1 + (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2) / (2 * (p : (CycloField p))) := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) 0 0]; exact he0_e0
+  have hWm1_01 : (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1) =
+      (1 - SigmaM1 p n (cycloZeta p) - (SigmaM1 p n (cycloZeta p) - 1) * (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2) /
+        (2 * (p : (CycloField p))) := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)]; exact he0_e1
+  have hWm1_11 : (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) =
+      ((SigmaM1 p n (cycloZeta p)) ^ 2 +
+        (SigmaM1 p n (cycloZeta p) - 1) ^ 2 * (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2) / (2 * (p : (CycloField p))) := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1)]
     exact he1_e1
   have hΔ_eq :
-      (1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) =
-      (Dp : B.E) * ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) / 2 := by
+      (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) =
+      (Dp : (CycloField p)) * ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) / 2 := by
     rw [hWm1_01, hWm1_00, hWm1_11, hSig, hf0_eq, hDpE_eq]
     field_simp [hp0, hτ0]
     ring_nf
     simp (config := { failIfUnchanged := false }) only [hτ12, hτ11, hτ10, hτ9, hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hap8, hap7, hap6, hap5, hap4, hap3, hap2]
     ring
   have hΔ_ne :
-      (1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) ≠ 0 := by
+      (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) ≠ 0 := by
     rw [hΔ_eq]
     exact div_ne_zero (mul_ne_zero hDpE_ne hap_bp_τ_ne0) two_ne_zero
   have hΔ_div :
-      (p : B.E) / ((1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1)) =
-      2 * (p : B.E) * ((B.bp : B.E) * gaussTau p B.ζ - (B.ap : B.E)) / (Dp : B.E) := by
-    have hden : (Dp : B.E) * ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) / 2 ≠ 0 :=
+      (p : (CycloField p)) / ((1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1)) =
+      2 * (p : (CycloField p)) * ((B.bp : (CycloField p)) * gaussTau p (cycloZeta p) - (B.ap : (CycloField p))) / (Dp : (CycloField p)) := by
+    have hden : (Dp : (CycloField p)) * ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) / 2 ≠ 0 :=
       div_ne_zero (mul_ne_zero hDpE_ne hap_bp_τ_ne0) two_ne_zero
     rw [hΔ_eq]
     field_simp [hden, hDpE_ne]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ4, hτ3, hτ2, hap4, hap3, hap2]
     ring
-  rcases woodbury_e0_e1 hn1 (WcMat p n B.ζ (-1)) (WcInvMat p n B.ζ (-1)) (HpM1 B.E p n)
-    (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ (-1))
-    (WcInvMat_transpose p n B.ζ (-1)) (HpM1_vandermonde_decomp hpn hn1 hζ) hΔ_ne with
+  rcases woodbury_e0_e1 hn1 (WcMat p n (cycloZeta p) (-1)) (WcInvMat p n (cycloZeta p) (-1)) (HpM1 (CycloField p) p n)
+    (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ (-1))
+    (WcInvMat_transpose p n (cycloZeta p) (-1)) (HpM1_vandermonde_decomp hpn hn1 hζ) hΔ_ne with
     ⟨hWB_inv, hWB_det, hWB_dot⟩
   have hmap_inv :
-      wbInvMat hn1 (WcInvMat p n B.ζ (-1)) (gaussTau p B.ζ) (p : B.E) *
-        (HpM1 ℚ p n).map (Rat.castHom B.E) = 1 := by
+      wbInvMat hn1 (WcInvMat p n (cycloZeta p) (-1)) (gaussTau p (cycloZeta p)) (p : (CycloField p)) *
+        (HpM1 ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_HpM1_rat]; exact hWB_inv
   rcases rat_matrix_inv_transfer (HpM1 ℚ p n)
-    (wbInvMat hn1 (WcInvMat p n B.ζ (-1)) (gaussTau p B.ζ) (p : B.E)) hmap_inv with
+    (wbInvMat hn1 (WcInvMat p n (cycloZeta p) (-1)) (gaussTau p (cycloZeta p)) (p : (CycloField p))) hmap_inv with
     ⟨hHm1_unit, hHm1_map⟩
   have hdet_Hm1 : (HpM1 ℚ p n).det = chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp := by
-    rcases W0Inv_bilinear_entries (E := B.E) hpn hn hζ with
+    rcases W0Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
       ⟨_, _, _, _, hW0_e0e0, _, _, _, _, _, _, _, _, _, _⟩
-    have hW0_00 : (WcInvMat p n B.ζ 0) 0 0 =
-        (1 + (p : B.E) * (f0Val p n B.ζ) ^ 2) / (2 * (p : B.E)) := by
-      rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ 0) 0 0]; exact hW0_e0e0
-    have hδ0_eq : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 =
-        -(B.ap : B.E) * ((B.ap : B.E) + (B.bp : B.E) * gaussTau p B.ζ) := by
+    have hW0_00 : (WcInvMat p n (cycloZeta p) 0) 0 0 =
+        (1 + (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2) / (2 * (p : (CycloField p))) := by
+      rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) 0) 0 0]; exact hW0_e0e0
+    have hδ0_eq : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 =
+        -(B.ap : (CycloField p)) * ((B.ap : (CycloField p)) + (B.bp : (CycloField p)) * gaussTau p (cycloZeta p)) := by
       rw [hW0_00, hf0_eq]; field_simp [hp0, hτ0]
       ring_nf; simp (config := { failIfUnchanged := false }) only [hτ4, hτ3, hτ2, hap2]
       ring
-    have hδ0_ne : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 ≠ 0 := by
+    have hδ0_ne : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 ≠ 0 := by
       rw [hδ0_eq]; exact mul_ne_zero (neg_ne_zero.mpr hap0) hap_bp_τ_ne0
-    rcases sherman_morrison_e0 (WcMat p n B.ζ 0) (WcInvMat p n B.ζ 0) (Hp B.E p n)
-      (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
-      (WcInvMat_transpose p n B.ζ 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
+    rcases sherman_morrison_e0 (WcMat p n (cycloZeta p) 0) (WcInvMat p n (cycloZeta p) 0) (Hp (CycloField p) p n)
+      (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
+      (WcInvMat_transpose p n (cycloZeta p) 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
       ⟨_, hSM_det, _⟩
-    have hdet_HpE : (gaussTau p B.ζ • Hp B.E p n).det =
-        (gaussTau p B.ζ) ^ (n + 1) * ((Hp ℚ p n).det : B.E) := by
-      rw [Matrix.det_smul, Fintype.card_fin, ← map_Hp_rat (E := B.E), map_rat_det]
-    have hdet_Hm1E : (gaussTau p B.ζ • HpM1 B.E p n).det =
-        (gaussTau p B.ζ) ^ (n + 1) * ((HpM1 ℚ p n).det : B.E) := by
-      rw [Matrix.det_smul, Fintype.card_fin, ← map_HpM1_rat (E := B.E), map_rat_det]
+    have hdet_HpE : (gaussTau p (cycloZeta p) • Hp (CycloField p) p n).det =
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * ((Hp ℚ p n).det : (CycloField p)) := by
+      rw [Matrix.det_smul, Fintype.card_fin, ← map_Hp_rat (E := (CycloField p)), map_rat_det]
+    have hdet_Hm1E : (gaussTau p (cycloZeta p) • HpM1 (CycloField p) p n).det =
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * ((HpM1 ℚ p n).det : (CycloField p)) := by
+      rw [Matrix.det_smul, Fintype.card_fin, ← map_HpM1_rat (E := (CycloField p)), map_rat_det]
     rw [WcMat_det_m1_eq_zero hpn hn hζ] at hWB_det
-    let δ0 := 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0
-    let Δ := (1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1)
-    have hratio : (gaussTau p B.ζ) ^ (n + 1) * (((HpM1 ℚ p n).det : B.E) * δ0) =
-        (gaussTau p B.ζ) ^ (n + 1) * (((Hp ℚ p n).det : B.E) * Δ) := by
+    let δ0 := 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0
+    let Δ := (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1)
+    have hratio : (gaussTau p (cycloZeta p)) ^ (n + 1) * (((HpM1 ℚ p n).det : (CycloField p)) * δ0) =
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * (((Hp ℚ p n).det : (CycloField p)) * Δ) := by
       calc
-        (gaussTau p B.ζ) ^ (n + 1) * (((HpM1 ℚ p n).det : B.E) * δ0)
-            = (gaussTau p B.ζ • HpM1 B.E p n).det * δ0 := by rw [hdet_Hm1E]; ring
-        _ = ((WcMat p n B.ζ 0).det * δ0) * Δ := by
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * (((HpM1 ℚ p n).det : (CycloField p)) * δ0)
+            = (gaussTau p (cycloZeta p) • HpM1 (CycloField p) p n).det * δ0 := by rw [hdet_Hm1E]; ring
+        _ = ((WcMat p n (cycloZeta p) 0).det * δ0) * Δ := by
               rw [hWB_det]; ring
-        _ = (gaussTau p B.ζ • Hp B.E p n).det * Δ := by
-              change ((WcMat p n B.ζ 0).det * (1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0)) * Δ = _
+        _ = (gaussTau p (cycloZeta p) • Hp (CycloField p) p n).det * Δ := by
+              change ((WcMat p n (cycloZeta p) 0).det * (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0)) * Δ = _
               rw [hSM_det]
-        _ = (gaussTau p B.ζ) ^ (n + 1) * (((Hp ℚ p n).det : B.E) * Δ) := by
+        _ = (gaussTau p (cycloZeta p)) ^ (n + 1) * (((Hp ℚ p n).det : (CycloField p)) * Δ) := by
               rw [hdet_HpE]; ring
     have hrel := mul_left_cancel₀ (pow_ne_zero (n + 1) hτ0) hratio
-    apply Rat.cast_injective (α := B.E)
+    apply Rat.cast_injective (α := (CycloField p))
     apply mul_right_cancel₀ hδ0_ne
-    change ((HpM1 ℚ p n).det : B.E) * δ0 = ((chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp : ℚ) : B.E) * δ0
+    change ((HpM1 ℚ p n).det : (CycloField p)) * δ0 = ((chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp : ℚ) : (CycloField p)) * δ0
     rw [hrel, B.hdetHp]
-    change (((-chiK ℚ p 2 * (2 : ℚ) ^ n * B.ap : ℚ) : B.E) *
-        ((1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-          (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-            (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1))) =
-      ((chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp : ℚ) : B.E) *
-        (1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0)
+    change (((-chiK ℚ p 2 * (2 : ℚ) ^ n * B.ap : ℚ) : (CycloField p)) *
+        ((1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+          (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+            (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1))) =
+      ((chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp : ℚ) : (CycloField p)) *
+        (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0)
     rw [hδ0_eq, hΔ_eq]
     have h2pow : (2 : ℚ) ^ n = 2 * (2 : ℚ) ^ (n - 1) := by
       have hn_eq : n = (n - 1) + 1 := by omega
@@ -3572,21 +3577,21 @@ theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
     ring
   have c_u : Hm1_inv *ᵥ uVec ℚ p n = Pi.single (finOne hn1) 1 :=
     HpM1_inv_mulVec_u p n hn1 hHm1_unit
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
-  have hDpE_val_ne : (p : B.E) * (B.bp : B.E) - 2 * (B.ap : B.E) ≠ 0 := by
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
+  have hDpE_val_ne : (p : (CycloField p)) * (B.bp : (CycloField p)) - 2 * (B.ap : (CycloField p)) ≠ 0 := by
     rw [← hDpE_eq]; exact hDpE_ne
-  have he0_1 : dotProduct (Pi.single 0 (1 : B.E)) (WcInvMat p n B.ζ (-1) *ᵥ oneVec B.E n) =
-      f0Val p n B.ζ := by
+  have he0_1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (WcInvMat p n (cycloZeta p) (-1) *ᵥ oneVec (CycloField p) n) =
+      f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e0, hε1, one_mul]
-  have he1_1 : dotProduct (Pi.single (finOne hn1) (1 : B.E))
-      (WcInvMat p n B.ζ (-1) *ᵥ oneVec B.E n) = -(SigmaM1 p n B.ζ - 1) * f0Val p n B.ζ := by
+  have he1_1 : dotProduct (Pi.single (finOne hn1) (1 : (CycloField p)))
+      (WcInvMat p n (cycloZeta p) (-1) *ᵥ oneVec (CycloField p) n) = -(SigmaM1 p n (cycloZeta p) - 1) * f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e1, hε1]; ring
   have c_11 : dotProduct (oneVec ℚ n) (Hm1_inv *ᵥ oneVec ℚ n) =
       (p : ℚ) * (2 * B.bp - B.ap) / Dp := by
     refine rat_inv_dot_eq_of_transfer hHm1_map _ _ ?_
     rw [cast_oneVec_rat, hWB_dot, hΔ_div, h11, h1_e0, h1_e1, he0_1, he1_1,
       hWm1_00, hWm1_01, hWm1_11, hε1, hSig, hf0_eq]
-    change _ = (((p : ℚ) * (2 * B.bp - B.ap) / ((p : ℚ) * B.bp - 2 * B.ap) : ℚ) : B.E)
+    change _ = (((p : ℚ) * (2 * B.bp - B.ap) / ((p : ℚ) * B.bp - 2 * B.ap) : ℚ) : (CycloField p))
     rw [hDpE_eq]
     push_cast
     field_simp [hp0, hτ0, hDpE_val_ne]
@@ -3596,12 +3601,12 @@ theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have c_1_en : (Hm1_inv *ᵥ oneVec ℚ n) (Fin.last n) = -(((p : ℚ) - 4) / (2 * Dp)) := by
     refine rat_inv_mulVec_apply_of_transfer hHm1_map (Fin.last n) _ ?_
     rw [cast_oneVec_rat, hWB_dot, hΔ_div,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (oneVec B.E n), h1_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (oneVec (CycloField p) n), h1_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
       he1_en, he0_1, he1_1, hWm1_00, hWm1_01, hWm1_11, hε1, hSig, hf0_eq]
-    have hrhs_cast : ((-(((p : ℚ) - 4) / (2 * Dp)) : ℚ) : B.E) =
-        (4 - (p : B.E)) / (2 * (Dp : B.E)) := by
+    have hrhs_cast : ((-(((p : ℚ) - 4) / (2 * Dp)) : ℚ) : (CycloField p)) =
+        (4 - (p : (CycloField p))) / (2 * (Dp : (CycloField p))) := by
       push_cast; ring
     rw [hrhs_cast]
     field_simp [hp0, hτ0, hDpE_ne]
@@ -3614,12 +3619,12 @@ theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
         (4 * Dp) := by
     refine rat_inv_entry_eq_of_transfer hHm1_map (Fin.last n) (Fin.last n) ?_
     rw [hWB_dot, hΔ_div, hen_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
       he1_en, hWm1_00, hWm1_01, hWm1_11, hε1, hSig, hf0_eq]
     change _ = (((((p : ℚ) - 4 - 2 * chiK ℚ p 2) * B.ap -
       ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * B.bp) /
-        (4 * ((p : ℚ) * B.bp - 2 * B.ap)) : ℚ) : B.E)
+        (4 * ((p : ℚ) * B.bp - 2 * B.ap)) : ℚ) : (CycloField p))
     rw [hDpE_eq]
     push_cast; rw [hchi2_cast]
     field_simp [hp0, hτ0, hDpE_val_ne]
@@ -3629,8 +3634,8 @@ theorem thm_1_2B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   exact ⟨hDp_pos, hHm1_unit, hdet_Hm1, c_u, c_11, c_1_en, c_en_en⟩
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.2(A) for `p ≡ 3 (mod 4)`**: complete rational boundary inverse of `H_p⁻¹` over `ℚ`. -/
-theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
+/-- **Theorem 1.6(A) for `p ≡ 3 (mod 4)`**: complete rational boundary inverse of `H_p⁻¹` over `ℚ`. -/
+theorem thm_1_6A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Hinv := (Hp ℚ p n)⁻¹
     let q := Hinv *ᵥ revUVec ℚ p n
@@ -3654,83 +3659,82 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
     q 0 = 1 ∧
     q (finOne hn1) = -(1 / 2) ∧
     q (Fin.last n) = -(1 / 2) := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Hinv q
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
-  have hp0 : (p : B.E) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
+  have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hn_odd : ∃ m : ℕ, n = 2 * m + 1 := ⟨n / 2, by omega⟩
-  have hεm1 : (-1 : B.E) ^ n = -1 := by
+  have hεm1 : (-1 : (CycloField p)) ^ n = -1 := by
     rcases hn_odd with ⟨m, rfl⟩
     rw [pow_add, pow_mul, neg_one_sq, one_pow, one_mul, pow_one]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = -(p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = -(p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hεm1, neg_one_mul] at h; exact h
-  have hτ3 : (gaussTau p B.ζ) ^ 3 = -(p : B.E) * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 3 = (gaussTau p B.ζ) ^ 2 * gaussTau p B.ζ by ring, hτ2]
-  have hτ4 : (gaussTau p B.ζ) ^ 4 = (p : B.E) ^ 2 := by
-    rw [show (gaussTau p B.ζ) ^ 4 = ((gaussTau p B.ζ) ^ 2) ^ 2 by ring, hτ2]; ring
-  have hτ5 : (gaussTau p B.ζ) ^ 5 = (p : B.E) ^ 2 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 5 = (gaussTau p B.ζ) ^ 4 * gaussTau p B.ζ by ring, hτ4]
-  have hτ6 : (gaussTau p B.ζ) ^ 6 = -(p : B.E) ^ 3 := by
-    rw [show (gaussTau p B.ζ) ^ 6 = (gaussTau p B.ζ) ^ 4 * (gaussTau p B.ζ) ^ 2 by ring, hτ4, hτ2]; ring
-  have hτ7 : (gaussTau p B.ζ) ^ 7 = -(p : B.E) ^ 3 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 7 = (gaussTau p B.ζ) ^ 6 * gaussTau p B.ζ by ring, hτ6]
-  have hτ8 : (gaussTau p B.ζ) ^ 8 = (p : B.E) ^ 4 := by
-    rw [show (gaussTau p B.ζ) ^ 8 = ((gaussTau p B.ζ) ^ 4) ^ 2 by ring, hτ4]; ring
-  have hetapE : (B.etap : B.E) ^ 2 = 1 := by exact_mod_cast B.hetap_sq
-  have hetap3 : (B.etap : B.E) ^ 3 = (B.etap : B.E) := by
-    rw [show (B.etap : B.E) ^ 3 = (B.etap : B.E) ^ 2 * (B.etap : B.E) by ring, hetapE, one_mul]
-  have hetap4 : (B.etap : B.E) ^ 4 = 1 := by
-    rw [show (B.etap : B.E) ^ 4 = ((B.etap : B.E) ^ 2) ^ 2 by ring, hetapE, one_pow]
-  have hf0_eq : f0Val p n B.ζ = -(B.etap : B.E) / gaussTau p B.ζ := by
+  have hτ3 : (gaussTau p (cycloZeta p)) ^ 3 = -(p : (CycloField p)) * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 3 = (gaussTau p (cycloZeta p)) ^ 2 * gaussTau p (cycloZeta p) by ring, hτ2]
+  have hτ4 : (gaussTau p (cycloZeta p)) ^ 4 = (p : (CycloField p)) ^ 2 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 4 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 2 by ring, hτ2]; ring
+  have hτ5 : (gaussTau p (cycloZeta p)) ^ 5 = (p : (CycloField p)) ^ 2 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 5 = (gaussTau p (cycloZeta p)) ^ 4 * gaussTau p (cycloZeta p) by ring, hτ4]
+  have hτ6 : (gaussTau p (cycloZeta p)) ^ 6 = -(p : (CycloField p)) ^ 3 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 6 = (gaussTau p (cycloZeta p)) ^ 4 * (gaussTau p (cycloZeta p)) ^ 2 by ring, hτ4, hτ2]; ring
+  have hτ7 : (gaussTau p (cycloZeta p)) ^ 7 = -(p : (CycloField p)) ^ 3 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 7 = (gaussTau p (cycloZeta p)) ^ 6 * gaussTau p (cycloZeta p) by ring, hτ6]
+  have hτ8 : (gaussTau p (cycloZeta p)) ^ 8 = (p : (CycloField p)) ^ 4 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 8 = ((gaussTau p (cycloZeta p)) ^ 4) ^ 2 by ring, hτ4]; ring
+  have hetapE : (B.etap : (CycloField p)) ^ 2 = 1 := by exact_mod_cast B.hetap_sq
+  have hetap3 : (B.etap : (CycloField p)) ^ 3 = (B.etap : (CycloField p)) := by
+    rw [show (B.etap : (CycloField p)) ^ 3 = (B.etap : (CycloField p)) ^ 2 * (B.etap : (CycloField p)) by ring, hetapE, one_mul]
+  have hetap4 : (B.etap : (CycloField p)) ^ 4 = 1 := by
+    rw [show (B.etap : (CycloField p)) ^ 4 = ((B.etap : (CycloField p)) ^ 2) ^ 2 by ring, hetapE, one_pow]
+  have hf0_eq : f0Val p n (cycloZeta p) = -(B.etap : (CycloField p)) / gaussTau p (cycloZeta p) := by
     unfold f0Val; rw [B.hFp1]
     apply inv_eq_of_mul_eq_one_right
     field_simp [hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hetapE]
-  have hpf0_sq : (p : B.E) * (f0Val p n B.ζ) ^ 2 = -1 := by
+  have hpf0_sq : (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2 = -1 := by
     rw [hf0_eq]; field_simp [hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ2, hetapE]
     ring
-  have hSig : SigmaM1 p n B.ζ = (1 - gaussTau p B.ζ) / 2 := by
-    have h := SigmaM1_eq (E := B.E) hpn hζ
+  have hSig : SigmaM1 p n (cycloZeta p) = (1 - gaussTau p (cycloZeta p)) / 2 := by
+    have h := SigmaM1_eq (E := (CycloField p)) hpn hζ
     rw [hεm1] at h; linear_combination h
-  rcases W0Inv_bilinear_entries (E := B.E) hpn hn hζ with
+  rcases W0Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
     ⟨h11, h1_e0, h1_en, h1_e1, he0_e0, he0_en, hen_en, he0_e1, hen_e1, he1_e1,
      h1_rev, he0_rev, he1_rev, hen_rev, hrev_rev⟩
-  have hW0_00 : (WcInvMat p n B.ζ 0) 0 0 = 0 := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ 0) 0 0, he0_e0, hpf0_sq]; ring
-  have hδ0_eq : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 = 1 := by
+  have hW0_00 : (WcInvMat p n (cycloZeta p) 0) 0 0 = 0 := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) 0) 0 0, he0_e0, hpf0_sq]; ring
+  have hδ0_eq : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 = 1 := by
     rw [hW0_00, mul_zero, sub_zero]
-  have hδ0_ne : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 ≠ 0 := by
+  have hδ0_ne : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 ≠ 0 := by
     rw [hδ0_eq]; exact one_ne_zero
-  rcases sherman_morrison_e0 (WcMat p n B.ζ 0) (WcInvMat p n B.ζ 0) (Hp B.E p n)
-    (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
-    (WcInvMat_transpose p n B.ζ 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
+  rcases sherman_morrison_e0 (WcMat p n (cycloZeta p) 0) (WcInvMat p n (cycloZeta p) 0) (Hp (CycloField p) p n)
+    (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
+    (WcInvMat_transpose p n (cycloZeta p) 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
     ⟨hSM_inv, _, hSM_dot⟩
   have hmap_inv :
-      smInvMat (WcInvMat p n B.ζ 0) (gaussTau p B.ζ) (p : B.E) *
-        (Hp ℚ p n).map (Rat.castHom B.E) = 1 := by
+      smInvMat (WcInvMat p n (cycloZeta p) 0) (gaussTau p (cycloZeta p)) (p : (CycloField p)) *
+        (Hp ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_Hp_rat]; exact hSM_inv
   rcases rat_matrix_inv_transfer (Hp ℚ p n)
-    (smInvMat (WcInvMat p n B.ζ 0) (gaussTau p B.ζ) (p : B.E)) hmap_inv with
+    (smInvMat (WcInvMat p n (cycloZeta p) 0) (gaussTau p (cycloZeta p)) (p : (CycloField p))) hmap_inv with
     ⟨hHp_unit, hHinv_map⟩
   have hHinv_symm : (Hp ℚ p n)⁻¹ᵀ = (Hp ℚ p n)⁻¹ := by
     rw [Matrix.transpose_nonsing_inv, Hp_transpose]
-  have he0_1 : dotProduct (Pi.single 0 (1 : B.E)) (WcInvMat p n B.ζ 0 *ᵥ oneVec B.E n) =
-      -f0Val p n B.ζ := by
+  have he0_1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (WcInvMat p n (cycloZeta p) 0 *ᵥ oneVec (CycloField p) n) =
+      -f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e0, hεm1, neg_one_mul]
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
   have c_u : Hinv *ᵥ uVec ℚ p n = Pi.single 0 1 := Hp_inv_mulVec_u p n hHp_unit
   have c_11 : dotProduct (oneVec ℚ n) (Hinv *ᵥ oneVec ℚ n) = 0 := by
     refine rat_inv_dot_eq_of_transfer hHinv_map _ _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_eq, h11, h1_e0, he0_1, hεm1]
     push_cast; simp only [div_one]
-    linear_combination (gaussTau p B.ζ) * hpf0_sq
+    linear_combination (gaussTau p (cycloZeta p)) * hpf0_sq
   have c_1_e0 : (Hinv *ᵥ oneVec ℚ n) 0 = B.etap := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map 0 _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_eq, he0_1, he0_e0, hf0_eq]
@@ -3739,16 +3743,16 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_1_e1 : (Hinv *ᵥ oneVec ℚ n) (finOne hn1) = B.etap / 2 := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (finOne hn1) _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_eq,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (oneVec B.E n), h1_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (oneVec (CycloField p) n), h1_e1,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, he0_1, hεm1, hSig, hf0_eq]
     push_cast; field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
   have c_1_en : (Hinv *ᵥ oneVec ℚ n) (Fin.last n) = -B.etap := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (Fin.last n) _ ?_
     rw [cast_oneVec_rat, hSM_dot, hδ0_eq,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (oneVec B.E n), h1_en,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (oneVec (CycloField p) n), h1_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_1, hεm1, hf0_eq]
     push_cast; field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
@@ -3772,7 +3776,7 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_e1_e1 : Hinv (finOne hn1) (finOne hn1) = chiK ℚ p 2 / 4 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (finOne hn1) (finOne hn1) ?_
     rw [hSM_dot, hδ0_eq, he1_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, hεm1, hSig, hf0_eq]
     push_cast; rw [hchi2_cast]
     field_simp [hp0, hτ0]
@@ -3780,7 +3784,7 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_en_e1 : Hinv (Fin.last n) (finOne hn1) = 0 := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (Fin.last n) (finOne hn1) ?_
     rw [hSM_dot, hδ0_eq, hen_e1,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_e1, hpf0_sq]; push_cast; ring
   have c_e1_en : Hinv (finOne hn1) (Fin.last n) = 0 := by
     have ht : (Hp ℚ p n)⁻¹ (finOne hn1) (Fin.last n) =
@@ -3789,7 +3793,7 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_en_en : Hinv (Fin.last n) (Fin.last n) = -(1 / 2) := by
     refine rat_inv_entry_eq_of_transfer hHinv_map (Fin.last n) (Fin.last n) ?_
     rw [hSM_dot, hδ0_eq, hen_en,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, hpf0_sq]
     push_cast; field_simp [hp0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ2]; ring
@@ -3801,7 +3805,7 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_rev_q : dotProduct (revUVec ℚ p n) q = -(((p : ℚ) - 2) / 2) := by
     refine rat_inv_dot_eq_of_transfer hHinv_map _ _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_eq, hrev_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (revUVec B.E p n) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (revUVec (CycloField p) p n) (Pi.single 0 1),
       he0_rev, hpf0_sq]
     push_cast; field_simp [hτ0]; ring
   have c_q0 : q 0 = 1 := by
@@ -3811,14 +3815,14 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_q1 : q (finOne hn1) = -(1 / 2) := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (finOne hn1) _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_eq, he1_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (finOne hn1) 1) (Pi.single 0 1),
       he0_e1, he0_rev, hSig, hf0_eq]
     push_cast; field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
   have c_qn : q (Fin.last n) = -(1 / 2) := by
     refine rat_inv_mulVec_apply_of_transfer hHinv_map (Fin.last n) _ ?_
     rw [cast_revUVec_rat, hSM_dot, hδ0_eq, hen_rev,
-      dotProduct_WcInvMat_symm p n B.ζ 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) 0 (Pi.single (Fin.last n) 1) (Pi.single 0 1),
       he0_en, he0_rev, hεm1, hf0_eq]
     push_cast; field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
@@ -3827,8 +3831,8 @@ theorem thm_1_2A_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
     c_1_q, c_rev_q, c_q0, c_q1, c_qn⟩
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.2(B) for `p ≡ 3 (mod 4)`**: determinant and boundary inverse of `H_p^{(-1)}` over `ℚ`. -/
-theorem thm_1_2B_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
+/-- **Theorem 1.6(B) for `p ≡ 3 (mod 4)`**: determinant and boundary inverse of `H_p^{(-1)}` over `ℚ`. -/
+theorem thm_1_6B_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Hm1_inv := (HpM1 ℚ p n)⁻¹
     IsUnit (HpM1 ℚ p n).det ∧
@@ -3837,116 +3841,115 @@ theorem thm_1_2B_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
     dotProduct (oneVec ℚ n) (Hm1_inv *ᵥ oneVec ℚ n) = (p : ℚ) / 2 ∧
     (Hm1_inv *ᵥ oneVec ℚ n) (Fin.last n) = B.etap * ((p : ℚ) - 4) / 4 ∧
     Hm1_inv (Fin.last n) (Fin.last n) = ((p : ℚ) - 4 - 2 * chiK ℚ p 2) / 8 := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Hm1_inv
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
-  have hp0 : (p : B.E) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
+  have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
   have hn_odd : ∃ m : ℕ, n = 2 * m + 1 := ⟨n / 2, by omega⟩
-  have hεm1 : (-1 : B.E) ^ n = -1 := by
+  have hεm1 : (-1 : (CycloField p)) ^ n = -1 := by
     rcases hn_odd with ⟨m, rfl⟩
     rw [pow_add, pow_mul, neg_one_sq, one_pow, one_mul, pow_one]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = -(p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = -(p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hεm1, neg_one_mul] at h; exact h
-  have hτ3 : (gaussTau p B.ζ) ^ 3 = -(p : B.E) * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 3 = (gaussTau p B.ζ) ^ 2 * gaussTau p B.ζ by ring, hτ2]
-  have hτ4 : (gaussTau p B.ζ) ^ 4 = (p : B.E) ^ 2 := by
-    rw [show (gaussTau p B.ζ) ^ 4 = ((gaussTau p B.ζ) ^ 2) ^ 2 by ring, hτ2]; ring
-  have hτ5 : (gaussTau p B.ζ) ^ 5 = (p : B.E) ^ 2 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 5 = (gaussTau p B.ζ) ^ 4 * gaussTau p B.ζ by ring, hτ4]
-  have hτ6 : (gaussTau p B.ζ) ^ 6 = -(p : B.E) ^ 3 := by
-    rw [show (gaussTau p B.ζ) ^ 6 = (gaussTau p B.ζ) ^ 4 * (gaussTau p B.ζ) ^ 2 by ring, hτ4, hτ2]; ring
-  have hτ7 : (gaussTau p B.ζ) ^ 7 = -(p : B.E) ^ 3 * gaussTau p B.ζ := by
-    rw [show (gaussTau p B.ζ) ^ 7 = (gaussTau p B.ζ) ^ 6 * gaussTau p B.ζ by ring, hτ6]
-  have hτ8 : (gaussTau p B.ζ) ^ 8 = (p : B.E) ^ 4 := by
-    rw [show (gaussTau p B.ζ) ^ 8 = ((gaussTau p B.ζ) ^ 4) ^ 2 by ring, hτ4]; ring
-  have hetapE : (B.etap : B.E) ^ 2 = 1 := by exact_mod_cast B.hetap_sq
-  have hetap3 : (B.etap : B.E) ^ 3 = (B.etap : B.E) := by
-    rw [show (B.etap : B.E) ^ 3 = (B.etap : B.E) ^ 2 * (B.etap : B.E) by ring, hetapE, one_mul]
-  have hetap4 : (B.etap : B.E) ^ 4 = 1 := by
-    rw [show (B.etap : B.E) ^ 4 = ((B.etap : B.E) ^ 2) ^ 2 by ring, hetapE, one_pow]
-  have hf0_eq : f0Val p n B.ζ = -(B.etap : B.E) / gaussTau p B.ζ := by
+  have hτ3 : (gaussTau p (cycloZeta p)) ^ 3 = -(p : (CycloField p)) * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 3 = (gaussTau p (cycloZeta p)) ^ 2 * gaussTau p (cycloZeta p) by ring, hτ2]
+  have hτ4 : (gaussTau p (cycloZeta p)) ^ 4 = (p : (CycloField p)) ^ 2 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 4 = ((gaussTau p (cycloZeta p)) ^ 2) ^ 2 by ring, hτ2]; ring
+  have hτ5 : (gaussTau p (cycloZeta p)) ^ 5 = (p : (CycloField p)) ^ 2 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 5 = (gaussTau p (cycloZeta p)) ^ 4 * gaussTau p (cycloZeta p) by ring, hτ4]
+  have hτ6 : (gaussTau p (cycloZeta p)) ^ 6 = -(p : (CycloField p)) ^ 3 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 6 = (gaussTau p (cycloZeta p)) ^ 4 * (gaussTau p (cycloZeta p)) ^ 2 by ring, hτ4, hτ2]; ring
+  have hτ7 : (gaussTau p (cycloZeta p)) ^ 7 = -(p : (CycloField p)) ^ 3 * gaussTau p (cycloZeta p) := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 7 = (gaussTau p (cycloZeta p)) ^ 6 * gaussTau p (cycloZeta p) by ring, hτ6]
+  have hτ8 : (gaussTau p (cycloZeta p)) ^ 8 = (p : (CycloField p)) ^ 4 := by
+    rw [show (gaussTau p (cycloZeta p)) ^ 8 = ((gaussTau p (cycloZeta p)) ^ 4) ^ 2 by ring, hτ4]; ring
+  have hetapE : (B.etap : (CycloField p)) ^ 2 = 1 := by exact_mod_cast B.hetap_sq
+  have hetap3 : (B.etap : (CycloField p)) ^ 3 = (B.etap : (CycloField p)) := by
+    rw [show (B.etap : (CycloField p)) ^ 3 = (B.etap : (CycloField p)) ^ 2 * (B.etap : (CycloField p)) by ring, hetapE, one_mul]
+  have hetap4 : (B.etap : (CycloField p)) ^ 4 = 1 := by
+    rw [show (B.etap : (CycloField p)) ^ 4 = ((B.etap : (CycloField p)) ^ 2) ^ 2 by ring, hetapE, one_pow]
+  have hf0_eq : f0Val p n (cycloZeta p) = -(B.etap : (CycloField p)) / gaussTau p (cycloZeta p) := by
     unfold f0Val; rw [B.hFp1]
     apply inv_eq_of_mul_eq_one_right
     field_simp [hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hetapE]
-  have hpf0_sq : (p : B.E) * (f0Val p n B.ζ) ^ 2 = -1 := by
+  have hpf0_sq : (p : (CycloField p)) * (f0Val p n (cycloZeta p)) ^ 2 = -1 := by
     rw [hf0_eq]; field_simp [hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ2, hetapE]
     ring
-  have hSig : SigmaM1 p n B.ζ = (1 - gaussTau p B.ζ) / 2 := by
-    have h := SigmaM1_eq (E := B.E) hpn hζ
+  have hSig : SigmaM1 p n (cycloZeta p) = (1 - gaussTau p (cycloZeta p)) / 2 := by
+    have h := SigmaM1_eq (E := (CycloField p)) hpn hζ
     rw [hεm1] at h; linear_combination h
-  rcases Wm1Inv_bilinear_entries (E := B.E) hpn hn hζ with
+  rcases Wm1Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
     ⟨h11, h1_e0, h1_e1, h1_en, he0_e0, he0_e1, he1_e1, he0_en, he1_en, hen_en⟩
-  have hWm1_00 : (WcInvMat p n B.ζ (-1)) 0 0 = 0 := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) 0 0, he0_e0, hpf0_sq]; ring
-  have hWm1_01 : (WcInvMat p n B.ζ (-1)) 0 (finOne hn1) = 0 := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) 0 (finOne hn1), he0_e1, hf0_eq]
+  have hWm1_00 : (WcInvMat p n (cycloZeta p) (-1)) 0 0 = 0 := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) 0 0, he0_e0, hpf0_sq]; ring
+  have hWm1_01 : (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1) = 0 := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1), he0_e1, hf0_eq]
     field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
-  have hWm1_11 : (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) =
-      (2 * SigmaM1 p n B.ζ - 1) / (2 * (p : B.E)) := by
-    rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1),
+  have hWm1_11 : (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) =
+      (2 * SigmaM1 p n (cycloZeta p) - 1) / (2 * (p : (CycloField p))) := by
+    rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1),
       he1_e1, hf0_eq]
     field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
   have hΔ_eq :
-      (1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) = 1 := by
+      (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) = 1 := by
     rw [hWm1_01, hWm1_00]; ring
   have hΔ_ne :
-      (1 - (p : B.E) * (WcInvMat p n B.ζ (-1)) 0 (finOne hn1)) ^ 2 -
-        (p : B.E) ^ 2 * (WcInvMat p n B.ζ (-1)) 0 0 *
-          (WcInvMat p n B.ζ (-1)) (finOne hn1) (finOne hn1) ≠ 0 := by
+      (1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) (-1)) 0 (finOne hn1)) ^ 2 -
+        (p : (CycloField p)) ^ 2 * (WcInvMat p n (cycloZeta p) (-1)) 0 0 *
+          (WcInvMat p n (cycloZeta p) (-1)) (finOne hn1) (finOne hn1) ≠ 0 := by
     rw [hΔ_eq]; exact one_ne_zero
-  rcases woodbury_e0_e1 hn1 (WcMat p n B.ζ (-1)) (WcInvMat p n B.ζ (-1)) (HpM1 B.E p n)
-    (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ (-1))
-    (WcInvMat_transpose p n B.ζ (-1)) (HpM1_vandermonde_decomp hpn hn1 hζ) hΔ_ne with
+  rcases woodbury_e0_e1 hn1 (WcMat p n (cycloZeta p) (-1)) (WcInvMat p n (cycloZeta p) (-1)) (HpM1 (CycloField p) p n)
+    (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ (-1))
+    (WcInvMat_transpose p n (cycloZeta p) (-1)) (HpM1_vandermonde_decomp hpn hn1 hζ) hΔ_ne with
     ⟨hWB_inv, hWB_det, hWB_dot⟩
   have hmap_inv :
-      wbInvMat hn1 (WcInvMat p n B.ζ (-1)) (gaussTau p B.ζ) (p : B.E) *
-        (HpM1 ℚ p n).map (Rat.castHom B.E) = 1 := by
+      wbInvMat hn1 (WcInvMat p n (cycloZeta p) (-1)) (gaussTau p (cycloZeta p)) (p : (CycloField p)) *
+        (HpM1 ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_HpM1_rat]; exact hWB_inv
   rcases rat_matrix_inv_transfer (HpM1 ℚ p n)
-    (wbInvMat hn1 (WcInvMat p n B.ζ (-1)) (gaussTau p B.ζ) (p : B.E)) hmap_inv with
+    (wbInvMat hn1 (WcInvMat p n (cycloZeta p) (-1)) (gaussTau p (cycloZeta p)) (p : (CycloField p))) hmap_inv with
     ⟨hHm1_unit, hHm1_map⟩
   have hdet_Hm1 : (HpM1 ℚ p n).det = (2 : ℚ) ^ n := by
-    rcases W0Inv_bilinear_entries (E := B.E) hpn hn hζ with
+    rcases W0Inv_bilinear_entries (E := (CycloField p)) hpn hn hζ with
       ⟨_, _, _, _, hW0_e0e0, _, _, _, _, _, _, _, _, _, _⟩
-    have hW0_00 : (WcInvMat p n B.ζ 0) 0 0 = 0 := by
-      rw [← single_dotProduct_mulVec_single (WcInvMat p n B.ζ 0) 0 0, hW0_e0e0, hpf0_sq]; ring
-    have hδ0_ne : 1 - (p : B.E) * (WcInvMat p n B.ζ 0) 0 0 ≠ 0 := by rw [hW0_00]; norm_num
-    rcases sherman_morrison_e0 (WcMat p n B.ζ 0) (WcInvMat p n B.ζ 0) (Hp B.E p n)
-      (gaussTau p B.ζ) (p : B.E) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
-      (WcInvMat_transpose p n B.ζ 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
+    have hW0_00 : (WcInvMat p n (cycloZeta p) 0) 0 0 = 0 := by
+      rw [← single_dotProduct_mulVec_single (WcInvMat p n (cycloZeta p) 0) 0 0, hW0_e0e0, hpf0_sq]; ring
+    have hδ0_ne : 1 - (p : (CycloField p)) * (WcInvMat p n (cycloZeta p) 0) 0 0 ≠ 0 := by rw [hW0_00]; norm_num
+    rcases sherman_morrison_e0 (WcMat p n (cycloZeta p) 0) (WcInvMat p n (cycloZeta p) 0) (Hp (CycloField p) p n)
+      (gaussTau p (cycloZeta p)) (p : (CycloField p)) hτ0 (WcInvMat_mul_WcMat hpn hζ 0)
+      (WcInvMat_transpose p n (cycloZeta p) 0) (Hp_vandermonde_decomp hpn hζ) hδ0_ne with
       ⟨_, hSM_det, _⟩
     rw [hW0_00, mul_zero, sub_zero, mul_one] at hSM_det
     rw [hΔ_eq, mul_one, WcMat_det_m1_eq_zero hpn hn hζ, ← hSM_det] at hWB_det
-    have hdet_HpE : (gaussTau p B.ζ • Hp B.E p n).det =
-        (gaussTau p B.ζ) ^ (n + 1) * ((Hp ℚ p n).det : B.E) := by
-      rw [Matrix.det_smul, Fintype.card_fin, ← map_Hp_rat (E := B.E), map_rat_det]
-    have hdet_Hm1E : (gaussTau p B.ζ • HpM1 B.E p n).det =
-        (gaussTau p B.ζ) ^ (n + 1) * ((HpM1 ℚ p n).det : B.E) := by
-      rw [Matrix.det_smul, Fintype.card_fin, ← map_HpM1_rat (E := B.E), map_rat_det]
+    have hdet_HpE : (gaussTau p (cycloZeta p) • Hp (CycloField p) p n).det =
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * ((Hp ℚ p n).det : (CycloField p)) := by
+      rw [Matrix.det_smul, Fintype.card_fin, ← map_Hp_rat (E := (CycloField p)), map_rat_det]
+    have hdet_Hm1E : (gaussTau p (cycloZeta p) • HpM1 (CycloField p) p n).det =
+        (gaussTau p (cycloZeta p)) ^ (n + 1) * ((HpM1 ℚ p n).det : (CycloField p)) := by
+      rw [Matrix.det_smul, Fintype.card_fin, ← map_HpM1_rat (E := (CycloField p)), map_rat_det]
     rw [hdet_Hm1E, hdet_HpE] at hWB_det
     have heq := mul_left_cancel₀ (pow_ne_zero (n + 1) hτ0) hWB_det
     rw [← B.hdetHp]
-    exact Rat.cast_injective (α := B.E) heq
+    exact Rat.cast_injective (α := (CycloField p)) heq
   have c_u : Hm1_inv *ᵥ uVec ℚ p n = Pi.single (finOne hn1) 1 :=
     HpM1_inv_mulVec_u p n hn1 hHm1_unit
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
-  have he0_1 : dotProduct (Pi.single 0 (1 : B.E)) (WcInvMat p n B.ζ (-1) *ᵥ oneVec B.E n) =
-      -f0Val p n B.ζ := by
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
+  have he0_1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (WcInvMat p n (cycloZeta p) (-1) *ᵥ oneVec (CycloField p) n) =
+      -f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e0, hεm1, neg_one_mul]
-  have he1_1 : dotProduct (Pi.single (finOne hn1) (1 : B.E))
-      (WcInvMat p n B.ζ (-1) *ᵥ oneVec B.E n) = (SigmaM1 p n B.ζ - 1) * f0Val p n B.ζ := by
+  have he1_1 : dotProduct (Pi.single (finOne hn1) (1 : (CycloField p)))
+      (WcInvMat p n (cycloZeta p) (-1) *ᵥ oneVec (CycloField p) n) = (SigmaM1 p n (cycloZeta p) - 1) * f0Val p n (cycloZeta p) := by
     rw [dotProduct_WcInvMat_symm, h1_e1, hεm1]; ring
   have c_11 : dotProduct (oneVec ℚ n) (Hm1_inv *ᵥ oneVec ℚ n) = (p : ℚ) / 2 := by
     refine rat_inv_dot_eq_of_transfer hHm1_map _ _ ?_
@@ -3957,17 +3960,17 @@ theorem thm_1_2B_mod3 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod3 p n) :
   have c_1_en : (Hm1_inv *ᵥ oneVec ℚ n) (Fin.last n) = B.etap * ((p : ℚ) - 4) / 4 := by
     refine rat_inv_mulVec_apply_of_transfer hHm1_map (Fin.last n) _ ?_
     rw [cast_oneVec_rat, hWB_dot, hΔ_eq,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (oneVec B.E n), h1_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (oneVec (CycloField p) n), h1_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
       he1_en, he0_1, he1_1, hWm1_00, hWm1_01, hWm1_11, hεm1, hSig, hf0_eq]
     push_cast; field_simp [hp0, hτ0]
     ring_nf; simp (config := { failIfUnchanged := false }) only [hτ8, hτ7, hτ6, hτ5, hτ4, hτ3, hτ2, hetap4, hetap3, hetapE]; ring
   have c_en_en : Hm1_inv (Fin.last n) (Fin.last n) = ((p : ℚ) - 4 - 2 * chiK ℚ p 2) / 8 := by
     refine rat_inv_entry_eq_of_transfer hHm1_map (Fin.last n) (Fin.last n) ?_
     rw [hWB_dot, hΔ_eq, hen_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
-      dotProduct_WcInvMat_symm p n B.ζ (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single 0 1), he0_en,
+      dotProduct_WcInvMat_symm p n (cycloZeta p) (-1) (Pi.single (Fin.last n) 1) (Pi.single (finOne hn1) 1),
       he1_en, hWm1_00, hWm1_01, hWm1_11, hεm1, hSig, hf0_eq]
     push_cast; rw [hchi2_cast]
     field_simp [hp0, hτ0]

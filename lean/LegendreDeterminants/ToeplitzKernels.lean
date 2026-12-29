@@ -13,10 +13,10 @@ public import LegendreDeterminants.CyclotomicResidues
 @[expose] public section
 
 /-!
-# Sections 4 & 5: Vsemirnov Toeplitz Kernels and Master Boundary Inverses of `E_p`
+# Sections 3 & 4: Vsemirnov Toeplitz Kernels and Master Boundary Inverses of `E_p`
 
-This module formalizes Sections 4 and 5 of the paper (**Lemmas 4.1, 4.2, 5.1** and
-**Theorems 1.3 & 1.4**):
+This module formalizes Sections 3 and 4 of the paper (**Lemmas 3.1, 3.2, 4.1** and
+**Theorems 1.2 & 1.3**):
 * Vsemirnov's cyclotomic nodes `a_i`, `y_i = a_i² = q^i`, `g(Y) = ∏ (Y - y_k)`,
   `g̃(Y) = ∏_{k=1}^n (Y - q^{-k})`, `g(Y) g̃(Y) = Y^p - 1`, and the reciprocal value formula
   for `g(y_r⁻¹)`;
@@ -24,13 +24,13 @@ This module formalizes Sections 4 and 5 of the paper (**Lemmas 4.1, 4.2, 5.1** a
   evaluations `G D⁻¹ V⁻¹ *ᵥ {1, e_n, e_{n-1}, e_0, e_1}` (`eq:GDV-basis`);
 * First-principles proofs of Vsemirnov's factorizations `E_p = λ V D G⁻¹ 𝒦 G⁻¹ D V` for both
   `p ≡ 3 (mod 4)` (`𝒦 = K`) and `p ≡ 1 (mod 4)` (`𝒦 = K_+`);
-* Cauchy's `q`-binomial theorem and **Lemma 4.2** (unified shifted-vector decomposition of
+* Cauchy's `q`-binomial theorem and **Lemma 3.2** (unified shifted-vector decomposition of
   `E_p⁻¹ u_+`);
-* **Lemma 4.1** (two-point rational kernel `K⁻¹` for `p ≡ 3 (mod 4)`) and **Lemma 5.1**
+* **Lemma 3.1** (two-point rational kernel `K⁻¹` for `p ≡ 3 (mod 4)`) and **Lemma 4.1**
   (rank-`1` augmented symmetric Cauchy kernel `K̃_+⁻¹` and Sherman–Morrison reduction to `K_+⁻¹`
   for `p ≡ 1 (mod 4)`);
-* **Theorems 1.3 & 1.4** (`thm_1_3_mod3`, `thm_1_4_mod1`): complete boundary inverse evaluations
-  of `(Ep ℚ p n)⁻¹` over `ℚ`.
+* **Theorems 1.2 & 1.3** (`thm_1_2_mod3`, `thm_1_3_mod1`) over Mathlib's canonical cyclotomic
+  field `CyclotomicField p ℚ`: complete boundary inverse evaluations of `(Ep ℚ p n)⁻¹` over `ℚ`.
 -/
 
 namespace LegendreDeterminants
@@ -5864,7 +5864,7 @@ lemma KPlusInv_gen_polys {p n : ℕ} [Fact p.Prime] (hpn : p = 2 * n + 1) (hn : 
 
 end CyclotomicToeplitzHelpers
 
-/-! #### Bridge Structures and Theorems 1.3 & 1.4 (`thm_1_3_mod3`, `thm_1_4_mod1`) -/
+/-! #### Bridge Structures and Theorems 1.2 & 1.3 (`thm_1_2_mod3`, `thm_1_3_mod1`) -/
 
 def ToeplitzG1Mod3 {E : Type*} [Field E] (p n : ℕ) [Fact p.Prime] (ζ : E) (etap : ℚ) : Prop :=
   (derivative (gPoly p n ζ)).eval 1 =
@@ -5878,50 +5878,40 @@ def ToeplitzD1RatioMod1 {E : Type*} [Field E] (p n : ℕ) [Fact p.Prime] (ζ : E
   (D1Poly p n ζ).eval 1 =
     ((ap' : E) + (bp' : E) * gaussTau p ζ) * (D1Poly p n ζ).eval (-1)
 
-/-- Classical Vsemirnov / Dirichlet class-number bridge data for `E_p` when `p ≡ 3 (mod 4)`:
-packages a characteristic-`0` splitting field `E` with primitive `p`-th root `ζ`,
-the class-number parity sign `η_p ∈ {±1}`, `g'(1) = -η_p χ(2) τ_p Δ`, and Vsemirnov's
-evaluation `det E_p = 1`. -/
-structure ToeplitzBridgeMod3 (p n : ℕ) [Fact p.Prime] : Type 1 where
+/-- Classical Vsemirnov / Dirichlet class-number arithmetic input for `E_p` when `p ≡ 3 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the class-number
+parity sign `η_p ∈ {±1}`, Dirichlet's evaluation `g'(1) = -η_p χ(2) τ_p Δ` at `ζ_p = cycloZeta p`,
+and Vsemirnov's `det E_p = 1`. -/
+structure ToeplitzBridgeMod3 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 3
-  E : Type
-  instField : Field E
-  instCharZero : CharZero E
-  ζ : E
-  hζ : IsPrimitiveRoot ζ p
   etap : ℚ
   hetap_sq : etap ^ 2 = 1
-  hg1 : @ToeplitzG1Mod3 E instField p n _ ζ etap
+  hg1 : ToeplitzG1Mod3 p n (cycloZeta p) etap
   hdetEp : (Ep ℚ p n).det = 1
 
-/-- Classical Vsemirnov / Dirichlet fundamental-unit bridge data for `E_p` when `p ≡ 1 (mod 4)`:
-packages a characteristic-`0` splitting field `E` with primitive `p`-th root `ζ`,
-the positive rational Pell pair `(a_p', b_p')` (`(a_p')² - p (b_p')² = -1`),
-`g'(1) = τ_p Δ`, the cyclotomic ratio `D_1(1) = (a_p' + b_p' τ_p) D_1(-1)`,
-and Vsemirnov's evaluation `det E_p = -a_p'`. -/
-structure ToeplitzBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type 1 where
+/-- Classical Vsemirnov / Dirichlet fundamental-unit arithmetic input for `E_p` when `p ≡ 1 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the positive
+Pell pair `(a_p', b_p')` (`(a_p')² - p (b_p')² = -1`), the cyclotomic product evaluations
+`g'(1) = τ_p Δ` and `D_1(1) = (a_p' + b_p' τ_p) D_1(-1)` at `ζ_p = cycloZeta p`,
+and Vsemirnov's `det E_p = -a_p'`. -/
+structure ToeplitzBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 1
-  E : Type
-  instField : Field E
-  instCharZero : CharZero E
-  ζ : E
-  hζ : IsPrimitiveRoot ζ p
   ap' : ℚ
   bp' : ℚ
   hap' : 0 < ap'
   hbp' : 0 < bp'
   hpell' : ap' ^ 2 - (p : ℚ) * bp' ^ 2 = -1
-  hg1 : @ToeplitzG1Mod1 E instField p n _ ζ
-  heta' : @ToeplitzD1RatioMod1 E instField p n _ ζ ap' bp'
+  hg1 : ToeplitzG1Mod1 p n (cycloZeta p)
+  heta' : ToeplitzD1RatioMod1 p n (cycloZeta p) ap' bp'
   hdetEp : (Ep ℚ p n).det = -ap'
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.3**: Master Boundary Inverse of `E_p` over `ℚ` for `p ≡ 3 (mod 4)`. -/
-theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
+/-- **Theorem 1.2**: Master Boundary Inverse of `E_p` over `ℚ` for `p ≡ 3 (mod 4)`. -/
+theorem thm_1_2_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Einv := (Ep ℚ p n)⁻¹
     IsUnit (Ep ℚ p n).det ∧
@@ -5943,46 +5933,45 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
     dotProduct (oneVec ℚ n) (Einv *ᵥ uPlusVec ℚ p n) =
       1 - (p : ℚ) * chiK ℚ p 2 * B.etap ∧
     dotProduct (uPlusVec ℚ p n) (Einv *ᵥ uPlusVec ℚ p n) = 0 := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Einv
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
-  have hg1 : (derivative (gPoly p n B.ζ)).eval 1 =
-      -(B.etap : B.E) * chiK B.E p 2 * gaussTau p B.ζ * DeltaVal p n B.ζ := B.hg1
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
+  have hg1 : (derivative (gPoly p n (cycloZeta p))).eval 1 =
+      -(B.etap : (CycloField p)) * chiK (CycloField p) p 2 * gaussTau p (cycloZeta p) * DeltaVal p n (cycloZeta p) := B.hg1
   have hn_odd : ∃ m : ℕ, n = 2 * m + 1 := ⟨n / 2, by omega⟩
-  have hεm1 : (-1 : B.E) ^ n = -1 := by
+  have hεm1 : (-1 : (CycloField p)) ^ n = -1 := by
     rcases hn_odd with ⟨m, rfl⟩
     rw [pow_add, pow_mul, neg_one_sq, one_pow, one_mul, pow_one]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = -(p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = -(p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hεm1, neg_one_mul] at h; exact h
-  have hΔ0 : DeltaVal p n B.ζ ≠ 0 := DeltaVal_ne_zero hpn hn1 hζ
-  have hc2_sq : chiK B.E p 2 * chiK B.E p 2 = 1 := chiK_two_sq B.E p (by omega : 2 < p)
-  have hc2_ne : chiK B.E p 2 ≠ 0 := fun h => by rw [h, mul_zero] at hc2_sq; exact zero_ne_one hc2_sq
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
-  have hp_eq_2n1 : (p : B.E) = 2 * (n : B.E) + 1 := by exact_mod_cast hpn
-  have hdiff_sig : sigmaPos p n B.ζ - sigmaNeg p n B.ζ = gaussTau p B.ζ := by
-    have h := sigmaPos_pm_sigmaNeg (E := B.E) hpn hζ
+  have hΔ0 : DeltaVal p n (cycloZeta p) ≠ 0 := DeltaVal_ne_zero hpn hn1 hζ
+  have hc2_sq : chiK (CycloField p) p 2 * chiK (CycloField p) p 2 = 1 := chiK_two_sq (CycloField p) p (by omega : 2 < p)
+  have hc2_ne : chiK (CycloField p) p 2 ≠ 0 := fun h => by rw [h, mul_zero] at hc2_sq; exact zero_ne_one hc2_sq
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
+  have hp_eq_2n1 : (p : (CycloField p)) = 2 * (n : (CycloField p)) + 1 := by exact_mod_cast hpn
+  have hdiff_sig : sigmaPos p n (cycloZeta p) - sigmaNeg p n (cycloZeta p) = gaussTau p (cycloZeta p) := by
+    have h := sigmaPos_pm_sigmaNeg (E := (CycloField p)) hpn hζ
     rw [hεm1, neg_one_mul, ← sub_eq_add_neg] at h; exact h
-  let KInv := KInvMat (E := B.E) hpn hn1 hp_mod B.ζ
-  have hKInv_mul : KInv * KMat p n B.ζ = 1 := KInvMat_mul_KMat hpn hn1 hp_mod hζ
+  let KInv := KInvMat (E := (CycloField p)) hpn hn1 hp_mod (cycloZeta p)
+  have hKInv_mul : KInv * KMat p n (cycloZeta p) = 1 := KInvMat_mul_KMat hpn hn1 hp_mod hζ
   have hKInv_tr : KInvᵀ = -KInv := KInvMat_transpose hpn hn1 hp_mod hζ
-  have hKInv_skew : ∀ a b : Fin (n + 1) → B.E,
+  have hKInv_skew : ∀ a b : Fin (n + 1) → (CycloField p),
       dotProduct a (KInv *ᵥ b) = -dotProduct b (KInv *ᵥ a) := fun a b => by
     calc
       dotProduct a (KInv *ᵥ b) = dotProduct (KInvᵀ *ᵥ a) b := by
         rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
       _ = -dotProduct b (KInv *ᵥ a) := by
         rw [hKInv_tr, Matrix.neg_mulVec, neg_dotProduct, dotProduct_comm]
-  have hEpE_inv : EpInvE p n B.ζ KInv * (Ep ℚ p n).map (Rat.castHom B.E) = 1 := by
+  have hEpE_inv : EpInvE p n (cycloZeta p) KInv * (Ep ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_Ep_rat]
-    exact Ep_left_inv_of_kernel_inv hpn hn1 hζ (KMat p n B.ζ) KInv
+    exact Ep_left_inv_of_kernel_inv hpn hn1 hζ (KMat p n (cycloZeta p)) KInv
       (GDVInv_Ep_GDVInvT_mod3 hpn hn1 hp_mod hζ) hKInv_mul
-  rcases rat_matrix_inv_transfer (Ep ℚ p n) (EpInvE p n B.ζ KInv) hEpE_inv with
+  rcases rat_matrix_inv_transfer (Ep ℚ p n) (EpInvE p n (cycloZeta p) KInv) hEpE_inv with
     ⟨hEp_unit, hEinv_map⟩
   have hEinv_skew : Einvᵀ = -Einv :=
     skew_inv_transpose_rat hEp_unit (Ep_transpose_mod3 ℚ p n hp_mod)
@@ -5997,120 +5986,120 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
   have c_nn : Einv (Fin.last n) (Fin.last n) = 0 := by
     rw [← single_dotProduct_mulVec_single Einv (Fin.last n) (Fin.last n)]
     exact dotProduct_skew_self_eq_zero hEinv_skew _
-  rcases GDVInv_basis (E := B.E) hpn hn1 hζ with ⟨hb_1, hb_en, _, hb_e0, hb_e1⟩
+  rcases GDVInv_basis (E := (CycloField p)) hpn hn1 hζ with ⟨hb_1, hb_en, _, hb_e0, hb_e1⟩
   rw [hεm1] at hb_e0 hb_e1
-  rcases E1Poly_coeffs (E := B.E) hpn hn1 hζ with ⟨he0_c, he1_c, he2_c⟩
-  rcases RnumPoly_coeffs (E := B.E) hpn hn1 hp_mod hζ with ⟨hr0_c, hr1_c, hr2_c⟩
-  rcases kVec_basis_rels (E := B.E) hpn hn1 hζ with ⟨hv1_k, h1v2_k⟩
-  rcases kRevVec_basis_rels (E := B.E) hpn hn1 hp_mod hζ with ⟨hkRev0_eq, hkRev_comb⟩
-  rcases KInv_gen_polys (E := B.E) hpn hn1 hp_mod hζ with ⟨hP1, hP2, hP3, hP4, hP5⟩
-  rcases cVec_props (E := B.E) hpn hn1 hζ with ⟨hc_1, hc_0, hc_n, _⟩
+  rcases E1Poly_coeffs (E := (CycloField p)) hpn hn1 hζ with ⟨he0_c, he1_c, he2_c⟩
+  rcases RnumPoly_coeffs (E := (CycloField p)) hpn hn1 hp_mod hζ with ⟨hr0_c, hr1_c, hr2_c⟩
+  rcases kVec_basis_rels (E := (CycloField p)) hpn hn1 hζ with ⟨hv1_k, h1v2_k⟩
+  rcases kRevVec_basis_rels (E := (CycloField p)) hpn hn1 hp_mod hζ with ⟨hkRev0_eq, hkRev_comb⟩
+  rcases KInv_gen_polys (E := (CycloField p)) hpn hn1 hp_mod hζ with ⟨hP1, hP2, hP3, hP4, hP5⟩
+  rcases cVec_props (E := (CycloField p)) hpn hn1 hζ with ⟨hc_1, hc_0, hc_n, _⟩
   -- Extract the exact scalar pairings from `hP1..hP5`
   have hlam_inv :
-      (lambdaVal p n B.ζ)⁻¹ =
-        chiK B.E p 2 * (gaussTau p B.ζ * (DeltaVal p n B.ζ) ^ 2)⁻¹ := by
+      (lambdaVal p n (cycloZeta p))⁻¹ =
+        chiK (CycloField p) p 2 * (gaussTau p (cycloZeta p) * (DeltaVal p n (cycloZeta p)) ^ 2)⁻¹ := by
     apply inv_eq_of_mul_eq_one_right
     unfold lambdaVal
     field_simp [hτ0, hΔ0]
     linear_combination hc2_sq
-  have he0_k0 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kVec p n B.ζ 0) =
-      -DeltaVal p n B.ζ := by
+  have he0_k0 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kVec p n (cycloZeta p) 0) =
+      -DeltaVal p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 0) hP1
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_neg, hr0_c] at h
     exact h
-  have he0_k1 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kVec p n B.ζ 1) =
-      DeltaVal p n B.ζ * sigmaNeg p n B.ζ := by
+  have he0_k1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kVec p n (cycloZeta p) 1) =
+      DeltaVal p n (cycloZeta p) * sigmaNeg p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 1) hP1
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_neg, hr1_c] at h
-    change dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kVec p n B.ζ 1) = _ at h
+    change dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kVec p n (cycloZeta p) 1) = _ at h
     linear_combination h
-  have he0_kr0 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kRevVec p n B.ζ 0) = 1 := by
+  have he0_kr0 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kRevVec p n (cycloZeta p) 0) = 1 := by
     have h := congrArg (fun P => P.coeff 0) hP2
     rw [coeff_sum_C_mulVec_transpose, he0_c] at h
     exact h
-  have he0_kr1 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kRevVec p n B.ζ 1) =
-      -sigmaPos p n B.ζ := by
+  have he0_kr1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kRevVec p n (cycloZeta p) 1) =
+      -sigmaPos p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 1) hP2
     rw [coeff_sum_C_mulVec_transpose, he1_c] at h
     exact h
-  have he0_kr2 : 2 * dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ kRevVec p n B.ζ 2) =
-      (sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ := by
+  have he0_kr2 : 2 * dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ kRevVec p n (cycloZeta p) 2) =
+      (sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p) := by
     have h := congrArg (fun P => 2 * P.coeff 2) hP2
     rw [coeff_sum_C_mulVec_transpose, he2_c] at h
     exact h
-  have hk0_k0 : dotProduct (kVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0) = 0 := by
+  have hk0_k0 : dotProduct (kVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0) = 0 := by
     have h := congrArg (fun P => P.coeff 0) hP3
     rw [coeff_sum_C_mulVec_transpose, coeff_X_mul_zero] at h
     exact h
-  have hk0_k1 : dotProduct (kVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) =
-      (DeltaVal p n B.ζ) ^ 2 - 1 := by
+  have hk0_k1 : dotProduct (kVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) =
+      (DeltaVal p n (cycloZeta p)) ^ 2 - 1 := by
     have h := congrArg (fun P => P.coeff 1) hP3
     rw [coeff_sum_C_mulVec_transpose, coeff_X_mul_one,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, hr0_c, he0_c] at h
-    change dotProduct (kVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) = _ at h
+    change dotProduct (kVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) = _ at h
     linear_combination h
-  have hkr0_k0 : dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0) =
-      -DeltaVal p n B.ζ * gaussTau p B.ζ := by
+  have hkr0_k0 : dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0) =
+      -DeltaVal p n (cycloZeta p) * gaussTau p (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 1) hP4
     rw [coeff_X_mul_one, coeff_sum_C_mulVec_transpose,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, he1_c, hr1_c] at h
-    change dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0) = _ at h
+    change dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0) = _ at h
     rw [← hdiff_sig]; linear_combination h
-  have hkr0_k1 : 2 * dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) =
-      DeltaVal p n B.ζ *
-        ((sigmaPos p n B.ζ) ^ 2 - (sigmaNeg p n B.ζ) ^ 2 + 2 * SBarVal p n B.ζ - 1) := by
+  have hkr0_k1 : 2 * dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) =
+      DeltaVal p n (cycloZeta p) *
+        ((sigmaPos p n (cycloZeta p)) ^ 2 - (sigmaNeg p n (cycloZeta p)) ^ 2 + 2 * SBarVal p n (cycloZeta p) - 1) := by
     have h := congrArg (fun P => 2 * P.coeff 2) hP4
     rw [coeff_X_mul_two, coeff_sum_C_mulVec_transpose,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul] at h
-    change 2 * dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) =
-      2 * (DeltaVal p n B.ζ * (E1Poly p n B.ζ).coeff 2 - (RnumPoly p n B.ζ).coeff 2) at h
-    linear_combination h + DeltaVal p n B.ζ * he2_c - hr2_c
-  have hkr0_kr0 : dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kRevVec p n B.ζ 0) = 0 := by
+    change 2 * dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) =
+      2 * (DeltaVal p n (cycloZeta p) * (E1Poly p n (cycloZeta p)).coeff 2 - (RnumPoly p n (cycloZeta p)).coeff 2) at h
+    linear_combination h + DeltaVal p n (cycloZeta p) * he2_c - hr2_c
+  have hkr0_kr0 : dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kRevVec p n (cycloZeta p) 0) = 0 := by
     have h := congrArg (fun P => P.coeff 0) hP5
     rw [coeff_sum_C_mulVec_transpose, coeff_X_mul_zero] at h
     exact h
-  have hkr0_kr1 : dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kRevVec p n B.ζ 1) =
-      1 - (DeltaVal p n B.ζ) ^ 2 := by
+  have hkr0_kr1 : dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kRevVec p n (cycloZeta p) 1) =
+      1 - (DeltaVal p n (cycloZeta p)) ^ 2 := by
     have h := congrArg (fun P => P.coeff 1) hP5
     rw [coeff_sum_C_mulVec_transpose, coeff_X_mul_one,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, he0_c, hr0_c] at h
-    change dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kRevVec p n B.ζ 1) = _ at h
+    change dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kRevVec p n (cycloZeta p) 1) = _ at h
     linear_combination h
-  have hkr0_kr2 : dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kRevVec p n B.ζ 2) =
-      (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ - sigmaPos p n B.ζ := by
+  have hkr0_kr2 : dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kRevVec p n (cycloZeta p) 2) =
+      (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) - sigmaPos p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 2) hP5
     rw [coeff_sum_C_mulVec_transpose, coeff_X_mul_two,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, he1_c, hr1_c] at h
-    change dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kRevVec p n B.ζ 2) = _ at h
+    change dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kRevVec p n (cycloZeta p) 2) = _ at h
     linear_combination h
   -- Rewrite `GDVInv *ᵥ e_0` and `2 • (GDVInv *ᵥ e_1)` in terms of `kRevVec`
-  have hGDV_e0 : GDVInvMat p n B.ζ *ᵥ Pi.single 0 (1 : B.E) =
-      (-DeltaVal p n B.ζ) • kRevVec p n B.ζ 0 := by
+  have hGDV_e0 : GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 (1 : (CycloField p)) =
+      (-DeltaVal p n (cycloZeta p)) • kRevVec p n (cycloZeta p) 0 := by
     rw [hb_e0, hkRev0_eq, smul_smul]; congr 1; ring
-  have hGDV_e1 : (2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) (1 : B.E)) =
-      (-DeltaVal p n B.ζ) •
-        ((2 : B.E) • kRevVec p n B.ζ 2 + (2 * sigmaNeg p n B.ζ) • kRevVec p n B.ζ 1 +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) • kRevVec p n B.ζ 0) := by
+  have hGDV_e1 : (2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) (1 : (CycloField p))) =
+      (-DeltaVal p n (cycloZeta p)) •
+        ((2 : (CycloField p)) • kRevVec p n (cycloZeta p) 2 + (2 * sigmaNeg p n (cycloZeta p)) • kRevVec p n (cycloZeta p) 1 +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) • kRevVec p n (cycloZeta p) 0) := by
     rw [hb_e1, ← hkRev_comb, smul_smul, smul_smul]; congr 1; ring
   have c_1_0 : (Einv *ᵥ oneVec ℚ n) 0 = -B.etap := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map 0 _ ?_
     rw [cast_oneVec_rat, dotProduct_EpInvE_mulVec, hGDV_e0, hb_1,
       Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul,
-      hKInv_skew (kRevVec p n B.ζ 0) (Pi.single 0 1), he0_kr0, hg1]
+      hKInv_skew (kRevVec p n (cycloZeta p) 0) (Pi.single 0 1), he0_kr0, hg1]
     unfold lambdaVal
     push_cast
     field_simp [hc2_ne, hτ0, hΔ0]
   have c_1_1 : (Einv *ᵥ oneVec ℚ n) (finOne hn1) = (n : ℚ) * B.etap := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map (finOne hn1) _ ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [cast_oneVec_rat, dotProduct_EpInvE_mulVec]
     have hpull2 :
-        2 * ((lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1)
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ oneVec B.E n))) =
-        (lambdaVal p n B.ζ)⁻¹ *
-          dotProduct ((2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ oneVec B.E n)) := by
+        2 * ((lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1)
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ oneVec (CycloField p) n))) =
+        (lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct ((2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ oneVec (CycloField p) n)) := by
       rw [smul_dotProduct, smul_eq_mul]; ring
     rw [hpull2, hGDV_e1, hb_1, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
       smul_eq_mul, smul_eq_mul, hKInv_skew _ (Pi.single 0 1),
@@ -6119,11 +6108,11 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
       dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       he0_kr2, he0_kr1, he0_kr0, hg1]
     have hquad :
-        (sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ +
-          2 * sigmaNeg p n B.ζ * (-sigmaPos p n B.ζ) +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) * 1 =
-        -2 * (n : B.E) := by
-      have hsq : (sigmaPos p n B.ζ - sigmaNeg p n B.ζ) ^ 2 = -(p : B.E) := by
+        (sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p) +
+          2 * sigmaNeg p n (cycloZeta p) * (-sigmaPos p n (cycloZeta p)) +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) * 1 =
+        -2 * (n : (CycloField p)) := by
+      have hsq : (sigmaPos p n (cycloZeta p) - sigmaNeg p n (cycloZeta p)) ^ 2 = -(p : (CycloField p)) := by
         rw [hdiff_sig, hτ2]
       linear_combination hsq - hp_eq_2n1
     rw [hquad]
@@ -6142,15 +6131,15 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
     rw [hEinv_skew, Matrix.neg_mulVec, Pi.neg_apply, c_1_1, neg_mul]
   have c_0_1 : Einv 0 (finOne hn1) = -chiK ℚ p 2 := by
     refine rat_inv_entry_eq_of_transfer hEinv_map 0 (finOne hn1) ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [dotProduct_EpInvE_mulVec]
     have hpull2 :
-        2 * ((lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single 0 1)
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))) =
-        (lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single 0 1)
-            (KInv *ᵥ ((2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))) := by
+        2 * ((lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 1)
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))) =
+        (lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 1)
+            (KInv *ᵥ ((2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))) := by
       rw [Matrix.mulVec_smul, dotProduct_smul, smul_eq_mul]; ring
     rw [hpull2, hGDV_e0, hGDV_e1, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
       smul_eq_mul, smul_eq_mul, Matrix.mulVec_add, Matrix.mulVec_add, Matrix.mulVec_smul,
@@ -6158,10 +6147,10 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
       dotProduct_smul, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       hkr0_kr2, hkr0_kr1, hkr0_kr0]
     have hlin :
-        2 * ((DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ - sigmaPos p n B.ζ) +
-          2 * sigmaNeg p n B.ζ * (1 - (DeltaVal p n B.ζ) ^ 2) +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) * 0 =
-        -2 * gaussTau p B.ζ := by
+        2 * ((DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) - sigmaPos p n (cycloZeta p)) +
+          2 * sigmaNeg p n (cycloZeta p) * (1 - (DeltaVal p n (cycloZeta p)) ^ 2) +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) * 0 =
+        -2 * gaussTau p (cycloZeta p) := by
       linear_combination -2 * hdiff_sig
     rw [hlin, hlam_inv]
     push_cast; rw [hchi2_cast]
@@ -6179,43 +6168,43 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
   -- Shifted vector `Einv *ᵥ uPlusVec`
   have c_up_0 : (Einv *ᵥ uPlusVec ℚ p n) 0 = -(n : ℚ) := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map 0 _ ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n B.ζ) KInv hKInv_mul
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n (cycloZeta p)) KInv hKInv_mul
         (GDVInv_mulVec_uPlus_mod3 hpn hn1 hp_mod hζ),
       single_one_dotProduct, hc_0, hGDV_e0, h1v2_k,
       smul_dotProduct, smul_eq_mul, Matrix.mulVec_add, Matrix.mulVec_smul,
       dotProduct_add, dotProduct_smul, smul_eq_mul]
-    have hmu : muVal p n B.ζ * (-DeltaVal p n B.ζ) = -(DeltaVal p n B.ζ)⁻¹ := by
+    have hmu : muVal p n (cycloZeta p) * (-DeltaVal p n (cycloZeta p)) = -(DeltaVal p n (cycloZeta p))⁻¹ := by
       unfold muVal; rw [hεm1]; field_simp [hΔ0]
     have hsum_k :
-        2 * (dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) +
-          sigmaPos p n B.ζ * dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0)) =
-        DeltaVal p n B.ζ * (2 * SBarVal p n B.ζ + 2 * (n : B.E)) := by
+        2 * (dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) +
+          sigmaPos p n (cycloZeta p) * dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0)) =
+        DeltaVal p n (cycloZeta p) * (2 * SBarVal p n (cycloZeta p) + 2 * (n : (CycloField p))) := by
       rw [mul_add, hkr0_k1, hkr0_k0, ← hdiff_sig]
-      have hsq : (sigmaPos p n B.ζ - sigmaNeg p n B.ζ) ^ 2 = -(p : B.E) := by
+      have hsq : (sigmaPos p n (cycloZeta p) - sigmaNeg p n (cycloZeta p)) ^ 2 = -(p : (CycloField p)) := by
         rw [hdiff_sig, hτ2]
-      linear_combination DeltaVal p n B.ζ * (-hsq + hp_eq_2n1)
+      linear_combination DeltaVal p n (cycloZeta p) * (-hsq + hp_eq_2n1)
     calc
-      2 * (SBarVal p n B.ζ +
-          muVal p n B.ζ *
-            (-DeltaVal p n B.ζ *
-              (dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) +
-                sigmaPos p n B.ζ * dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0))))
-          = 2 * SBarVal p n B.ζ +
-              (muVal p n B.ζ * (-DeltaVal p n B.ζ)) *
-                (2 * (dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 1) +
-                  sigmaPos p n B.ζ * dotProduct (kRevVec p n B.ζ 0) (KInv *ᵥ kVec p n B.ζ 0))) := by
+      2 * (SBarVal p n (cycloZeta p) +
+          muVal p n (cycloZeta p) *
+            (-DeltaVal p n (cycloZeta p) *
+              (dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) +
+                sigmaPos p n (cycloZeta p) * dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0))))
+          = 2 * SBarVal p n (cycloZeta p) +
+              (muVal p n (cycloZeta p) * (-DeltaVal p n (cycloZeta p))) *
+                (2 * (dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 1) +
+                  sigmaPos p n (cycloZeta p) * dotProduct (kRevVec p n (cycloZeta p) 0) (KInv *ᵥ kVec p n (cycloZeta p) 0))) := by
             ring
-      _ = 2 * SBarVal p n B.ζ +
-            (-(DeltaVal p n B.ζ)⁻¹) * (DeltaVal p n B.ζ * (2 * SBarVal p n B.ζ + 2 * (n : B.E))) := by
+      _ = 2 * SBarVal p n (cycloZeta p) +
+            (-(DeltaVal p n (cycloZeta p))⁻¹) * (DeltaVal p n (cycloZeta p) * (2 * SBarVal p n (cycloZeta p) + 2 * (n : (CycloField p)))) := by
             rw [hmu, hsum_k]
-      _ = 2 * ((-(n : ℚ) : ℚ) : B.E) := by
+      _ = 2 * ((-(n : ℚ) : ℚ) : (CycloField p)) := by
             push_cast; field_simp [hΔ0]; ring
   have c_up_n : (Einv *ᵥ uPlusVec ℚ p n) (Fin.last n) = -1 := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map (Fin.last n) _ ?_
     rw [cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n B.ζ) KInv hKInv_mul
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n (cycloZeta p)) KInv hKInv_mul
         (GDVInv_mulVec_uPlus_mod3 hpn hn1 hp_mod hζ),
       single_one_dotProduct, hc_n, hb_en, hv1_k, h1v2_k,
       neg_dotProduct, Matrix.mulVec_add, Matrix.mulVec_smul,
@@ -6228,14 +6217,14 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
       1 - (p : ℚ) * chiK ℚ p 2 * B.etap := by
     refine rat_inv_dot_eq_of_transfer hEinv_map _ _ ?_
     rw [cast_oneVec_rat, cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n B.ζ) KInv hKInv_mul
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KMat p n (cycloZeta p)) KInv hKInv_mul
         (GDVInv_mulVec_uPlus_mod3 hpn hn1 hp_mod hζ),
       hc_1, hb_1, h1v2_k, smul_dotProduct, smul_eq_mul,
       Matrix.mulVec_add, Matrix.mulVec_smul, dotProduct_add, dotProduct_smul, smul_eq_mul,
       he0_k1, he0_k0, hg1]
-    have hlin : DeltaVal p n B.ζ * sigmaNeg p n B.ζ + sigmaPos p n B.ζ * (-DeltaVal p n B.ζ) =
-        -DeltaVal p n B.ζ * gaussTau p B.ζ := by
-      linear_combination -DeltaVal p n B.ζ * hdiff_sig
+    have hlin : DeltaVal p n (cycloZeta p) * sigmaNeg p n (cycloZeta p) + sigmaPos p n (cycloZeta p) * (-DeltaVal p n (cycloZeta p)) =
+        -DeltaVal p n (cycloZeta p) * gaussTau p (cycloZeta p) := by
+      linear_combination -DeltaVal p n (cycloZeta p) * hdiff_sig
     rw [hlin]
     unfold muVal
     rw [hεm1]
@@ -6246,8 +6235,8 @@ theorem thm_1_3_mod3 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod3 p n) :
     c_00, c_nn, c_0_1, c_0_n, c_nm1_n, c_up_0, c_up_n, c_1_up, c_up_up⟩
 
 set_option linter.unusedSimpArgs false in
-/-- **Theorem 1.4**: Master Boundary Inverse of `E_p` over `ℚ` for `p ≡ 1 (mod 4)`. -/
-theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
+/-- **Theorem 1.3**: Master Boundary Inverse of `E_p` over `ℚ` for `p ≡ 1 (mod 4)`. -/
+theorem thm_1_3_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
     let hn1 : 1 ≤ n := by have := B.hn; omega
     let Einv := (Ep ℚ p n)⁻¹
     IsUnit (Ep ℚ p n).det ∧
@@ -6271,182 +6260,181 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
     dotProduct (oneVec ℚ n) (Einv *ᵥ uPlusVec ℚ p n) = 1 - (p : ℚ) / B.ap' ∧
     dotProduct (uPlusVec ℚ p n) (Einv *ᵥ uPlusVec ℚ p n) =
       -chiK ℚ p 2 * (p : ℚ) * ((p : ℚ) * B.bp' - 2 * B.ap') / B.ap' := by
-  let : Field B.E := B.instField
-  have : CharZero B.E := B.instCharZero
+  have : CharZero (CycloField p) := inferInstance
   intro hn1 Einv
   have hpn := B.hpn
   have hn := B.hn
   have hp_mod := B.hp_mod
-  have hζ := B.hζ
-  have hg1 : (derivative (gPoly p n B.ζ)).eval 1 = gaussTau p B.ζ * DeltaVal p n B.ζ := B.hg1
-  have heta' : (D1Poly p n B.ζ).eval 1 =
-      ((B.ap' : B.E) + (B.bp' : B.E) * gaussTau p B.ζ) * (D1Poly p n B.ζ).eval (-1) := B.heta'
-  have hap0 : (B.ap' : B.E) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap')
-  have hpellE : (B.ap' : B.E) ^ 2 - (p : B.E) * (B.bp' : B.E) ^ 2 = -1 := by
+  have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
+  have hg1 : (derivative (gPoly p n (cycloZeta p))).eval 1 = gaussTau p (cycloZeta p) * DeltaVal p n (cycloZeta p) := B.hg1
+  have heta' : (D1Poly p n (cycloZeta p)).eval 1 =
+      ((B.ap' : (CycloField p)) + (B.bp' : (CycloField p)) * gaussTau p (cycloZeta p)) * (D1Poly p n (cycloZeta p)).eval (-1) := B.heta'
+  have hap0 : (B.ap' : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap')
+  have hpellE : (B.ap' : (CycloField p)) ^ 2 - (p : (CycloField p)) * (B.bp' : (CycloField p)) ^ 2 = -1 := by
     exact_mod_cast B.hpell'
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩
-  have hε1 : (-1 : B.E) ^ n = 1 := by
+  have hε1 : (-1 : (CycloField p)) ^ n = 1 := by
     rcases hn_even with ⟨m, rfl⟩
     rw [pow_mul, neg_one_sq, one_pow]
-  have hτ0 : gaussTau p B.ζ ≠ 0 := gaussTau_ne_zero hpn hζ
-  have hτ2 : (gaussTau p B.ζ) ^ 2 = (p : B.E) := by
-    have h := gaussTau_sq (E := B.E) hpn hζ
+  have hτ0 : gaussTau p (cycloZeta p) ≠ 0 := gaussTau_ne_zero hpn hζ
+  have hτ2 : (gaussTau p (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
+    have h := gaussTau_sq (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  have hΔ0 : DeltaVal p n B.ζ ≠ 0 := DeltaVal_ne_zero hpn hn1 hζ
-  have hc2_sq : chiK B.E p 2 * chiK B.E p 2 = 1 := chiK_two_sq B.E p (by omega : 2 < p)
-  have hc2_ne : chiK B.E p 2 ≠ 0 := fun h => by rw [h, mul_zero] at hc2_sq; exact zero_ne_one hc2_sq
-  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : B.E) = chiK B.E p 2 := by simp [chiK]
-  have hsum_sig : sigmaPos p n B.ζ + sigmaNeg p n B.ζ = gaussTau p B.ζ := by
-    have h := sigmaPos_pm_sigmaNeg (E := B.E) hpn hζ
+  have hΔ0 : DeltaVal p n (cycloZeta p) ≠ 0 := DeltaVal_ne_zero hpn hn1 hζ
+  have hc2_sq : chiK (CycloField p) p 2 * chiK (CycloField p) p 2 = 1 := chiK_two_sq (CycloField p) p (by omega : 2 < p)
+  have hc2_ne : chiK (CycloField p) p 2 ≠ 0 := fun h => by rw [h, mul_zero] at hc2_sq; exact zero_ne_one hc2_sq
+  have hchi2_cast : ((chiK ℚ p 2 : ℚ) : (CycloField p)) = chiK (CycloField p) p 2 := by simp [chiK]
+  have hsum_sig : sigmaPos p n (cycloZeta p) + sigmaNeg p n (cycloZeta p) = gaussTau p (cycloZeta p) := by
+    have h := sigmaPos_pm_sigmaNeg (E := (CycloField p)) hpn hζ
     rw [hε1, one_mul] at h; exact h
-  let KInv := KPlusInvMat (E := B.E) hpn hn1 hp_mod B.ζ
-  let β : B.E := -(B.bp' : B.E) * gaussTau p B.ζ / (B.ap' : B.E)
+  let KInv := KPlusInvMat (E := (CycloField p)) hpn hn1 hp_mod (cycloZeta p)
+  let β : (CycloField p) := -(B.bp' : (CycloField p)) * gaussTau p (cycloZeta p) / (B.ap' : (CycloField p))
   rcases KPlusInvMat_props hpn hn1 hp_mod hζ hap0 hpellE heta' with
     ⟨hKP_inv, hKP_symm, hKP_00, _, _⟩
-  have hEpE_inv : EpInvE p n B.ζ KInv * (Ep ℚ p n).map (Rat.castHom B.E) = 1 := by
+  have hEpE_inv : EpInvE p n (cycloZeta p) KInv * (Ep ℚ p n).map (Rat.castHom (CycloField p)) = 1 := by
     rw [map_Ep_rat]
-    exact Ep_left_inv_of_kernel_inv hpn hn1 hζ (KPlusMat p n B.ζ) KInv
+    exact Ep_left_inv_of_kernel_inv hpn hn1 hζ (KPlusMat p n (cycloZeta p)) KInv
       (GDVInv_Ep_GDVInvT_mod1 hpn hn1 hp_mod hζ) hKP_inv
-  rcases rat_matrix_inv_transfer (Ep ℚ p n) (EpInvE p n B.ζ KInv) hEpE_inv with
+  rcases rat_matrix_inv_transfer (Ep ℚ p n) (EpInvE p n (cycloZeta p) KInv) hEpE_inv with
     ⟨hEp_unit, hEinv_map⟩
   have hEinv_symm : Einvᵀ = Einv :=
     symm_inv_transpose_rat hEp_unit (Ep_transpose_mod1 ℚ p n hp_mod)
   have c_u : Einv *ᵥ uVec ℚ p n = Pi.single 0 1 := Ep_inv_mulVec_u p n hEp_unit
-  rcases GDVInv_basis (E := B.E) hpn hn1 hζ with ⟨hb_1, hb_en, _, hb_e0, hb_e1⟩
+  rcases GDVInv_basis (E := (CycloField p)) hpn hn1 hζ with ⟨hb_1, hb_en, _, hb_e0, hb_e1⟩
   rw [hε1, one_mul] at hb_e0 hb_e1
-  rcases D1Poly_coeffs (E := B.E) hpn hn1 hζ with ⟨hd0_c, hd1_c, hd2_c⟩
-  rcases Q1Poly_coeffs (E := B.E) hpn hn1 hp_mod hζ with ⟨hq0_c, hq1_c, hq2_c⟩
-  rcases DRevPoly_coeffs (E := B.E) hpn hn1 hζ with ⟨hdr0_c, hdr1_c, _⟩
-  rcases QRevPoly_coeffs (E := B.E) hpn hn1 hζ with ⟨hqr0_c, hqr1_c, hqr2_c⟩
-  rcases bVec_basis_rels (E := B.E) hpn hn1 hζ with ⟨hv1_b, h1v2_b⟩
-  rcases bRevVec_basis_rels (E := B.E) hpn hn1 hζ with ⟨hbRev0_eq, hbRev_comb⟩
+  rcases D1Poly_coeffs (E := (CycloField p)) hpn hn1 hζ with ⟨hd0_c, hd1_c, hd2_c⟩
+  rcases Q1Poly_coeffs (E := (CycloField p)) hpn hn1 hp_mod hζ with ⟨hq0_c, hq1_c, hq2_c⟩
+  rcases DRevPoly_coeffs (E := (CycloField p)) hpn hn1 hζ with ⟨hdr0_c, hdr1_c, _⟩
+  rcases QRevPoly_coeffs (E := (CycloField p)) hpn hn1 hζ with ⟨hqr0_c, hqr1_c, hqr2_c⟩
+  rcases bVec_basis_rels (E := (CycloField p)) hpn hn1 hζ with ⟨hv1_b, h1v2_b⟩
+  rcases bRevVec_basis_rels (E := (CycloField p)) hpn hn1 hζ with ⟨hbRev0_eq, hbRev_comb⟩
   rcases KPlusInv_gen_polys hpn hn1 hp_mod hζ hap0 hpellE heta' with
     ⟨hP1, hP2, hP3, hB11, hP5, hP6⟩
-  rcases cVec_props (E := B.E) hpn hn1 hζ with ⟨hc_1, hc_0, hc_n, _⟩
+  rcases cVec_props (E := (CycloField p)) hpn hn1 hζ with ⟨hc_1, hc_0, hc_n, _⟩
   -- Extract scalar pairings from `hP1..hP6`
   have hlam_inv :
-      (lambdaVal p n B.ζ)⁻¹ =
-        chiK B.E p 2 * (gaussTau p B.ζ * (DeltaVal p n B.ζ) ^ 2)⁻¹ := by
+      (lambdaVal p n (cycloZeta p))⁻¹ =
+        chiK (CycloField p) p 2 * (gaussTau p (cycloZeta p) * (DeltaVal p n (cycloZeta p)) ^ 2)⁻¹ := by
     apply inv_eq_of_mul_eq_one_right
     unfold lambdaVal
     field_simp [hτ0, hΔ0]
     linear_combination hc2_sq
-  have he0_b0 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bVec p n B.ζ 0) =
-      -DeltaVal p n B.ζ / (B.ap' : B.E) := by
+  have he0_b0 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bVec p n (cycloZeta p) 0) =
+      -DeltaVal p n (cycloZeta p) / (B.ap' : (CycloField p)) := by
     have h := congrArg (fun P => P.coeff 0) hP1
     rw [coeff_sum_C_mulVec_transpose, neg_mul, Polynomial.coeff_neg,
       Polynomial.coeff_C_mul, hq0_c] at h
-    change dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bVec p n B.ζ 0) = _ at h
+    change dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bVec p n (cycloZeta p) 0) = _ at h
     rw [h]; field_simp [hap0]
-  have he0_b1 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bVec p n B.ζ 1) =
-      DeltaVal p n B.ζ * sigmaNeg p n B.ζ / (B.ap' : B.E) := by
+  have he0_b1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bVec p n (cycloZeta p) 1) =
+      DeltaVal p n (cycloZeta p) * sigmaNeg p n (cycloZeta p) / (B.ap' : (CycloField p)) := by
     have h := congrArg (fun P => P.coeff 1) hP1
     rw [coeff_sum_C_mulVec_transpose, neg_mul, Polynomial.coeff_neg,
       Polynomial.coeff_C_mul, hq1_c] at h
-    change dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bVec p n B.ζ 1) = _ at h
+    change dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bVec p n (cycloZeta p) 1) = _ at h
     rw [h]; field_simp [hap0]
-  have he0_br0 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 0) =
-      -1 / (B.ap' : B.E) := by
+  have he0_br0 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 0) =
+      -1 / (B.ap' : (CycloField p)) := by
     have h := congrArg (fun P => P.coeff 0) hP2
     rw [coeff_sum_C_mulVec_transpose, neg_mul, Polynomial.coeff_neg,
       Polynomial.coeff_C_mul, hqr0_c, mul_one] at h
-    change dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 0) = _ at h
+    change dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 0) = _ at h
     rw [h]; field_simp [hap0]
-  have he0_br1 : dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 1) =
-      sigmaPos p n B.ζ / (B.ap' : B.E) := by
+  have he0_br1 : dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 1) =
+      sigmaPos p n (cycloZeta p) / (B.ap' : (CycloField p)) := by
     have h := congrArg (fun P => P.coeff 1) hP2
     rw [coeff_sum_C_mulVec_transpose, neg_mul, Polynomial.coeff_neg,
       Polynomial.coeff_C_mul, hqr1_c] at h
-    change dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 1) = _ at h
+    change dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 1) = _ at h
     rw [h]; field_simp [hap0]
-  have he0_br2 : 2 * dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 2) =
-      -((sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ) / (B.ap' : B.E) := by
+  have he0_br2 : 2 * dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 2) =
+      -((sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p)) / (B.ap' : (CycloField p)) := by
     have h := congrArg (fun P => 2 * P.coeff 2) hP2
     rw [coeff_sum_C_mulVec_transpose, neg_mul, Polynomial.coeff_neg,
       Polynomial.coeff_C_mul] at h
-    change 2 * dotProduct (Pi.single 0 (1 : B.E)) (KInv *ᵥ bRevVec p n B.ζ 2) = _ at h
-    have h2 : 2 * (-((B.ap' : B.E)⁻¹ * (QRevPoly p n B.ζ).coeff 2)) =
-        -((B.ap' : B.E)⁻¹ * (2 * (QRevPoly p n B.ζ).coeff 2)) := by ring
+    change 2 * dotProduct (Pi.single 0 (1 : (CycloField p))) (KInv *ᵥ bRevVec p n (cycloZeta p) 2) = _ at h
+    have h2 : 2 * (-((B.ap' : (CycloField p))⁻¹ * (QRevPoly p n (cycloZeta p)).coeff 2)) =
+        -((B.ap' : (CycloField p))⁻¹ * (2 * (QRevPoly p n (cycloZeta p)).coeff 2)) := by ring
     rw [h, h2, hqr2_c]; field_simp [hap0]
-  have hB00 : dotProduct (bVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0) =
-      β * (DeltaVal p n B.ζ) ^ 2 := by
+  have hB00 : dotProduct (bVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0) =
+      β * (DeltaVal p n (cycloZeta p)) ^ 2 := by
     have h := congrArg (fun P => P.coeff 0) hP3
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_add, coeff_X_mul_zero, zero_add,
       Polynomial.coeff_C_mul, hq0_c] at h
-    change dotProduct (bVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0) = _ at h
+    change dotProduct (bVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0) = _ at h
     rw [h]; ring
-  have hB01 : dotProduct (bVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) =
-      1 - (DeltaVal p n B.ζ) ^ 2 - β * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ := by
+  have hB01 : dotProduct (bVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) =
+      1 - (DeltaVal p n (cycloZeta p)) ^ 2 - β * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 1) hP3
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_add, coeff_X_mul_one,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_C_mul,
       hd0_c, hq0_c, hq1_c] at h
-    change dotProduct (bVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) = _ at h
+    change dotProduct (bVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) = _ at h
     rw [h]; ring
-  have hB10 : dotProduct (bVec p n B.ζ 1) (KInv *ᵥ bVec p n B.ζ 0) =
-      dotProduct (bVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) := by
+  have hB10 : dotProduct (bVec p n (cycloZeta p) 1) (KInv *ᵥ bVec p n (cycloZeta p) 0) =
+      dotProduct (bVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) := by
     calc
-      dotProduct (bVec p n B.ζ 1) (KInv *ᵥ bVec p n B.ζ 0)
-          = dotProduct (KInvᵀ *ᵥ bVec p n B.ζ 1) (bVec p n B.ζ 0) := by
+      dotProduct (bVec p n (cycloZeta p) 1) (KInv *ᵥ bVec p n (cycloZeta p) 0)
+          = dotProduct (KInvᵀ *ᵥ bVec p n (cycloZeta p) 1) (bVec p n (cycloZeta p) 0) := by
             rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
       _ = _ := by rw [hKP_symm, dotProduct_comm]
-  have hbr0_b0 : dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0) =
-      DeltaVal p n B.ζ * (gaussTau p B.ζ + β) := by
+  have hbr0_b0 : dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0) =
+      DeltaVal p n (cycloZeta p) * (gaussTau p (cycloZeta p) + β) := by
     have h := congrArg (fun P => P.coeff 1) hP5
     rw [coeff_X_mul_one, coeff_sum_C_mulVec_transpose,
       Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul,
       mul_assoc, Polynomial.coeff_C_mul, coeff_X_mul_one,
       hd1_c, hq1_c, hq0_c] at h
-    change dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0) = _ at h
+    change dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0) = _ at h
     rw [h]
     dsimp only [β]
-    linear_combination DeltaVal p n B.ζ * hsum_sig
-  have hbr0_b1 : 2 * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) =
-      DeltaVal p n B.ζ *
-        ((sigmaPos p n B.ζ) ^ 2 - (sigmaNeg p n B.ζ) ^ 2 + 2 * SBarVal p n B.ζ - 1 -
-          2 * β * sigmaNeg p n B.ζ) := by
+    linear_combination DeltaVal p n (cycloZeta p) * hsum_sig
+  have hbr0_b1 : 2 * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) =
+      DeltaVal p n (cycloZeta p) *
+        ((sigmaPos p n (cycloZeta p)) ^ 2 - (sigmaNeg p n (cycloZeta p)) ^ 2 + 2 * SBarVal p n (cycloZeta p) - 1 -
+          2 * β * sigmaNeg p n (cycloZeta p)) := by
     have h := congrArg (fun P => 2 * P.coeff 2) hP5
     rw [coeff_X_mul_two, coeff_sum_C_mulVec_transpose,
       Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_C_mul,
       mul_assoc, Polynomial.coeff_C_mul, coeff_X_mul_two] at h
-    change 2 * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) =
-      2 * (DeltaVal p n B.ζ * (D1Poly p n B.ζ).coeff 2 - (Q1Poly p n B.ζ).coeff 2 +
-        β * (Q1Poly p n B.ζ).coeff 1) at h
+    change 2 * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) =
+      2 * (DeltaVal p n (cycloZeta p) * (D1Poly p n (cycloZeta p)).coeff 2 - (Q1Poly p n (cycloZeta p)).coeff 2 +
+        β * (Q1Poly p n (cycloZeta p)).coeff 1) at h
     rw [hq1_c] at h
-    linear_combination h + DeltaVal p n B.ζ * hd2_c - hq2_c
-  have hbr0_br0 : dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bRevVec p n B.ζ 0) = β := by
+    linear_combination h + DeltaVal p n (cycloZeta p) * hd2_c - hq2_c
+  have hbr0_br0 : dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bRevVec p n (cycloZeta p) 0) = β := by
     have h := congrArg (fun P => P.coeff 0) hP6
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_add, coeff_X_mul_zero, zero_add,
       Polynomial.coeff_C_mul, hqr0_c, mul_one] at h
     exact h
-  have hbr0_br1 : dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bRevVec p n B.ζ 1) =
-      (DeltaVal p n B.ζ) ^ 2 - 1 - β * sigmaPos p n B.ζ := by
+  have hbr0_br1 : dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bRevVec p n (cycloZeta p) 1) =
+      (DeltaVal p n (cycloZeta p)) ^ 2 - 1 - β * sigmaPos p n (cycloZeta p) := by
     have h := congrArg (fun P => P.coeff 1) hP6
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_add, coeff_X_mul_one,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_C_mul,
       hdr0_c, hqr0_c, hqr1_c] at h
-    change dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bRevVec p n B.ζ 1) = _ at h
+    change dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bRevVec p n (cycloZeta p) 1) = _ at h
     rw [h]; ring
-  have hbr0_br2 : 2 * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bRevVec p n B.ζ 2) =
-      2 * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ + 2 * sigmaPos p n B.ζ +
-        β * ((sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ) := by
+  have hbr0_br2 : 2 * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bRevVec p n (cycloZeta p) 2) =
+      2 * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) + 2 * sigmaPos p n (cycloZeta p) +
+        β * ((sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p)) := by
     have h := congrArg (fun P => 2 * P.coeff 2) hP6
     rw [coeff_sum_C_mulVec_transpose, Polynomial.coeff_add, coeff_X_mul_two,
       Polynomial.coeff_sub, Polynomial.coeff_C_mul, Polynomial.coeff_C_mul] at h
-    change 2 * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bRevVec p n B.ζ 2) =
-      2 * (DeltaVal p n B.ζ * (DRevPoly p n B.ζ).coeff 1 - (QRevPoly p n B.ζ).coeff 1 +
-        β * (QRevPoly p n B.ζ).coeff 2) at h
+    change 2 * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bRevVec p n (cycloZeta p) 2) =
+      2 * (DeltaVal p n (cycloZeta p) * (DRevPoly p n (cycloZeta p)).coeff 1 - (QRevPoly p n (cycloZeta p)).coeff 1 +
+        β * (QRevPoly p n (cycloZeta p)).coeff 2) at h
     rw [hdr1_c, hqr1_c] at h
     linear_combination h + β * hqr2_c
-  have hGDV_e0 : GDVInvMat p n B.ζ *ᵥ Pi.single 0 (1 : B.E) =
-      DeltaVal p n B.ζ • bRevVec p n B.ζ 0 := by
+  have hGDV_e0 : GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 (1 : (CycloField p)) =
+      DeltaVal p n (cycloZeta p) • bRevVec p n (cycloZeta p) 0 := by
     rw [hb_e0, hbRev0_eq, smul_smul]; congr 1; ring
-  have hGDV_e1 : (2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) (1 : B.E)) =
-      DeltaVal p n B.ζ •
-        ((2 : B.E) • bRevVec p n B.ζ 2 - (2 * sigmaNeg p n B.ζ) • bRevVec p n B.ζ 1 +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) • bRevVec p n B.ζ 0) := by
+  have hGDV_e1 : (2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) (1 : (CycloField p))) =
+      DeltaVal p n (cycloZeta p) •
+        ((2 : (CycloField p)) • bRevVec p n (cycloZeta p) 2 - (2 * sigmaNeg p n (cycloZeta p)) • bRevVec p n (cycloZeta p) 1 +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) • bRevVec p n (cycloZeta p) 0) := by
     rw [hb_e1, ← hbRev_comb, smul_smul, smul_smul]; congr 1; ring
-  have hKInv_symm : ∀ a b : Fin (n + 1) → B.E,
+  have hKInv_symm : ∀ a b : Fin (n + 1) → (CycloField p),
       dotProduct a (KInv *ᵥ b) = dotProduct b (KInv *ᵥ a) := fun a b => by
     calc
       dotProduct a (KInv *ᵥ b) = dotProduct (KInvᵀ *ᵥ a) b := by
@@ -6459,9 +6447,9 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
     rw [cast_oneVec_rat, dotProduct_EpInvE_mulVec, hb_1,
       Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul,
       single_dotProduct_mulVec_single KInv 0 0]
-    change (lambdaVal p n B.ζ)⁻¹ *
-      ((derivative (gPoly p n B.ζ)).eval 1 *
-        ((derivative (gPoly p n B.ζ)).eval 1 * KPlusInvMat hpn hn1 hp_mod B.ζ 0 0)) = _
+    change (lambdaVal p n (cycloZeta p))⁻¹ *
+      ((derivative (gPoly p n (cycloZeta p))).eval 1 *
+        ((derivative (gPoly p n (cycloZeta p))).eval 1 * KPlusInvMat hpn hn1 hp_mod (cycloZeta p) 0 0)) = _
     rw [hKP_00, hg1, hlam_inv]
     push_cast; rw [hchi2_cast]
     field_simp [hτ0, hΔ0, hap0]
@@ -6470,7 +6458,7 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
     refine rat_inv_mulVec_apply_of_transfer hEinv_map 0 _ ?_
     rw [cast_oneVec_rat, dotProduct_EpInvE_mulVec, hGDV_e0, hb_1,
       Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct, smul_eq_mul, smul_eq_mul,
-      hKInv_symm (bRevVec p n B.ζ 0) (Pi.single 0 1), he0_br0, hg1, hlam_inv]
+      hKInv_symm (bRevVec p n (cycloZeta p) 0) (Pi.single 0 1), he0_br0, hg1, hlam_inv]
     push_cast; rw [hchi2_cast]
     field_simp [hτ0, hΔ0, hap0]
   have c_1_n : (Einv *ᵥ oneVec ℚ n) (Fin.last n) = -chiK ℚ p 2 / B.ap' := by
@@ -6481,15 +6469,15 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
   have c_1_1 : (Einv *ᵥ oneVec ℚ n) (finOne hn1) =
       -chiK ℚ p 2 * ((p : ℚ) + 1) / (2 * B.ap') := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map (finOne hn1) _ ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [cast_oneVec_rat, dotProduct_EpInvE_mulVec]
     have hpull2 :
-        2 * ((lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1)
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ oneVec B.E n))) =
-        (lambdaVal p n B.ζ)⁻¹ *
-          dotProduct ((2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ oneVec B.E n)) := by
+        2 * ((lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1)
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ oneVec (CycloField p) n))) =
+        (lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct ((2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ oneVec (CycloField p) n)) := by
       rw [smul_dotProduct, smul_eq_mul]; ring
     rw [hpull2, hGDV_e1, hb_1, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
       smul_eq_mul, smul_eq_mul, hKInv_symm _ (Pi.single 0 1),
@@ -6498,11 +6486,11 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
       dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       he0_br2, he0_br1, he0_br0, hg1]
     have hquad :
-        -((sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ) / (B.ap' : B.E) -
-          2 * sigmaNeg p n B.ζ * (sigmaPos p n B.ζ / (B.ap' : B.E)) +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) * (-1 / (B.ap' : B.E)) =
-        -((p : B.E) + 1) / (B.ap' : B.E) := by
-      have hsq : (sigmaPos p n B.ζ + sigmaNeg p n B.ζ) ^ 2 = (p : B.E) := by
+        -((sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p)) / (B.ap' : (CycloField p)) -
+          2 * sigmaNeg p n (cycloZeta p) * (sigmaPos p n (cycloZeta p) / (B.ap' : (CycloField p))) +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) * (-1 / (B.ap' : (CycloField p))) =
+        -((p : (CycloField p)) + 1) / (B.ap' : (CycloField p)) := by
+      have hsq : (sigmaPos p n (cycloZeta p) + sigmaNeg p n (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
         rw [hsum_sig, hτ2]
       field_simp [hap0]
       linear_combination -hsq
@@ -6542,15 +6530,15 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
   have c_0_1 : Einv 0 (finOne hn1) =
       chiK ℚ p 2 * (B.ap' - ((p : ℚ) + 1) / 2 * B.bp') / B.ap' := by
     refine rat_inv_entry_eq_of_transfer hEinv_map 0 (finOne hn1) ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [dotProduct_EpInvE_mulVec]
     have hpull2 :
-        2 * ((lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single 0 1)
-            (KInv *ᵥ (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))) =
-        (lambdaVal p n B.ζ)⁻¹ *
-          dotProduct (GDVInvMat p n B.ζ *ᵥ Pi.single 0 1)
-            (KInv *ᵥ ((2 : B.E) • (GDVInvMat p n B.ζ *ᵥ Pi.single (finOne hn1) 1))) := by
+        2 * ((lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 1)
+            (KInv *ᵥ (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))) =
+        (lambdaVal p n (cycloZeta p))⁻¹ *
+          dotProduct (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single 0 1)
+            (KInv *ᵥ ((2 : (CycloField p)) • (GDVInvMat p n (cycloZeta p) *ᵥ Pi.single (finOne hn1) 1))) := by
       rw [Matrix.mulVec_smul, dotProduct_smul, smul_eq_mul]; ring
     rw [hpull2, hGDV_e0, hGDV_e1, Matrix.mulVec_smul, dotProduct_smul, smul_dotProduct,
       smul_eq_mul, smul_eq_mul, Matrix.mulVec_add, Matrix.mulVec_sub, Matrix.mulVec_smul,
@@ -6558,12 +6546,12 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
       dotProduct_smul, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       hbr0_br2, hbr0_br1, hbr0_br0]
     have hquad :
-        2 * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ + 2 * sigmaPos p n B.ζ +
-          β * ((sigmaPos p n B.ζ) ^ 2 + SBarVal p n B.ζ) -
-          2 * sigmaNeg p n B.ζ * ((DeltaVal p n B.ζ) ^ 2 - 1 - β * sigmaPos p n B.ζ) +
-          (1 - SBarVal p n B.ζ + (sigmaNeg p n B.ζ) ^ 2) * β =
-        2 * gaussTau p B.ζ + β * ((p : B.E) + 1) := by
-      have hsq : (sigmaPos p n B.ζ + sigmaNeg p n B.ζ) ^ 2 = (p : B.E) := by
+        2 * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) + 2 * sigmaPos p n (cycloZeta p) +
+          β * ((sigmaPos p n (cycloZeta p)) ^ 2 + SBarVal p n (cycloZeta p)) -
+          2 * sigmaNeg p n (cycloZeta p) * ((DeltaVal p n (cycloZeta p)) ^ 2 - 1 - β * sigmaPos p n (cycloZeta p)) +
+          (1 - SBarVal p n (cycloZeta p) + (sigmaNeg p n (cycloZeta p)) ^ 2) * β =
+        2 * gaussTau p (cycloZeta p) + β * ((p : (CycloField p)) + 1) := by
+      have hsq : (sigmaPos p n (cycloZeta p) + sigmaNeg p n (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
         rw [hsum_sig, hτ2]
       linear_combination 2 * hsum_sig + β * hsq
     rw [hquad, hlam_inv]
@@ -6580,39 +6568,39 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
   have c_up_0 : (Einv *ᵥ uPlusVec ℚ p n) 0 =
       (((p : ℚ) + 1) / 2 * B.ap' - (p : ℚ) * B.bp') / B.ap' := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map 0 _ ?_
-    apply mul_left_cancel₀ (two_ne_zero (α := B.E))
+    apply mul_left_cancel₀ (two_ne_zero (α := (CycloField p)))
     rw [cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n B.ζ) KInv hKP_inv
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n (cycloZeta p)) KInv hKP_inv
         (GDVInv_mulVec_uPlus_mod1 hpn hn1 hp_mod hζ),
       single_one_dotProduct, hc_0, hGDV_e0, h1v2_b,
       smul_dotProduct, smul_eq_mul, Matrix.mulVec_sub, Matrix.mulVec_smul,
       dotProduct_sub, dotProduct_smul, smul_eq_mul]
-    have hmu : muVal p n B.ζ * DeltaVal p n B.ζ = -(DeltaVal p n B.ζ)⁻¹ := by
+    have hmu : muVal p n (cycloZeta p) * DeltaVal p n (cycloZeta p) = -(DeltaVal p n (cycloZeta p))⁻¹ := by
       unfold muVal; rw [hε1]; field_simp [hΔ0]
     have hsum_b :
-        2 * (dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) -
-          sigmaPos p n B.ζ * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0)) =
-        DeltaVal p n B.ζ * (2 * SBarVal p n B.ζ - (p : B.E) - 1 - 2 * β * gaussTau p B.ζ) := by
+        2 * (dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) -
+          sigmaPos p n (cycloZeta p) * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0)) =
+        DeltaVal p n (cycloZeta p) * (2 * SBarVal p n (cycloZeta p) - (p : (CycloField p)) - 1 - 2 * β * gaussTau p (cycloZeta p)) := by
       rw [mul_sub, hbr0_b1, hbr0_b0, ← hsum_sig]
-      have hsq : (sigmaPos p n B.ζ + sigmaNeg p n B.ζ) ^ 2 = (p : B.E) := by
+      have hsq : (sigmaPos p n (cycloZeta p) + sigmaNeg p n (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
         rw [hsum_sig, hτ2]
-      linear_combination -DeltaVal p n B.ζ * hsq
+      linear_combination -DeltaVal p n (cycloZeta p) * hsq
     calc
-      2 * (SBarVal p n B.ζ +
-          muVal p n B.ζ *
-            (DeltaVal p n B.ζ *
-              (dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) -
-                sigmaPos p n B.ζ * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0))))
-          = 2 * SBarVal p n B.ζ +
-              (muVal p n B.ζ * DeltaVal p n B.ζ) *
-                (2 * (dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 1) -
-                  sigmaPos p n B.ζ * dotProduct (bRevVec p n B.ζ 0) (KInv *ᵥ bVec p n B.ζ 0))) := by
+      2 * (SBarVal p n (cycloZeta p) +
+          muVal p n (cycloZeta p) *
+            (DeltaVal p n (cycloZeta p) *
+              (dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) -
+                sigmaPos p n (cycloZeta p) * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0))))
+          = 2 * SBarVal p n (cycloZeta p) +
+              (muVal p n (cycloZeta p) * DeltaVal p n (cycloZeta p)) *
+                (2 * (dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 1) -
+                  sigmaPos p n (cycloZeta p) * dotProduct (bRevVec p n (cycloZeta p) 0) (KInv *ᵥ bVec p n (cycloZeta p) 0))) := by
             ring
-      _ = 2 * SBarVal p n B.ζ +
-            (-(DeltaVal p n B.ζ)⁻¹) *
-              (DeltaVal p n B.ζ * (2 * SBarVal p n B.ζ - (p : B.E) - 1 - 2 * β * gaussTau p B.ζ)) := by
+      _ = 2 * SBarVal p n (cycloZeta p) +
+            (-(DeltaVal p n (cycloZeta p))⁻¹) *
+              (DeltaVal p n (cycloZeta p) * (2 * SBarVal p n (cycloZeta p) - (p : (CycloField p)) - 1 - 2 * β * gaussTau p (cycloZeta p))) := by
             rw [hmu, hsum_b]
-      _ = 2 * (((((p : ℚ) + 1) / 2 * B.ap' - (p : ℚ) * B.bp') / B.ap' : ℚ) : B.E) := by
+      _ = 2 * (((((p : ℚ) + 1) / 2 * B.ap' - (p : ℚ) * B.bp') / B.ap' : ℚ) : (CycloField p)) := by
             dsimp only [β]
             push_cast
             field_simp [hΔ0, hap0]
@@ -6621,16 +6609,16 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
       (B.ap' - (p : ℚ) * B.bp') / B.ap' := by
     refine rat_inv_mulVec_apply_of_transfer hEinv_map (Fin.last n) _ ?_
     rw [cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n B.ζ) KInv hKP_inv
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n (cycloZeta p)) KInv hKP_inv
         (GDVInv_mulVec_uPlus_mod1 hpn hn1 hp_mod hζ),
       single_one_dotProduct, hc_n, hb_en, hv1_b, h1v2_b,
       Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul,
       hB01, hB00]
     have hlin :
-        1 - (DeltaVal p n B.ζ) ^ 2 - β * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ -
-          sigmaPos p n B.ζ * (β * (DeltaVal p n B.ζ) ^ 2) =
-        1 - (DeltaVal p n B.ζ) ^ 2 - β * (DeltaVal p n B.ζ) ^ 2 * gaussTau p B.ζ := by
-      linear_combination -β * (DeltaVal p n B.ζ) ^ 2 * hsum_sig
+        1 - (DeltaVal p n (cycloZeta p)) ^ 2 - β * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) -
+          sigmaPos p n (cycloZeta p) * (β * (DeltaVal p n (cycloZeta p)) ^ 2) =
+        1 - (DeltaVal p n (cycloZeta p)) ^ 2 - β * (DeltaVal p n (cycloZeta p)) ^ 2 * gaussTau p (cycloZeta p) := by
+      linear_combination -β * (DeltaVal p n (cycloZeta p)) ^ 2 * hsum_sig
     rw [hlin]
     dsimp only [β]
     unfold muVal
@@ -6642,15 +6630,15 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
       1 - (p : ℚ) / B.ap' := by
     refine rat_inv_dot_eq_of_transfer hEinv_map _ _ ?_
     rw [cast_oneVec_rat, cast_uPlusVec_rat,
-      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n B.ζ) KInv hKP_inv
+      dotProduct_EpInvE_uPlus_of_decomp hpn hn1 hζ (KPlusMat p n (cycloZeta p)) KInv hKP_inv
         (GDVInv_mulVec_uPlus_mod1 hpn hn1 hp_mod hζ),
       hc_1, hb_1, h1v2_b, smul_dotProduct, smul_eq_mul,
       Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, dotProduct_smul, smul_eq_mul,
       he0_b1, he0_b0, hg1]
     have hlin :
-        DeltaVal p n B.ζ * sigmaNeg p n B.ζ / (B.ap' : B.E) -
-          sigmaPos p n B.ζ * (-DeltaVal p n B.ζ / (B.ap' : B.E)) =
-        DeltaVal p n B.ζ * gaussTau p B.ζ / (B.ap' : B.E) := by
+        DeltaVal p n (cycloZeta p) * sigmaNeg p n (cycloZeta p) / (B.ap' : (CycloField p)) -
+          sigmaPos p n (cycloZeta p) * (-DeltaVal p n (cycloZeta p) / (B.ap' : (CycloField p))) =
+        DeltaVal p n (cycloZeta p) * gaussTau p (cycloZeta p) / (B.ap' : (CycloField p)) := by
       field_simp [hap0]
       linear_combination hsum_sig
     rw [hlin]
@@ -6668,18 +6656,18 @@ theorem thm_1_4_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
       smul_eq_mul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
       hB11, hB10, hB01, hB00]
     have hquad :
-        2 * sigmaPos p n B.ζ + 2 * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ +
-          β * (DeltaVal p n B.ζ) ^ 2 * (sigmaNeg p n B.ζ) ^ 2 -
-          sigmaPos p n B.ζ *
-            (1 - (DeltaVal p n B.ζ) ^ 2 - β * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ) -
-          (sigmaPos p n B.ζ *
-            (1 - (DeltaVal p n B.ζ) ^ 2 - β * (DeltaVal p n B.ζ) ^ 2 * sigmaNeg p n B.ζ) -
-            sigmaPos p n B.ζ * (sigmaPos p n B.ζ * (β * (DeltaVal p n B.ζ) ^ 2))) =
-        (DeltaVal p n B.ζ) ^ 2 * (2 * gaussTau p B.ζ + β * (p : B.E)) := by
-      have hsq : (sigmaPos p n B.ζ + sigmaNeg p n B.ζ) ^ 2 = (p : B.E) := by
+        2 * sigmaPos p n (cycloZeta p) + 2 * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p) +
+          β * (DeltaVal p n (cycloZeta p)) ^ 2 * (sigmaNeg p n (cycloZeta p)) ^ 2 -
+          sigmaPos p n (cycloZeta p) *
+            (1 - (DeltaVal p n (cycloZeta p)) ^ 2 - β * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p)) -
+          (sigmaPos p n (cycloZeta p) *
+            (1 - (DeltaVal p n (cycloZeta p)) ^ 2 - β * (DeltaVal p n (cycloZeta p)) ^ 2 * sigmaNeg p n (cycloZeta p)) -
+            sigmaPos p n (cycloZeta p) * (sigmaPos p n (cycloZeta p) * (β * (DeltaVal p n (cycloZeta p)) ^ 2))) =
+        (DeltaVal p n (cycloZeta p)) ^ 2 * (2 * gaussTau p (cycloZeta p) + β * (p : (CycloField p))) := by
+      have hsq : (sigmaPos p n (cycloZeta p) + sigmaNeg p n (cycloZeta p)) ^ 2 = (p : (CycloField p)) := by
         rw [hsum_sig, hτ2]
       linear_combination
-        2 * (DeltaVal p n B.ζ) ^ 2 * hsum_sig + β * (DeltaVal p n B.ζ) ^ 2 * hsq
+        2 * (DeltaVal p n (cycloZeta p)) ^ 2 * hsum_sig + β * (DeltaVal p n (cycloZeta p)) ^ 2 * hsq
     rw [hquad]
     dsimp only [β]
     unfold lambdaVal muVal
