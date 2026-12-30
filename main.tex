@@ -221,7 +221,8 @@ In particular, setting $x=y=z=w=0$ when $p\equiv 3\pmod 4$ settles R.~Chapman's 
 \begin{align*}
 &\det\big[\Phi_0^-(j,k)\big]_{1\le j,k\le n}\\
 ={}& \begin{cases}
-a_p'(w-x) + \chi(2)\big(b_p' + (b_p'-1)(y+z) + ((p+1)b_p'-2)(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
+a_p'(w-x) + \chi(2)\big(b_p' + (b_p'-1)(y+z) & \\
+\qquad + ((p+1)b_p'-2)(yz-wx)\big) & \text{if } p\equiv 1\pmod 4,\\
 w + x - \eta_p(y+z) & \text{if } p\equiv 3\pmod 4.
 \end{cases}
 \end{align*}
@@ -356,7 +357,8 @@ Let $p=2n+1>3$ be a prime, and put $v := wx - (y+1)(z+1)$.
 \begin{align*}
 &\det\big[\Phi_0^+(j,k)\big]_{1\le j,k\le n}\\
 ={}& \begin{cases}
-\chi(2) 2^n\big(a_p(w-x) + b_p + (b_p-1)(y+z) - ((p+1)b_p-2)(wx-yz)\big) & \text{if } p\equiv 1\pmod 4,\\
+\chi(2) 2^n\big(a_p(w-x) + b_p + (b_p-1)(y+z) & \\
+\qquad - ((p+1)b_p-2)(wx-yz)\big) & \text{if } p\equiv 1\pmod 4,\\
 -2^n\big(w + x + \eta_p(y + z + 2yz - 2wx)\big) & \text{if } p\equiv 3\pmod 4.
 \end{cases}
 \end{align*}
@@ -585,7 +587,7 @@ q^i - \sum_{k=0}^n q^{-ki}\frac{g(q^{-1})}{(q^{-1}-q^k)g'(q^k)}
 \]
 Factor $Y^p-1 = g(Y)\tilde{g}(Y)$ where $\tilde{g}(Y):=\prod_{k=1}^n(Y-q^{-k})$, so $\frac{1}{(q^{-1}-Y)g(Y)} = \frac{\prod_{k=2}^n(Y-q^{-k})}{1-Y^p}$ and $g'(q^i)=\frac{p q^{-i}}{\tilde{g}(q^i)}$. Set $(q;q)_m := \prod_{t=1}^m(1-q^t)$. Since $0\le i-1 < p$:
 \begin{itemize}
-\item By Cauchy's $q$-binomial identity $\prod_{r=0}^{M-1}(1-q^r Z)=\sum_{j=0}^M(-1)^j q^{j(j-1)/2}\frac{(q;q)_M}{(q;q)_j(q;q)_{M-j}}Z^j$ (immediate from $f(qZ)(1-Z)=(1-q^M Z)f(Z)$) with $M=n-1$ and $Z=q^2 Y$, extracting $[Y^{i-1}]$ from $\prod_{k=2}^n(Y-q^{-k})\allowbreak = (-1)^{n-1}q^{-(n-1)(n+2)/2}\allowbreak \prod_{r=0}^{n-2}(1-q^r(q^2 Y))$ gives
+\item By Cauchy's $q$-binomial identity $\prod_{r=0}^{M-1}(1-q^r Z)=\allowbreak \sum_{j=0}^M(-1)^j q^{j(j-1)/2}\allowbreak \frac{(q;q)_M}{(q;q)_j(q;q)_{M-j}}Z^j$ (immediate from $f(qZ)(1-Z)=(1-q^M Z)f(Z)$) with $M=n-1$ and $Z=q^2 Y$, extracting $[Y^{i-1}]$ from $\prod_{k=2}^n(Y-q^{-k})\allowbreak = (-1)^{n-1}q^{-(n-1)(n+2)/2}\allowbreak \prod_{r=0}^{n-2}(1-q^r(q^2 Y))$ gives
 \[
 [Y^{i-1}]\prod_{k=2}^n(Y-q^{-k}) = (-1)^{n-i} q^{-\frac{(n-i)(n+i+1)}{2}}\frac{(q;q)_{n-1}}{(q;q)_{i-1}(q;q)_{n-i}}.
 \]
