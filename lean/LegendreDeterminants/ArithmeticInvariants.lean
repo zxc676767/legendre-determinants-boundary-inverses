@@ -271,9 +271,9 @@ end MasterMatrices
 section IntegralityAndPositivity
 
 /-- Strict positivity `D_p = p b_p - 2 a_p > 0` (**Theorem 1.6(B)**) for every `p ≥ 5`
-and `(a_p, b_p) ∈ ℚ_{>0}²` satisfying the Pell norm equation `a_p² - p b_p² = -1`. -/
+and `(a_p, b_p) ∈ ℚ × ℚ_{>0}` satisfying the Pell norm equation `a_p² - p b_p² = -1`. -/
 theorem Dp_pos {p : ℚ} {ap bp : ℚ}
-    (hp : 5 ≤ p) (hap : 0 < ap) (hbp : 0 < bp) (hpell : ap ^ 2 - p * bp ^ 2 = -1) :
+    (hp : 5 ≤ p) (hbp : 0 < bp) (hpell : ap ^ 2 - p * bp ^ 2 = -1) :
     0 < p * bp - 2 * ap := by
   have hdiff : (p * bp) ^ 2 - (2 * ap) ^ 2 = p * (p - 4) * bp ^ 2 + 4 := by
     have ha2 : ap ^ 2 = p * bp ^ 2 - 1 := by linarith
@@ -285,7 +285,8 @@ theorem Dp_pos {p : ℚ} {ap bp : ℚ}
     rw [hdiff]
     have hbp2 : 0 ≤ bp ^ 2 := sq_nonneg bp
     nlinarith
-  have hsum_pos : 0 < p * bp + 2 * ap := by nlinarith
+  have hpb_pos : 0 < p * bp := by nlinarith
+  by_contra hle
   nlinarith
 
 /-- Helper lemma: `a² + a` is always even over `ℤ`. -/
@@ -339,7 +340,7 @@ private lemma same_parity_AB_of_pell_mod8_eq_5 {p k A B : ℤ}
 `n_p = (p(p-1) b_p - 2(p-3) a_p - 4) / 4 ∈ ℤ_{>0}` (**Theorem 1.9**). -/
 theorem np_integrality_and_positivity {p A B : ℤ}
     (hp : 5 ≤ p) (hp_mod : p % 4 = 1)
-    (hA : 0 < A) (hB : 0 < B) (hpell4 : A ^ 2 - p * B ^ 2 = -4) :
+    (hB : 0 < B) (hpell4 : A ^ 2 - p * B ^ 2 = -4) :
     ∃ N : ℤ, 1 ≤ N ∧
       (((p : ℚ) * ((p : ℚ) - 1) * ((B : ℚ) / 2) - 2 * ((p : ℚ) - 3) * ((A : ℚ) / 2) - 4) / 4) =
         (N : ℚ) := by
@@ -382,9 +383,8 @@ theorem np_integrality_and_positivity {p A B : ℤ}
       positivity
     have hlhs_pos : 0 < p * (p - 1) * B - 8 := by
       rw [hp_q, hB_b]; nlinarith
-    have hrhs_pos : 0 < 2 * (p - 3) * A := by
-      rw [hp_q]; nlinarith
     have hlt : 2 * (p - 3) * A < p * (p - 1) * B - 8 := by
+      by_contra hge
       nlinarith
     omega
   · have hN_rat : (p : ℚ) * ((p : ℚ) - 1) * (B : ℚ) - 2 * ((p : ℚ) - 3) * (A : ℚ) - 8 =

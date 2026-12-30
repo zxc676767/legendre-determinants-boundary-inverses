@@ -4,6 +4,8 @@ public import LegendreDeterminants.ArithmeticInvariants
 public import LegendreDeterminants.BorderedMinor
 public import LegendreDeterminants.CyclotomicResidues
 public import LegendreDeterminants.ToeplitzKernels
+public import LegendreDeterminants.UnconditionalGaussUnits
+public import LegendreDeterminants.UnconditionalBridges
 public import LegendreDeterminants.MainTheorems
 
 @[expose] public section
@@ -321,3 +323,297 @@ if never used — here every audited declaration depends purely on a subset of
 /-- info: 'LegendreDeterminants.unconditional_p13_ren_sun' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms LegendreDeterminants.unconditional_p13_ren_sun
+
+/-! ## Unconditional Gauss Units, Chapman/Vsemirnov Determinants, and General-Prime Theorems -/
+
+/-- info: 'LegendreDeterminants.kronecker_product_gaussTau' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.kronecker_product_gaussTau
+
+/-- info: 'LegendreDeterminants.classNumNegP_props_mod3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.classNumNegP_props_mod3
+
+/-- info: 'LegendreDeterminants.cycloToComplex_gaussTau_mod1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.cycloToComplex_gaussTau_mod1
+
+/-- info: 'LegendreDeterminants.cycloToComplex_gaussTau_mod3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.cycloToComplex_gaussTau_mod3
+
+/--
+info: 'LegendreDeterminants.F_poly_deriv_eval_one_mod3_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LegendreDeterminants.F_poly_deriv_eval_one_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.toeplitzG1Mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.toeplitzG1Mod3_unconditional
+
+/-- info: 'LegendreDeterminants.toeplitzG1Mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.toeplitzG1Mod1_unconditional
+
+/-- info: 'LegendreDeterminants.epsCyclo_decomp_and_pell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.epsCyclo_decomp_and_pell
+
+/-- info: 'LegendreDeterminants.apCyclo_bpCyclo_props' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.apCyclo_bpCyclo_props
+
+/-- info: 'LegendreDeterminants.apPrimeCyclo_bpPrimeCyclo_props' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.apPrimeCyclo_bpPrimeCyclo_props
+
+/-- info: 'LegendreDeterminants.chapman_det_Hp_mod3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.chapman_det_Hp_mod3
+
+/-- info: 'LegendreDeterminants.chapman_det_Hp_mod1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.chapman_det_Hp_mod1
+
+/-- info: 'LegendreDeterminants.cauchy_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.cauchy_det
+
+/-- info: 'LegendreDeterminants.augmented_symm_cauchy_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.augmented_symm_cauchy_det
+
+/-- info: 'LegendreDeterminants.skew_cauchy_det' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.skew_cauchy_det
+
+/-- info: 'LegendreDeterminants.vsemirnov_det_Ep_mod3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.vsemirnov_det_Ep_mod3
+
+/-- info: 'LegendreDeterminants.vsemirnov_det_Ep_mod1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.vsemirnov_det_Ep_mod1
+
+/-- info: 'LegendreDeterminants.hankelBridgeMod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.hankelBridgeMod3_unconditional
+
+/-- info: 'LegendreDeterminants.toeplitzBridgeMod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.toeplitzBridgeMod3_unconditional
+
+/-- info: 'LegendreDeterminants.hankelBridgeMod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.hankelBridgeMod1_unconditional
+
+/-- info: 'LegendreDeterminants.toeplitzBridgeMod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.toeplitzBridgeMod1_unconditional
+
+/-- info: 'LegendreDeterminants.dpCyclo_integrality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.dpCyclo_integrality
+
+/-- info: 'LegendreDeterminants.npCyclo_integrality_and_positivity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.npCyclo_integrality_and_positivity
+
+/-- info: 'LegendreDeterminants.thm_1_2_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_2_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_3_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_3_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_i_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_i_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_i_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_i_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_ii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_ii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_ii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_ii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_iii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_iii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_iii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_iii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.chapman_2003_conjecture_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.chapman_2003_conjecture_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_iv_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_iv_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_iv_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_iv_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_v_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_v_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_v_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_v_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_vi_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_vi_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_vi_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_vi_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_vii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_vii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_vii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_vii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_viii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_viii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_4_viii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_4_viii_mod3_unconditional
+
+/--
+info: 'LegendreDeterminants.thm_1_5_ren_sun_new_dp_mod1_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+-/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_5_ren_sun_new_dp_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_5_ren_sun_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_5_ren_sun_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_5_ren_sun_mod3_pow_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_5_ren_sun_mod3_pow_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_6A_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_6A_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_6A_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_6A_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_6B_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_6B_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_6B_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_6B_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_i_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_i_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_i_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_i_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_ii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_ii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_ii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_ii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_iii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_iii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_iii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_iii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_iv_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_iv_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_7_iv_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_7_iv_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_i_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_i_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_i_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_i_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_ii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_ii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_ii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_ii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_iii_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_iii_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_iii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_iii_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_iv_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_iv_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_iv_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_iv_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_v_new_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_v_new_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_8_v_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_8_v_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_9_i_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_9_i_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_9_i_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_9_i_mod3_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_9_ii_new_np_mod1_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_9_ii_new_np_mod1_unconditional
+
+/-- info: 'LegendreDeterminants.thm_1_9_ii_mod3_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms LegendreDeterminants.thm_1_9_ii_mod3_unconditional

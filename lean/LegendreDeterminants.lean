@@ -4,5 +4,7 @@ public import LegendreDeterminants.ArithmeticInvariants
 public import LegendreDeterminants.BorderedMinor
 public import LegendreDeterminants.CyclotomicResidues
 public import LegendreDeterminants.ToeplitzKernels
+public import LegendreDeterminants.UnconditionalGaussUnits
+public import LegendreDeterminants.UnconditionalBridges
 public import LegendreDeterminants.MainTheorems
 public import LegendreDeterminants.AxiomAudit

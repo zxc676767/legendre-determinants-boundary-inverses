@@ -4,7 +4,7 @@
 [![Lean 4.37.1 + Mathlib4](https://img.shields.io/badge/Lean-4.37.1%20%2B%20Mathlib4-blue)](lean/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-This repository contains the complete `amsart` LaTeX manuscript, a **Lean 4 + Mathlib4 (`v4.37.1`)** formalization (**14,962 lines**, **505 theorems & lemmas**, **76 `#print axioms` checks**, **0 `sorry`s**, **0 custom axioms**, **0 warnings**) over Mathlib's `Matrix.det`, `legendreSym`, and canonical cyclotomic field `CyclotomicField p ℚ`, a standalone zero-dependency core-Lean algebraic verification file, and an exact 128-bit rational verification suite in Rust for the paper:
+This repository contains the complete `amsart` LaTeX manuscript, a **100% unconditional Lean 4 + Mathlib4 (`v4.37.1`)** formalization (**22,335 lines** across 8 modules plus root import file, **667 proved theorems & lemmas**, **147 `#print axioms` checks**, **0 `sorry`s**, **0 custom axioms**, **0 `native_decide`**, **0 uninstantiated `Bridge` hypotheses**, **0 warnings**) over Mathlib's `Matrix.det`, `legendreSym`, and canonical cyclotomic field `CyclotomicField p ℚ`, a standalone zero-dependency core-Lean algebraic verification file, and an exact 128-bit rational verification suite in Rust for the paper:
 
 > **Boundary Inverses of Toeplitz–Legendre Matrices and Resolutions of Conjectures of Chapman, Sun, and Ren–Sun**
 
@@ -29,19 +29,22 @@ Applying the same bordered-minor reduction to the cyclotomic Vandermonde–Gauss
 
 ---
 
-## Lean 4 + Mathlib4 Formalization Architecture & Hypothesis Specification
+## Lean 4 + Mathlib4 Unconditional Formalization Architecture
 
-All general-prime theorems are formalized over Mathlib's genuine `Matrix.det`, `legendreSym`, and canonical cyclotomic number field `CyclotomicField p ℚ` (`Mathlib.NumberTheory.Cyclotomic.Basic`):
+Every general-prime theorem in the manuscript—including **Robin Chapman's 2004 Theorem** (`chapman_det_Hp_mod3/1`), **Maxim Vsemirnov's 2012 & 2013 "Evil Determinant" Theorems** (`vsemirnov_det_Ep_mod3/1`), **Robin Chapman's 2003 Conjecture** (`chapman_2003_conjecture_unconditional`), **Theorems 1.1–1.9**, **Ren–Sun's Conjecture 1.1 + $d_p \in \mathbb{Z}$**, and **all 40 four-variable `Matrix.det` branches**—is proved **100% unconditionally** for all odd primes $p = 2n + 1 \ge 5$ over Mathlib's `Matrix.det`, `legendreSym`, and `CyclotomicField p ℚ`:
 
-| File / Module | Lines | Formalized Content & Exact Hypothesis Boundary |
+| File / Module | Lines | Unconditionally Formalized Mathematical Content |
 | :--- | ---: | :--- |
-| [`main.tex`](main.tex) | 1,104 | Complete `amsart` LaTeX manuscript (Sections 1–6, Table 1 formalization spec, & bibliography) |
-| [`lean/LegendreDeterminants/ArithmeticInvariants.lean`](lean/LegendreDeterminants/ArithmeticInvariants.lean) | 555 | **Unconditional:** `Matrix` definitions (`Ep`, `Hp`, `HpM1`, `PhiMinus`, `PhiPlus`, `RenSunMatrix`), symmetries, `Dp_pos`, `dp_integrality` ($d_p \in \mathbb{Z}$), `np_integrality_and_positivity` ($n_p \in \mathbb{Z}_{>0}$), `dirichlet_half_interval_sum` |
-| [`lean/LegendreDeterminants/BorderedMinor.lean`](lean/LegendreDeterminants/BorderedMinor.lean) | 1,034 | **Unconditional:** **Theorem 1.1** (`bordered_minor_reduction` for arbitrary dimension $N$ and deletion rank $r$), `bordered_minor_r0`, `bordered_minor_r1`, `bordered_minor_r2`, `cyclic_col_shift_rank3_reduction` |
-| [`lean/LegendreDeterminants/ToeplitzKernels.lean`](lean/LegendreDeterminants/ToeplitzKernels.lean) | 6,443 | **Unconditional over `CyclotomicField p ℚ`:** Vsemirnov's factorizations of `Ep`, **Lemma 3.1** (`KInvMat`), **Lemma 3.2** ($q$-binomial shifted-vector decomposition of $E_p^{-1}\mathbf{u}_+$), **Lemma 4.1** (`KtildeInvMat` & `KPlusInvMat`). **Theorems 1.2 & 1.3** (`thm_1_2_mod3`, `thm_1_3_mod1`) take ONLY the `Type 0` structures `ToeplitzBridgeMod3/1` packaging Vsemirnov's `det E_p` and Dirichlet's cyclotomic evaluations at `cycloZeta p ∈ CyclotomicField p ℚ` |
-| [`lean/LegendreDeterminants/CyclotomicResidues.lean`](lean/LegendreDeterminants/CyclotomicResidues.lean) | 3,986 | **Unconditional over `CyclotomicField p ℚ`:** `gaussTau_sq`, Vandermonde–Gauss decompositions of `Hp`/`HpM1`, residue sums $S_{-1},\dots,S_4$. **Theorem 1.6(A)–(B)** (`thm_1_6A_mod*`, `thm_1_6B_mod*`) take ONLY the `Type 0` structures `HankelBridgeMod3/1` packaging Chapman's `det H_p` and Dirichlet's $F'(1)$ evaluation at `cycloZeta p` |
-| [`lean/LegendreDeterminants/MainTheorems.lean`](lean/LegendreDeterminants/MainTheorems.lean) | 2,613 | All **40 `Matrix.det` branches** of **Theorems 1.4–1.5 & 1.7–1.9** (`thm_1_4_*` .. `thm_1_9_*`, `chapman_2003_conjecture`), **concrete zero-hypothesis `Bridge` inhabitants over `CyclotomicField p ℚ`** at $p \in \{5, 7, 11, 13\}$, and **zero-hypothesis `Matrix.det` polynomial identities** up to $7 \times 7$ four-variable Toeplitz determinants (`d_13 = 61`) |
-| [`lean/LegendreDeterminants/AxiomAudit.lean`](lean/LegendreDeterminants/AxiomAudit.lean) | 323 | Compile-time `#guard_msgs in #print axioms` audit across **76 declarations** verifying exclusive dependence on `[propext, Classical.choice, Quot.sound]` |
+| [`main.tex`](main.tex) | 1,106 | Complete `amsart` LaTeX manuscript (Sections 1–6, Table 1 unconditional formalization spec, & bibliography) |
+| [`lean/LegendreDeterminants.lean`](lean/LegendreDeterminants.lean) | 10 | Root library import aggregating all 8 formalization and audit modules |
+| [`lean/LegendreDeterminants/ArithmeticInvariants.lean`](lean/LegendreDeterminants/ArithmeticInvariants.lean) | 587 | `Matrix` definitions (`Ep`, `Hp`, `HpM1`, `PhiMinus`, `PhiPlus`, `RenSunMatrix`), symmetries, `Dp_pos`, `dp_integrality` ($d_p \in \mathbb{Z}$), `np_integrality_and_positivity` ($n_p \in \mathbb{Z}_{>0}$), `dirichlet_half_interval_sum` |
+| [`lean/LegendreDeterminants/BorderedMinor.lean`](lean/LegendreDeterminants/BorderedMinor.lean) | 1,040 | **Theorem 1.1** (`bordered_minor_reduction` for arbitrary dimension $N$ and deletion rank $r$), `bordered_minor_r0`, `bordered_minor_r1`, `bordered_minor_r2`, `cyclic_col_shift_rank3_reduction` |
+| [`lean/LegendreDeterminants/ToeplitzKernels.lean`](lean/LegendreDeterminants/ToeplitzKernels.lean) | 6,686 | Vsemirnov's factorizations of `Ep`, **Lemma 3.1** (`KInvMat`), **Lemma 3.2** ($q$-binomial shifted-vector decomposition of $E_p^{-1}\mathbf{u}_+$), **Lemma 4.1** (`KtildeInvMat` & `KPlusInvMat`), and **Theorems 1.2 & 1.3** (`thm_1_2_mod3`, `thm_1_3_mod1`) |
+| [`lean/LegendreDeterminants/CyclotomicResidues.lean`](lean/LegendreDeterminants/CyclotomicResidues.lean) | 3,988 | `gaussTau_sq`, Vandermonde–Gauss decompositions of `Hp`/`HpM1`, residue sums $S_{-1},\dots,S_4$ (**Lemmas 6.1 & 6.3**), and **Theorem 1.6(A)–(B)** (`thm_1_6A_mod*`, `thm_1_6B_mod*`) |
+| [`lean/LegendreDeterminants/UnconditionalGaussUnits.lean`](lean/LegendreDeterminants/UnconditionalGaussUnits.lean) | 3,184 | Algebraic `(ZMod p)[X]` proof of Kronecker's cyclotomic product (`kronecker_product_gaussTau`), complex embedding `cycloToComplex : CycloField p →+* ℂ` & Gauss's exact sign (`√p` / `i√p`), `classNumNegP_props_mod3`, **Lemma 6.2** (`F'(1)`), and Galois-invariant cyclotomic Pell units `(apCyclo, bpCyclo)` & `(apPrimeCyclo, bpPrimeCyclo)` |
+| [`lean/LegendreDeterminants/UnconditionalBridges.lean`](lean/LegendreDeterminants/UnconditionalBridges.lean) | 2,939 | Jacobsthal's character sum, **Chapman's 2004 Theorem** (`chapman_det_Hp_mod3/1`), `cauchy_det`, `augmented_symm_cauchy_det`, `skew_cauchy_det`, **Vsemirnov's 2012 & 2013 Theorems** (`vsemirnov_det_Ep_mod3/1`), and general-prime bridge inhabitants `hankelBridgeMod3/1_unconditional`, `toeplitzBridgeMod3/1_unconditional` |
+| [`lean/LegendreDeterminants/MainTheorems.lean`](lean/LegendreDeterminants/MainTheorems.lean) | 3,282 | **Zero-hypothesis general-prime theorems** (`thm_1_2..1_9_*_unconditional`, `chapman_2003_conjecture_unconditional`, `dpCyclo_integrality`, `npCyclo_integrality_and_positivity`) across all **40 `Matrix.det` branches** for all odd primes $p = 2n + 1 \ge 5$, plus concrete evaluations at $p \in \{5, 7, 11, 13\}$ |
+| [`lean/LegendreDeterminants/AxiomAudit.lean`](lean/LegendreDeterminants/AxiomAudit.lean) | 619 | Compile-time `#guard_msgs in #print axioms` audit across **147 declarations** verifying exclusive dependence on `[propext, Classical.choice, Quot.sound]` |
 | [`FormalProofs.lean`](FormalProofs.lean) | 846 | Standalone core-Lean (`v4.37.1`, zero external dependencies) verification of all 40 rational bordered Gram-determinant reductions |
 | [`verify_paper.rs`](verify_paper.rs) | 891 | Exact 128-bit rational verification of all master boundary inverses and all 40 polynomial identities across odd primes $5 \le p \le 37$ |
 
@@ -49,7 +52,7 @@ All general-prime theorems are formalized over Mathlib's genuine `Matrix.det`, `
 
 ## Reproducing the Verifications Locally
 
-### 1. Full Lean 4 + Mathlib4 Formal Verification (including 76-Declaration Kernel Axiom Audit)
+### 1. Full Lean 4 + Mathlib4 Unconditional Formal Verification (including 147-Declaration Kernel Axiom Audit)
 
 Requires [`elan`](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.37.1` from [`lean/lean-toolchain`](lean/lean-toolchain)):
 

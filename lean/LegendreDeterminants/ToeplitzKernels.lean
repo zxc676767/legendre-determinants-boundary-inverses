@@ -5891,18 +5891,19 @@ structure ToeplitzBridgeMod3 (p n : ℕ) [Fact p.Prime] : Type where
   hg1 : ToeplitzG1Mod3 p n (cycloZeta p) etap
   hdetEp : (Ep ℚ p n).det = 1
 
-/-- Classical Vsemirnov / Dirichlet fundamental-unit arithmetic input for `E_p` when `p ≡ 1 (mod 4)`
-over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the positive
-Pell pair `(a_p', b_p')` (`(a_p')² - p (b_p')² = -1`), the cyclotomic product evaluations
-`g'(1) = τ_p Δ` and `D_1(1) = (a_p' + b_p' τ_p) D_1(-1)` at `ζ_p = cycloZeta p`,
-and Vsemirnov's `det E_p = -a_p'`. -/
+/-- Cyclotomic Pell / Vsemirnov arithmetic bridge for `E_p` when `p ≡ 1 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages the Pell pair
+`(a_p', b_p')` (`a_p' ≠ 0`, `0 < b_p'`, `(a_p')² - p (b_p')² = -1`), the cyclotomic product
+evaluations `g'(1) = τ_p Δ` and `D_1(1) = (a_p' + b_p' τ_p) D_1(-1)` at `ζ_p = cycloZeta p`,
+and Vsemirnov's `det E_p = -a_p'`. Unconditionally inhabited for every prime
+`p = 2n + 1 ≡ 1 (mod 4)` (`n ≥ 2`) in `UnconditionalBridges.lean`. -/
 structure ToeplitzBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 1
   ap' : ℚ
   bp' : ℚ
-  hap' : 0 < ap'
+  hap' : ap' ≠ 0
   hbp' : 0 < bp'
   hpell' : ap' ^ 2 - (p : ℚ) * bp' ^ 2 = -1
   hg1 : ToeplitzG1Mod1 p n (cycloZeta p)
@@ -6269,7 +6270,7 @@ theorem thm_1_3_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) :
   have hg1 : (derivative (gPoly p n (cycloZeta p))).eval 1 = gaussTau p (cycloZeta p) * DeltaVal p n (cycloZeta p) := B.hg1
   have heta' : (D1Poly p n (cycloZeta p)).eval 1 =
       ((B.ap' : (CycloField p)) + (B.bp' : (CycloField p)) * gaussTau p (cycloZeta p)) * (D1Poly p n (cycloZeta p)).eval (-1) := B.heta'
-  have hap0 : (B.ap' : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap')
+  have hap0 : (B.ap' : (CycloField p)) ≠ 0 := by exact_mod_cast B.hap'
   have hpellE : (B.ap' : (CycloField p)) ^ 2 - (p : (CycloField p)) * (B.bp' : (CycloField p)) ^ 2 = -1 := by
     exact_mod_cast B.hpell'
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩

@@ -5,6 +5,8 @@ public import LegendreDeterminants.ArithmeticInvariants
 public import LegendreDeterminants.BorderedMinor
 public import LegendreDeterminants.CyclotomicResidues
 public import LegendreDeterminants.ToeplitzKernels
+public import LegendreDeterminants.UnconditionalGaussUnits
+public import LegendreDeterminants.UnconditionalBridges
 
 @[expose] public section
 
@@ -722,7 +724,7 @@ theorem thm_1_7_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
   have huu : dotProduct (uVec ℚ p n) ((Hp ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 0 := by
     rw [hu]; simp [uVec, dotProduct_single]
   rw [phiPlus_0_0_np1_eq, bordered_minor_r0 (Hp ℚ p n) hU, B.hdetHp, h11, h1u, hu1, huu]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   unfold gram0 gram0Scaled det2
   field_simp [hap0]
   ring
@@ -770,7 +772,7 @@ theorem thm_1_7_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   rw [phiPlus_0_0_n_eq, bordered_minor_r1 (Hp ℚ p n) hU, neg_one_pow_add_self, one_mul,
     B.hdetHp, pow2_eq_two_mul hn1, symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1u, hu1, huu, h1n, hun, hnn]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   unfold gram1 gram1Scaled det3 det2
   field_simp [hap0]
@@ -831,7 +833,7 @@ theorem thm_1_7_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (
   rw [phiPlus_0_1_n_eq, bordered_minor_r1 (Hp ℚ p n) hU, neg_one_pow_add_self, one_mul,
     B.hdetHp, symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1u, hu1, huu, h10, hu0, h00]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   unfold gram1 gram1Scaled det3 det2
   field_simp [hap0]
@@ -895,7 +897,7 @@ theorem thm_1_7_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
     B.hdetHp, pow2_eq_two_mul hn1,
     symm_dot_col hHsymm, symm_dot_col hHsymm, symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1u, hu1, huu, h10, h1n, hu0, hun, h00, h0n, hn0, hnn]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   unfold gram2 gram2Scaled det4 det3 det2
   field_simp [hap0]
@@ -973,7 +975,7 @@ theorem thm_1_8_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
     bordered_minor_r1 (Hp ℚ p n) hU, neg_one_pow_add_self, one_mul, B.hdetHp,
     symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1u, hu1, huu, h10, hu0, h00]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   unfold gram1 gram1Scaled det3 det2
   field_simp [hap0]
@@ -1049,7 +1051,7 @@ theorem thm_1_8_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x
   rw [← det_submatrix_revEquiv (PhiPlus p (-1) 1 (n + 1) x y z w),
     phiPlus_m1_1_np1_rev_eq B.hpn, hHS_eq,
     bordered_minor_r0 (Hp ℚ p n) hU, B.hdetHp, h11, h1u, hu1, huu]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   unfold gram0 gram0Scaled det2
   field_simp [hap0]
   ring
@@ -1127,7 +1129,7 @@ theorem thm_1_8_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (
     B.hdetHp, pow2_eq_four_mul B.hn,
     symm_dot_col hHsymm, symm_dot_col hHsymm, symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1u, hu1, huu, h10, h11_row, hu0, hu_one, h00, h01, h10_ent, h11_ent]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1345,7 +1347,7 @@ theorem thm_1_9_i_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) (x 
   rw [← det_submatrix_revEquiv (PhiPlus p 1 0 (n + 1) x y z w),
     phiPlus_1_0_np1_rev_eq B.hpn, hHS_eq,
     bordered_minor_r0 (Hp ℚ p n) hU, B.hdetHp, h11, h1q, hq1, hrq]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   unfold gram0 gram0Scaled det2
   field_simp [hap0]
   ring
@@ -1407,7 +1409,7 @@ theorem thm_1_9_ii_new_np_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 
     B.hdetHp, pow2_eq_two_mul hn1, symm_dot_col hHsymm, symm_dot_col hHsymm,
     h11, h1q, hq1, hrq, h1n, hqn, hnn]
   dsimp only [np, cw]
-  have hap0 : B.ap ≠ 0 := ne_of_gt B.hap
+  have hap0 : B.ap ≠ 0 := B.hap
   rcases pell_pows B.hpell with ⟨ha2, ha3, ha4, ha5, ha6⟩
   unfold gram1 gram1Scaled det3 det2
   field_simp [hap0]
@@ -1478,7 +1480,7 @@ theorem thm_1_4_i_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (
   have huu : dotProduct (uVec ℚ p n) ((Ep ℚ p n)⁻¹ *ᵥ uVec ℚ p n) = 0 := by
     rw [hu]; simp [uVec, dotProduct_single]
   rw [phiMinus_0_0_np1_eq, bordered_minor_r0 (Ep ℚ p n) hU, hdet, h11, h1u, hu1, huu]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   unfold gram0 gram0Scaled det2
   field_simp [hap0]
   ring
@@ -1521,7 +1523,7 @@ theorem thm_1_4_ii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
   rw [phiMinus_0_0_n_eq, bordered_minor_r1 (Ep ℚ p n) hU, neg_one_pow_add_self, one_mul,
     hdet, symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1u, hu1, huu, h1n, hun, hnn]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1586,7 +1588,7 @@ theorem thm_1_4_iii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
       (phiMinus_0_0_nm1_entry p n hn1 x y z w),
     hdet, symm_dot_col hsymm, symm_dot_col hsymm, symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1u, hu1, huu, h10, h1n, hu0, hun, h00, h0n, hn0, hnn]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1664,7 +1666,7 @@ theorem thm_1_4_iv_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
   rw [phiMinus_0_1_n_eq, bordered_minor_r1 (Ep ℚ p n) hU, neg_one_pow_add_self, one_mul,
     hdet, symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1u, hu1, huu, h10, hu0, h00]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1726,7 +1728,7 @@ theorem thm_1_4_v_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) (
     hdet, symm_dot_col hsymm, symm_dot_col hsymm, symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1u, hu1, huu, h10, h1n, hu0, hun, h00, h0n, hn0, hnn]
   dsimp only [ep']
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1804,7 +1806,7 @@ theorem thm_1_4_vi_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n) 
     neg_one_pow_mod1 B.hpn B.hp_mod, one_mul, hdet,
     symm_dot_swap hsymm (oneVec ℚ n) (uPlusVec ℚ p n),
     h11, h1_up, hup_up, h1n, hup_n]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1881,7 +1883,7 @@ theorem thm_1_4_vii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n)
   rw [phiMinus_1_0_n_eq, bordered_minor_r1 (Ep ℚ p n) hU, hsign, one_mul, hdet,
     symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1_uM1, hu_1, hu_uM1, h10, hu0, h1n, huM1_n, hn0]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -1952,7 +1954,7 @@ theorem thm_1_4_viii_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBridgeMod1 p n
   rw [phiMinus_1_1_n_eq, bordered_minor_r1 (Ep ℚ p n) hU, hsign, one_mul, hdet,
     symm_dot_col hsymm, symm_dot_col hsymm,
     h11, h1u, hup_1, hup_u, h10, hup0, h1n, hun, hn0]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -2024,7 +2026,7 @@ theorem thm_1_5_ren_sun_new_dp_mod1 {p n : ℕ} [Fact p.Prime] (B : ToeplitzBrid
     Matrix.mulVec_zero, dotProduct_zero, zero_dotProduct, Pi.zero_apply,
     symm_dot_col hsymm, h11, h11_row, h10, h01]
   dsimp only [dp]
-  have hap0 : B.ap' ≠ 0 := ne_of_gt B.hap'
+  have hap0 : B.ap' ≠ 0 := B.hap'
   have hp2 : 2 < p := by have := B.hpn; have := B.hn; omega
   rcases pell_pows B.hpell' with ⟨ha2, ha3, ha4, ha5, ha6⟩
   rcases sq_one_pows (chiK_two_sq_rat hp2) with ⟨hc2, hc3, hc4⟩
@@ -2742,5 +2744,539 @@ theorem unconditional_p13_ren_sun (x : ℚ) :
   ring
 
 end UnconditionalSmallPrimeVerifications
+
+/-! ## Unconditional General-Prime Theorems (Zero `Bridge` Hypotheses for All Primes `p = 2n + 1 ≥ 5`)
+
+By instantiating `toeplitzBridgeMod3_unconditional`, `toeplitzBridgeMod1_unconditional`,
+`hankelBridgeMod3_unconditional`, and `hankelBridgeMod1_unconditional` from
+`UnconditionalBridges.lean` (built on `UnconditionalGaussUnits.lean`), every master boundary-inverse
+theorem (**Theorems 1.2, 1.3, and 1.6(A)–(B)**), **Robin Chapman's 2003 Conjecture**,
+**C.-K. Ren & Z.-W. Sun's Conjecture 1.1** (together with `d_p ∈ ℤ`), and all **40 four-variable
+determinant branches** of **Theorems 1.4, 1.7, 1.8, and 1.9** (together with `n_p ∈ ℤ_{>0}`)
+hold **unconditionally** for every odd prime `p = 2n + 1 ≥ 5` (`n ≥ 2`) without any `Bridge`
+argument. -/
+
+section UnconditionalGeneralPrimeTheorems
+
+/-- **Unconditional Integrality of `a_p'`, `b_p'`, and Ren–Sun's Constant `d_p ∈ ℤ`**
+for every prime `p = 2n + 1 ≡ 1 (mod 4)` (`n ≥ 2`). -/
+theorem dpCyclo_integrality {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) :
+    (∃ a' : ℤ, apPrimeCyclo p = (a' : ℚ)) ∧
+    (∃ b' : ℤ, bpPrimeCyclo p = (b' : ℚ)) ∧
+    (∃ d : ℤ, (((p : ℚ) + 1) / 2) * apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p = (d : ℚ)) :=
+  (apPrimeCyclo_bpPrimeCyclo_props hpn hn hp1).2.2.2.1
+
+/-- **Unconditional Integrality and Strict Positivity of Sun's Constant `n_p ∈ ℤ_{>0}`**
+for every prime `p = 2n + 1 ≡ 1 (mod 4)` (`n ≥ 2`). -/
+theorem npCyclo_integrality_and_positivity {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) :
+    ∃ N : ℤ, 1 ≤ N ∧
+      (((p : ℚ) * ((p : ℚ) - 1) * bpCyclo p - 2 * ((p : ℚ) - 3) * apCyclo p - 4) / 4) =
+        (N : ℚ) := by
+  rcases (apCyclo_bpCyclo_props hpn hn hp1).1 with ⟨A, B, hap_A, hbp_B, hpell4, hB_pos⟩
+  rw [hap_A, hbp_B]
+  exact np_integrality_and_positivity (p := (p : ℤ)) (A := A) (B := B)
+    (by omega) (by omega) hB_pos hpell4
+
+/-- **Theorem 1.2 (Unconditional)**: Master Boundary Inverse of `E_p` over `ℚ` for every prime
+`p = 2n + 1 ≡ 3 (mod 4)` (`n ≥ 2`). -/
+theorem thm_1_2_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) :
+    let hn1 : 1 ≤ n := by omega
+    let Einv := (Ep ℚ p n)⁻¹
+    IsUnit (Ep ℚ p n).det ∧
+    (Ep ℚ p n).det = 1 ∧
+    Einvᵀ = -Einv ∧
+    Einv *ᵥ uVec ℚ p n = Pi.single 0 1 ∧
+    dotProduct (oneVec ℚ n) (Einv *ᵥ oneVec ℚ n) = 0 ∧
+    (Einv *ᵥ oneVec ℚ n) 0 = -etaP p n ∧
+    (Einv *ᵥ oneVec ℚ n) (finOne hn1) = (n : ℚ) * etaP p n ∧
+    (Einv *ᵥ oneVec ℚ n) (finSubOne hn1) = -(n : ℚ) * etaP p n ∧
+    (Einv *ᵥ oneVec ℚ n) (Fin.last n) = etaP p n ∧
+    Einv 0 0 = 0 ∧
+    Einv (Fin.last n) (Fin.last n) = 0 ∧
+    Einv 0 (finOne hn1) = -chiK ℚ p 2 ∧
+    Einv 0 (Fin.last n) = -chiK ℚ p 2 ∧
+    Einv (finSubOne hn1) (Fin.last n) = -chiK ℚ p 2 ∧
+    (Einv *ᵥ uPlusVec ℚ p n) 0 = -(n : ℚ) ∧
+    (Einv *ᵥ uPlusVec ℚ p n) (Fin.last n) = -1 ∧
+    dotProduct (oneVec ℚ n) (Einv *ᵥ uPlusVec ℚ p n) =
+      1 - (p : ℚ) * chiK ℚ p 2 * etaP p n ∧
+    dotProduct (uPlusVec ℚ p n) (Einv *ᵥ uPlusVec ℚ p n) = 0 :=
+  thm_1_2_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3)
+
+/-- **Theorem 1.3 (Unconditional)**: Master Boundary Inverse of `E_p` over `ℚ` for every prime
+`p = 2n + 1 ≡ 1 (mod 4)` (`n ≥ 2`). -/
+theorem thm_1_3_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) :
+    let hn1 : 1 ≤ n := by omega
+    let Einv := (Ep ℚ p n)⁻¹
+    IsUnit (Ep ℚ p n).det ∧
+    (Ep ℚ p n).det = -apPrimeCyclo p ∧
+    Einvᵀ = Einv ∧
+    Einv *ᵥ uVec ℚ p n = Pi.single 0 1 ∧
+    dotProduct (oneVec ℚ n) (Einv *ᵥ oneVec ℚ n) =
+      -chiK ℚ p 2 * (p : ℚ) * bpPrimeCyclo p / apPrimeCyclo p ∧
+    (Einv *ᵥ oneVec ℚ n) 0 = -chiK ℚ p 2 / apPrimeCyclo p ∧
+    (Einv *ᵥ oneVec ℚ n) (Fin.last n) = -chiK ℚ p 2 / apPrimeCyclo p ∧
+    (Einv *ᵥ oneVec ℚ n) (finOne hn1) =
+      -chiK ℚ p 2 * ((p : ℚ) + 1) / (2 * apPrimeCyclo p) ∧
+    (Einv *ᵥ oneVec ℚ n) (finSubOne hn1) =
+      -chiK ℚ p 2 * ((p : ℚ) + 1) / (2 * apPrimeCyclo p) ∧
+    Einv 0 0 = -chiK ℚ p 2 * bpPrimeCyclo p / apPrimeCyclo p ∧
+    Einv (Fin.last n) (Fin.last n) = -chiK ℚ p 2 * bpPrimeCyclo p / apPrimeCyclo p ∧
+    Einv 0 (Fin.last n) = chiK ℚ p 2 * (apPrimeCyclo p - bpPrimeCyclo p) / apPrimeCyclo p ∧
+    Einv (Fin.last n) 0 = chiK ℚ p 2 * (apPrimeCyclo p - bpPrimeCyclo p) / apPrimeCyclo p ∧
+    Einv 0 (finOne hn1) =
+      chiK ℚ p 2 * (apPrimeCyclo p - ((p : ℚ) + 1) / 2 * bpPrimeCyclo p) / apPrimeCyclo p ∧
+    Einv (finSubOne hn1) (Fin.last n) =
+      chiK ℚ p 2 * (apPrimeCyclo p - ((p : ℚ) + 1) / 2 * bpPrimeCyclo p) / apPrimeCyclo p ∧
+    (Einv *ᵥ uPlusVec ℚ p n) 0 =
+      (((p : ℚ) + 1) / 2 * apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p) / apPrimeCyclo p ∧
+    (Einv *ᵥ uPlusVec ℚ p n) (Fin.last n) =
+      (apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p) / apPrimeCyclo p ∧
+    dotProduct (oneVec ℚ n) (Einv *ᵥ uPlusVec ℚ p n) = 1 - (p : ℚ) / apPrimeCyclo p ∧
+    dotProduct (uPlusVec ℚ p n) (Einv *ᵥ uPlusVec ℚ p n) =
+      -chiK ℚ p 2 * (p : ℚ) * ((p : ℚ) * bpPrimeCyclo p - 2 * apPrimeCyclo p) / apPrimeCyclo p :=
+  thm_1_3_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1)
+
+/-- **Theorem 1.4(i), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.1(ii)`). -/
+theorem thm_1_4_i_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 0 0 (n + 1) x y z w).det =
+      apPrimeCyclo p * (w * x - (y + 1) * (z + 1)) +
+        chiK ℚ p 2 * (p : ℚ) * bpPrimeCyclo p * x :=
+  thm_1_4_i_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(i), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.1(ii)`). -/
+theorem thm_1_4_i_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 0 0 (n + 1) x y z w).det = w * x + (1 + y) * (1 - z) :=
+  thm_1_4_i_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(ii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.2(ii)`). -/
+theorem thm_1_4_ii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 0 0 n x y z w).det =
+      -apPrimeCyclo p * x - chiK ℚ p 2 * bpPrimeCyclo p * (w * x - (y + 1) * (z + 1)) :=
+  thm_1_4_ii_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(ii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.2(ii)`). -/
+theorem thm_1_4_ii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 0 0 n x y z w).det = x :=
+  thm_1_4_ii_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(iii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.3`). -/
+theorem thm_1_4_iii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 0 0 (n - 1) x y z w).det =
+      chiK ℚ p 2 * (2 * apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p) * x +
+        (apPrimeCyclo p - 2 * bpPrimeCyclo p) * ((1 + y) * (1 + z) - w * x) :=
+  thm_1_4_iii_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(iii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.3`). -/
+theorem thm_1_4_iii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 0 0 (n - 1) x y z w).det = w * x + (1 + y) * (1 - z) :=
+  thm_1_4_iii_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Unconditional Resolution of Robin Chapman's 2003 Conjecture** (`Chapman2003`, eq. `(1.5)`):
+for every prime `p = 2n + 1 ≥ 5` (`n ≥ 2`) with `p ≡ 3 (mod 4)`,
+`det [((j - i) / p)]_{0 ≤ i, j < n - 1} = 1`. -/
+theorem chapman_2003_conjecture_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) :
+    (Matrix.of fun (i j : Fin (n - 1)) => chiK ℚ p ((j : ℤ) - (i : ℤ))).det = 1 :=
+  chapman_2003_conjecture (toeplitzBridgeMod3_unconditional hpn hn hp3)
+
+/-- **Theorem 1.4(iv), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.5(ii)`). -/
+theorem thm_1_4_iv_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 0 1 n x y z w).det =
+      apPrimeCyclo p * (w - x) + chiK ℚ p 2 *
+        (bpPrimeCyclo p + (bpPrimeCyclo p - 1) * (y + z) +
+          (((p : ℚ) + 1) * bpPrimeCyclo p - 2) * (y * z - w * x)) :=
+  thm_1_4_iv_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(iv), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.5(ii)`). -/
+theorem thm_1_4_iv_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 0 1 n x y z w).det = w + x - etaP p n * (y + z) :=
+  thm_1_4_iv_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(v), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.6(ii)`). -/
+theorem thm_1_4_v_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    let ep' : ℚ := apPrimeCyclo p - 2 * bpPrimeCyclo p
+    (PhiMinus p 0 1 (n - 1) x y z w).det =
+      ep' + chiK ℚ p 2 * ((2 * apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p) * x - bpPrimeCyclo p * w) +
+        (ep' + 1) * (y + z) + 2 * (bpPrimeCyclo p - 1) * (w * x - y * z) :=
+  thm_1_4_v_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(v), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.6(ii)`). -/
+theorem thm_1_4_v_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 0 1 (n - 1) x y z w).det =
+      1 + (1 - etaP p n * chiK ℚ p 2) * (2 * (w * x - y * z) + y - z) :=
+  thm_1_4_v_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(vi), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.7`). -/
+theorem thm_1_4_vi_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 1 0 (n + 1) x y z w).det =
+      ((p : ℚ) * bpPrimeCyclo p - apPrimeCyclo p) * (w * (1 - x) + (y + 1) * (z + 1)) +
+        (p : ℚ) * (w * x - (y + 1) * z +
+          chiK ℚ p 2 * (bpPrimeCyclo p - apPrimeCyclo p) * ((w + 1) * x - y * z)) :=
+  thm_1_4_vi_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(vi), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.7`). -/
+theorem thm_1_4_vi_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 1 0 (n + 1) x y z w).det =
+      1 - chiK ℚ p 2 * (p : ℚ) * x + w + y + ((p : ℚ) * chiK ℚ p 2 * etaP p n - 1) * z +
+        ((p : ℚ) * chiK ℚ p 2 * (1 + etaP p n) - 1) * (y * z - w * x) :=
+  thm_1_4_vi_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(vii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.8`). -/
+theorem thm_1_4_vii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 1 0 n x y z w).det =
+      ((p : ℚ) * bpPrimeCyclo p - apPrimeCyclo p) * ((w + 1) * x - y * z) +
+        chiK ℚ p 2 * (w * x - (y + 1) * z) +
+        chiK ℚ p 2 * (bpPrimeCyclo p - apPrimeCyclo p) * (w * (1 - x) + (y + 1) * (z + 1)) :=
+  thm_1_4_vii_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(vii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.8`). -/
+theorem thm_1_4_vii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 1 0 n x y z w).det =
+      x - chiK ℚ p 2 * (w + y - z + 1) - etaP p n * z +
+        (1 + etaP p n - chiK ℚ p 2) * (w * x - y * z) :=
+  thm_1_4_vii_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.4(viii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.9`). -/
+theorem thm_1_4_viii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiMinus p 1 1 n x y z w).det =
+      chiK ℚ p 2 * (((p : ℚ) - 1) / 2) * ((y + 1) * z - w * x) +
+        ((p : ℚ) * bpPrimeCyclo p - apPrimeCyclo p) * ((w + 1) * x - y * z) +
+        chiK ℚ p 2 * (bpPrimeCyclo p - apPrimeCyclo p) * (w * (1 - x) + (y + 1) * (z + 1)) :=
+  thm_1_4_viii_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.4(viii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.9`). -/
+theorem thm_1_4_viii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiMinus p 1 1 n x y z w).det =
+      (w + 1) * x - y * z + chiK ℚ p 2 * ((y + 1) * (z - 1) - w * (x + 1)) +
+        etaP p n * (((p : ℚ) + 1) / 2) * (w * x - (y + 1) * z) :=
+  thm_1_4_viii_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.5, `p ≡ 1 (mod 4)` (Unconditional)** (Ren & Sun's Conjecture `1.1`, `arXiv:2507.18589`,
+with exact closed form `d_p = ((p + 1)/2) a_p' - p b_p' ∈ ℤ`). -/
+theorem thm_1_5_ren_sun_new_dp_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x : ℚ) :
+    let dp : ℚ := (((p : ℚ) + 1) / 2) * apPrimeCyclo p - (p : ℚ) * bpPrimeCyclo p
+    (RenSunMatrix p n x).det =
+      chiK ℚ p 2 * (apPrimeCyclo p - (((p : ℚ) + 1) / 2) * bpPrimeCyclo p) + dp * x :=
+  thm_1_5_ren_sun_new_dp_mod1 (toeplitzBridgeMod1_unconditional hpn hn hp1) x
+
+/-- **Theorem 1.5, `p ≡ 3 (mod 4)` (Unconditional, character form)** (Ren & Sun's Conjecture `1.1`). -/
+theorem thm_1_5_ren_sun_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x : ℚ) :
+    (RenSunMatrix p n x).det =
+      -chiK ℚ p 2 + (2 * chiK ℚ p 2 * etaP p n - ((p : ℚ) - 1) / 2) * x :=
+  thm_1_5_ren_sun_mod3 (toeplitzBridgeMod3_unconditional hpn hn hp3) x
+
+/-- **Theorem 1.5, `p ≡ 3 (mod 4)` (Unconditional, `(-1)^((p - 3)/4)` form)** (Ren & Sun's Conjecture `1.1`). -/
+theorem thm_1_5_ren_sun_mod3_pow_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x : ℚ) :
+    (RenSunMatrix p n x).det =
+      (-1 : ℚ) ^ ((p - 3) / 4) + (2 * chiK ℚ p 2 * etaP p n - ((p : ℚ) - 1) / 2) * x :=
+  thm_1_5_ren_sun_mod3_pow (toeplitzBridgeMod3_unconditional hpn hn hp3) x
+
+/-- **Theorem 1.6(A), `p ≡ 1 (mod 4)` (Unconditional)**: Master Boundary Inverse of `H_p`. -/
+theorem thm_1_6A_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) :
+    let hn1 : 1 ≤ n := by omega
+    let Hinv := (Hp ℚ p n)⁻¹
+    let q := Hinv *ᵥ revUVec ℚ p n
+    let θp : ℚ := -bpCyclo p / apCyclo p
+    let s0 : ℚ := -1 / apCyclo p
+    IsUnit (Hp ℚ p n).det ∧
+    Hinv *ᵥ uVec ℚ p n = Pi.single 0 1 ∧
+    dotProduct (oneVec ℚ n) (Hinv *ᵥ oneVec ℚ n) = (p : ℚ) * θp ∧
+    (Hinv *ᵥ oneVec ℚ n) 0 = s0 ∧
+    (Hinv *ᵥ oneVec ℚ n) (finOne hn1) = s0 / 2 ∧
+    (Hinv *ᵥ oneVec ℚ n) (Fin.last n) = s0 ∧
+    Hinv 0 0 = θp ∧
+    Hinv 0 (finOne hn1) = θp / 2 + 1 / 2 ∧
+    Hinv (finOne hn1) 0 = θp / 2 + 1 / 2 ∧
+    Hinv 0 (Fin.last n) = θp ∧
+    Hinv (Fin.last n) 0 = θp ∧
+    Hinv (finOne hn1) (finOne hn1) = θp / 4 + chiK ℚ p 2 / 4 ∧
+    Hinv (finOne hn1) (Fin.last n) = θp / 2 ∧
+    Hinv (Fin.last n) (finOne hn1) = θp / 2 ∧
+    Hinv (Fin.last n) (Fin.last n) = θp + 1 / 2 ∧
+    dotProduct (oneVec ℚ n) q = 1 ∧
+    dotProduct (revUVec ℚ p n) q = -(((p : ℚ) - 2) / 2) ∧
+    q 0 = 1 ∧
+    q (finOne hn1) = -(1 / 2) ∧
+    q (Fin.last n) = 1 / 2 :=
+  thm_1_6A_mod1 (hankelBridgeMod1_unconditional hpn hn hp1)
+
+/-- **Theorem 1.6(A), `p ≡ 3 (mod 4)` (Unconditional)**: Master Boundary Inverse of `H_p`. -/
+theorem thm_1_6A_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) :
+    let hn1 : 1 ≤ n := by omega
+    let Hinv := (Hp ℚ p n)⁻¹
+    let q := Hinv *ᵥ revUVec ℚ p n
+    IsUnit (Hp ℚ p n).det ∧
+    Hinv *ᵥ uVec ℚ p n = Pi.single 0 1 ∧
+    dotProduct (oneVec ℚ n) (Hinv *ᵥ oneVec ℚ n) = 0 ∧
+    (Hinv *ᵥ oneVec ℚ n) 0 = etaP p n ∧
+    (Hinv *ᵥ oneVec ℚ n) (finOne hn1) = etaP p n / 2 ∧
+    (Hinv *ᵥ oneVec ℚ n) (Fin.last n) = -etaP p n ∧
+    Hinv 0 0 = 0 ∧
+    Hinv 0 (finOne hn1) = 1 / 2 ∧
+    Hinv (finOne hn1) 0 = 1 / 2 ∧
+    Hinv 0 (Fin.last n) = 0 ∧
+    Hinv (Fin.last n) 0 = 0 ∧
+    Hinv (finOne hn1) (finOne hn1) = chiK ℚ p 2 / 4 ∧
+    Hinv (finOne hn1) (Fin.last n) = 0 ∧
+    Hinv (Fin.last n) (finOne hn1) = 0 ∧
+    Hinv (Fin.last n) (Fin.last n) = -(1 / 2) ∧
+    dotProduct (oneVec ℚ n) q = -1 ∧
+    dotProduct (revUVec ℚ p n) q = -(((p : ℚ) - 2) / 2) ∧
+    q 0 = 1 ∧
+    q (finOne hn1) = -(1 / 2) ∧
+    q (Fin.last n) = -(1 / 2) :=
+  thm_1_6A_mod3 (hankelBridgeMod3_unconditional hpn hn hp3)
+
+/-- **Theorem 1.6(B), `p ≡ 1 (mod 4)` (Unconditional)**: Master Boundary Inverse of `H_p^{(-1)}`. -/
+theorem thm_1_6B_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) :
+    let hn1 : 1 ≤ n := by omega
+    let Hm1_inv := (HpM1 ℚ p n)⁻¹
+    let Dp : ℚ := (p : ℚ) * bpCyclo p - 2 * apCyclo p
+    0 < Dp ∧
+    IsUnit (HpM1 ℚ p n).det ∧
+    (HpM1 ℚ p n).det = chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) * Dp ∧
+    Hm1_inv *ᵥ uVec ℚ p n = Pi.single (finOne hn1) 1 ∧
+    dotProduct (oneVec ℚ n) (Hm1_inv *ᵥ oneVec ℚ n) = (p : ℚ) * (2 * bpCyclo p - apCyclo p) / Dp ∧
+    (Hm1_inv *ᵥ oneVec ℚ n) (Fin.last n) = -(((p : ℚ) - 4) / (2 * Dp)) ∧
+    Hm1_inv (Fin.last n) (Fin.last n) =
+      (((p : ℚ) - 4 - 2 * chiK ℚ p 2) * apCyclo p -
+        ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * bpCyclo p) / (4 * Dp) :=
+  thm_1_6B_mod1 (hankelBridgeMod1_unconditional hpn hn hp1)
+
+/-- **Theorem 1.6(B), `p ≡ 3 (mod 4)` (Unconditional)**: Master Boundary Inverse of `H_p^{(-1)}`. -/
+theorem thm_1_6B_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) :
+    let hn1 : 1 ≤ n := by omega
+    let Hm1_inv := (HpM1 ℚ p n)⁻¹
+    IsUnit (HpM1 ℚ p n).det ∧
+    (HpM1 ℚ p n).det = (2 : ℚ) ^ n ∧
+    Hm1_inv *ᵥ uVec ℚ p n = Pi.single (finOne hn1) 1 ∧
+    dotProduct (oneVec ℚ n) (Hm1_inv *ᵥ oneVec ℚ n) = (p : ℚ) / 2 ∧
+    (Hm1_inv *ᵥ oneVec ℚ n) (Fin.last n) = etaP p n * ((p : ℚ) - 4) / 4 ∧
+    Hm1_inv (Fin.last n) (Fin.last n) = ((p : ℚ) - 4 - 2 * chiK ℚ p 2) / 8 :=
+  thm_1_6B_mod3 (hankelBridgeMod3_unconditional hpn hn hp3)
+
+/-- **Theorem 1.7(i), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.1(i)`). -/
+theorem thm_1_7_i_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p 0 0 (n + 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ n *
+        ((p : ℚ) * bpCyclo p * x + apCyclo p * (w * x - (y + 1) * (z + 1))) :=
+  thm_1_7_i_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.7(i), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.1(i)`). -/
+theorem thm_1_7_i_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 0 0 (n + 1) x y z w).det =
+      (2 : ℚ) ^ n * ((y + 1) * (z + 1) - w * x) :=
+  thm_1_7_i_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.7(ii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.2(i)`). -/
+theorem thm_1_7_ii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p 0 0 n x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
+        (((p : ℚ) * bpCyclo p - 2 * apCyclo p) * x +
+          (apCyclo p - 2 * bpCyclo p) * (w * x - (y + 1) * (z + 1))) :=
+  thm_1_7_ii_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.7(ii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.2(i)`). -/
+theorem thm_1_7_ii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 0 0 n x y z w).det =
+      (2 : ℚ) ^ (n - 1) * ((w * x - (y + 1) * (z + 1)) - 2 * x) :=
+  thm_1_7_ii_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.7(iii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.5(i)`). -/
+theorem thm_1_7_iii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p 0 1 n x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ n *
+        (apCyclo p * (w - x) + bpCyclo p + (bpCyclo p - 1) * (y + z) -
+          (((p : ℚ) + 1) * bpCyclo p - 2) * (w * x - y * z)) :=
+  thm_1_7_iii_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.7(iii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.5(i)`). -/
+theorem thm_1_7_iii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 0 1 n x y z w).det =
+      -(2 : ℚ) ^ n * (w + x + etaP p n * (y + z + 2 * y * z - 2 * w * x)) :=
+  thm_1_7_iii_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.7(iv), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `3.6(i)`). -/
+theorem thm_1_7_iv_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p 0 1 (n - 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
+        (bpCyclo p - apCyclo p * x + (apCyclo p - 2 * bpCyclo p) * w +
+          (bpCyclo p - 1) * (y + z) +
+          (((p : ℚ) + 1) * bpCyclo p - 2 * (apCyclo p + 1)) * (y * z - w * x)) :=
+  thm_1_7_iv_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.7(iv), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `3.6(i)`). -/
+theorem thm_1_7_iv_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 0 1 (n - 1) x y z w).det =
+      (2 : ℚ) ^ (n - 1) *
+        (w + x + 2 * (w * x - y * z) + etaP p n * (y + z + 2 * y * z - 2 * w * x)) :=
+  thm_1_7_iv_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.8(i), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.1(i)`). -/
+theorem thm_1_8_i_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 n x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ n *
+        ((y * z - (w + 1) * x) * apCyclo p + (w * (1 - x) + (y + 1) * (z + 1)) * bpCyclo p) :=
+  thm_1_8_i_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.8(i), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.1(i)`). -/
+theorem thm_1_8_i_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 n x y z w).det =
+      (2 : ℚ) ^ n * (y * z - (w + 1) * x) :=
+  thm_1_8_i_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.8(ii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.1(ii)`). -/
+theorem thm_1_8_ii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 (n + 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ n *
+        ((p : ℚ) * bpCyclo p * ((w + 1) * x - y * z) +
+          apCyclo p * (w * (x - 1) - (y + 1) * (z + 1))) :=
+  thm_1_8_ii_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.8(ii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.1(ii)`). -/
+theorem thm_1_8_ii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 (n + 1) x y z w).det =
+      (2 : ℚ) ^ n * (w * (1 - x) + (y + 1) * (z + 1)) :=
+  thm_1_8_ii_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.8(iii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.2`). -/
+theorem thm_1_8_iii_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 (n - 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ (n - 2) *
+        (((2 - chiK ℚ p 2) * apCyclo p - (p : ℚ) * bpCyclo p) * x +
+          (apCyclo p + (chiK ℚ p 2 - 2) * bpCyclo p) * (w + y + z + 1) +
+          (((p : ℚ) - 1) * bpCyclo p + (chiK ℚ p 2 - 1) * (apCyclo p + bpCyclo p)) *
+            (y * z - w * x)) :=
+  thm_1_8_iii_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.8(iii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.2`). -/
+theorem thm_1_8_iii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p (-1) 1 (n - 1) x y z w).det =
+      (2 : ℚ) ^ (n - 2) *
+        ((chiK ℚ p 2 - 2) * x - (w + y + z + 1) + (1 - chiK ℚ p 2) * (y * z - w * x)) :=
+  thm_1_8_iii_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.8(iv), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.3`). -/
+theorem thm_1_8_iv_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p (-1) 0 (n + 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
+        (((p : ℚ) * bpCyclo p - 2 * apCyclo p) * (w + y + z + 1) +
+          (2 * bpCyclo p - apCyclo p) * (p : ℚ) * x +
+          (((p : ℚ) - 2) * apCyclo p - (p : ℚ) * bpCyclo p) * (y * z - w * x)) :=
+  thm_1_8_iv_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.8(iv), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.3`). -/
+theorem thm_1_8_iv_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p (-1) 0 (n + 1) x y z w).det =
+      (2 : ℚ) ^ (n - 1) *
+        (2 * w * (1 - x) + 2 * (y + 1) * (z + 1) + (p : ℚ) * ((w + 1) * x - y * z)) :=
+  thm_1_8_iv_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.8(v), `p ≡ 1 (mod 4)` (Unconditional)** (eq. `(1.31)`, closed-form counterpart
+to Sun's Conjecture `4.4`). -/
+theorem thm_1_8_v_new_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    let αp : ℚ := ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * apCyclo p -
+      (p : ℚ) * ((p : ℚ) - 4 - 2 * chiK ℚ p 2) * bpCyclo p
+    let βp : ℚ := ((p : ℚ) - 4 - 2 * chiK ℚ p 2) * apCyclo p -
+      ((2 - chiK ℚ p 2) * (p : ℚ) - 8) * bpCyclo p
+    (PhiPlus p (-1) 0 n x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ ((n : ℤ) - 3) *
+        (αp * x + βp * (w + y + z + 1) + (βp - αp) * (y * z - w * x)) :=
+  thm_1_8_v_new_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.8(v), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.4`). -/
+theorem thm_1_8_v_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p (-1) 0 n x y z w).det =
+      (2 : ℚ) ^ (n - 2) *
+        ((((p : ℚ) / 2) * (2 - chiK ℚ p 2) - 4) * x +
+          ((p : ℚ) / 2 - 2 - chiK ℚ p 2) * (w + y + z + 1) +
+          (((p : ℚ) / 2) * (chiK ℚ p 2 - 1) + 2 - chiK ℚ p 2) * (y * z - w * x)) :=
+  thm_1_8_v_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.9(i), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.5`). -/
+theorem thm_1_9_i_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    (PhiPlus p 1 0 (n + 1) x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ n *
+        ((p : ℚ) * bpCyclo p * (x + (((p : ℚ) - 2) / 2) * (y * z - w * x)) +
+          apCyclo p * (w * (x + ((p : ℚ) - 2) / 2) - (y + 1) * (z + 1))) :=
+  thm_1_9_i_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.9(i), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.5`). -/
+theorem thm_1_9_i_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 1 0 (n + 1) x y z w).det =
+      (2 : ℚ) ^ n * (w * (((p : ℚ) - 2) / 2 - x) + (y + 1) * (z + 1)) :=
+  thm_1_9_i_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+/-- **Theorem 1.9(ii), `p ≡ 1 (mod 4)` (Unconditional)** (Sun's Conjecture `4.6(i)` + exact closed
+form of `n_p ∈ ℤ_{>0}` and `4`-variable generalization). -/
+theorem thm_1_9_ii_new_np_mod1_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp1 : p % 4 = 1) (x y z w : ℚ) :
+    let np : ℚ := ((p : ℚ) * ((p : ℚ) - 1) * bpCyclo p - 2 * ((p : ℚ) - 3) * apCyclo p - 4) / 4
+    let cw : ℚ := (((p : ℚ) - 1) * apCyclo p - 2 * ((p : ℚ) - 2) * bpCyclo p) / 2
+    (PhiPlus p 1 1 n x y z w).det =
+      chiK ℚ p 2 * (2 : ℚ) ^ (n - 1) *
+        (((p : ℚ) * bpCyclo p - 2 * apCyclo p) * x + cw * w +
+          2 * (np + bpCyclo p - apCyclo p) * (y * z - w * x) +
+          (2 * bpCyclo p - apCyclo p - 1) * (y + z + 1) + 1) :=
+  thm_1_9_ii_new_np_mod1 (hankelBridgeMod1_unconditional hpn hn hp1) x y z w
+
+/-- **Theorem 1.9(ii), `p ≡ 3 (mod 4)` (Unconditional)** (Sun's Conjecture `4.6(ii)`). -/
+theorem thm_1_9_ii_mod3_unconditional {p n : ℕ} [Fact p.Prime]
+    (hpn : p = 2 * n + 1) (hn : 2 ≤ n) (hp3 : p % 4 = 3) (x y z w : ℚ) :
+    (PhiPlus p 1 1 n x y z w).det =
+      (2 : ℚ) ^ (n - 1) *
+        ((1 - etaP p n) * (y + z + 2 * (y * z - w * x)) +
+          ((p : ℚ) - 3) * (y * z - w * x + w / 2) - 2 * x + 1) :=
+  thm_1_9_ii_mod3 (hankelBridgeMod3_unconditional hpn hn hp3) x y z w
+
+end UnconditionalGeneralPrimeTheorems
 
 end LegendreDeterminants

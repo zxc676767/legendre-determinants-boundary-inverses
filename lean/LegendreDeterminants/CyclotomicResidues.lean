@@ -3045,17 +3045,19 @@ lemma cycloZeta_isPrimitiveRoot (p : ℕ) [Fact p.Prime] :
   ((CyclotomicField.isCyclotomicExtension p ℚ).exists_isPrimitiveRoot
     (Set.mem_singleton p) (Fact.out : p.Prime).ne_zero).choose_spec
 
-/-- Classical Dirichlet class-number / Chapman arithmetic input for `H_p` when `p ≡ 1 (mod 4)`
-over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages ONLY the positive
-Pell pair `(a_p, b_p)` (`a_p² - p b_p² = -1`), Dirichlet's derivative evaluation
-`F'(1) = τ_p (b_p τ_p - a_p)` at `ζ_p = cycloZeta p`, and Chapman's `det H_p = -χ(2) 2^n a_p`. -/
+/-- Cyclotomic Pell / Chapman arithmetic bridge for `H_p` when `p ≡ 1 (mod 4)`
+over Mathlib's canonical cyclotomic field `CyclotomicField p ℚ`: packages the Pell pair
+`(a_p, b_p)` (`a_p ≠ 0`, `0 < b_p`, `a_p² - p b_p² = -1`), the derivative evaluation
+`F'(1) = τ_p (b_p τ_p - a_p)` at `ζ_p = cycloZeta p`, and Chapman's `det H_p = -χ(2) 2^n a_p`.
+Unconditionally inhabited for every prime `p = 2n + 1 ≡ 1 (mod 4)` (`n ≥ 2`) in
+`UnconditionalBridges.lean`. -/
 structure HankelBridgeMod1 (p n : ℕ) [Fact p.Prime] : Type where
   hpn : p = 2 * n + 1
   hn : 2 ≤ n
   hp_mod : p % 4 = 1
   ap : ℚ
   bp : ℚ
-  hap : 0 < ap
+  hap : ap ≠ 0
   hbp : 0 < bp
   hpell : ap ^ 2 - (p : ℚ) * bp ^ 2 = -1
   hFp1 : (derivative (F_poly p n (cycloZeta p))).eval 1 =
@@ -3112,7 +3114,7 @@ theorem thm_1_6A_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have hp_mod := B.hp_mod
   have hζ : IsPrimitiveRoot (cycloZeta p) p := cycloZeta_isPrimitiveRoot p
   have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
+  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast B.hap
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩
   have hε1 : (-1 : (CycloField p)) ^ n = 1 := by
     rcases hn_even with ⟨m, rfl⟩
@@ -3398,13 +3400,13 @@ theorem thm_1_6B_mod1 {p n : ℕ} [Fact p.Prime] (B : HankelBridgeMod1 p n) :
   have hp5_rat : (5 : ℚ) ≤ (p : ℚ) := by
     have : 5 ≤ p := by omega
     exact_mod_cast this
-  have hDp_pos : 0 < Dp := Dp_pos hp5_rat B.hap B.hbp B.hpell
+  have hDp_pos : 0 < Dp := Dp_pos hp5_rat B.hbp B.hpell
   have hDpE_ne : (Dp : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt hDp_pos)
   have hDpE_eq : (Dp : (CycloField p)) = (p : (CycloField p)) * (B.bp : (CycloField p)) - 2 * (B.ap : (CycloField p)) := by
     change (((p : ℚ) * B.bp - 2 * B.ap : ℚ) : (CycloField p)) = _
     push_cast; ring
   have hp0 : (p : (CycloField p)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
-  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast (ne_of_gt B.hap)
+  have hap0 : (B.ap : (CycloField p)) ≠ 0 := by exact_mod_cast B.hap
   have hn_even : ∃ m : ℕ, n = 2 * m := ⟨n / 2, by omega⟩
   have hε1 : (-1 : (CycloField p)) ^ n = 1 := by
     rcases hn_even with ⟨m, rfl⟩
