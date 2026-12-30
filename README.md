@@ -35,7 +35,7 @@ Every general-prime theorem in the manuscript—including **Robin Chapman's 2004
 
 | File / Module | Lines | Unconditionally Formalized Mathematical Content |
 | :--- | ---: | :--- |
-| [`main.tex`](main.tex) | 1,106 | Complete `amsart` LaTeX manuscript (Sections 1–6, Table 1 unconditional formalization spec, & bibliography) |
+| [`main.tex`](main.tex) | 1,148 | Complete `amsart` LaTeX manuscript (Sections 1–6, Table 1 unconditional formalization spec, & bibliography) |
 | [`lean/LegendreDeterminants.lean`](lean/LegendreDeterminants.lean) | 10 | Root library import aggregating all 8 formalization and audit modules |
 | [`lean/LegendreDeterminants/ArithmeticInvariants.lean`](lean/LegendreDeterminants/ArithmeticInvariants.lean) | 587 | `Matrix` definitions (`Ep`, `Hp`, `HpM1`, `PhiMinus`, `PhiPlus`, `RenSunMatrix`), symmetries, `Dp_pos`, `dp_integrality` ($d_p \in \mathbb{Z}$), `np_integrality_and_positivity` ($n_p \in \mathbb{Z}_{>0}$), `dirichlet_half_interval_sum` |
 | [`lean/LegendreDeterminants/BorderedMinor.lean`](lean/LegendreDeterminants/BorderedMinor.lean) | 1,040 | **Theorem 1.1** (`bordered_minor_reduction` for arbitrary dimension $N$ and deletion rank $r$), `bordered_minor_r0`, `bordered_minor_r1`, `bordered_minor_r2`, `cyclic_col_shift_rank3_reduction` |
